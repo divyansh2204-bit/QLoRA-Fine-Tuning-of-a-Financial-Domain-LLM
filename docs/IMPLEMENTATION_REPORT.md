@@ -1,7 +1,7 @@
 # Implementation report
 
-Last updated: 2026-11-25, **Phase C round 1** (stopped for regeneration). Everything marked *measured* was actually
-run. Round-1 dataset generation ran on Colab (owner, 2026-11-24). **QLoRA training, loss curves, base/fine-tuned
+Last updated: 2026-11-25, **end of Phase C** (dataset final, training zip built). Everything marked *measured* was
+actually run. Dataset generation (2 rounds) ran on Colab (owner). **QLoRA training, loss curves, base/fine-tuned
 evaluation, the model comparison and the error analysis are PENDING — not yet run.**
 
 ## 1. What was built
@@ -76,7 +76,7 @@ own reported 14/17 and 3/3, which shows the two projects score identically.
 | Item | Status |
 |---|---|
 | Benchmark gold answers | NEEDS HUMAN VERIFICATION (inherited from the RAG project) |
-| Generated dataset | round 1 done: 248/660 `auto-checked` (< 300); round 2 (regeneration of 412) PENDING — not yet run |
+| Generated dataset | final: 420 teacher examples `auto-checked` + 50 derived abstention = 470 (train 383 / validation 42 / test 45); 4 known weak records listed in DATASET_DESIGN.md §9.1 |
 | Training | PENDING — not yet run |
 | Base / fine-tuned evaluation | PENDING — not yet run |
 | RAG comparison | RAG side available (saved outputs); comparison PENDING |
@@ -102,7 +102,18 @@ own reported 14/17 and 3/3, which shows the two projects score identically.
   Qwen2.5-0.5B-Instruct showed that weak models copy concrete examples from the prompt verbatim, so the v2 prompt uses
   placeholders only.
 
-## 6. Results
+## 6. Phase C, round 2 (measured 2026-11-25)
+
+* Regeneration run (owner): Tesla T4, same pinned versions; 412/412 items in 1,597 s; 2 unparseable.
+* Frozen checks (no change since commit e406bcd) on the merged 660: **420 teacher examples pass** (248 round 1 +
+  172 round 2), 50 abstention examples derived → **470 final**; document-level splits 383 / 42 / 45, overlap clean,
+  leakage 0. Details: DATASET_DESIGN.md §9, `results/dataset/dataset_report.md`.
+* Verified locally before packaging: all splits tokenise (max 1,080 tokens, none dropped); CPU smoke training on the
+  real train/validation files; the full notebook-02 command sequence (baseline eval → train → plot → fine-tuned eval
+  → score) run inside the unpacked `training_inputs.zip` with the tiny CPU model.
+* `colab_inputs/training_inputs.zip` (0.73 MB) built; COLAB_RUN_INSTRUCTIONS.md Part 2 written.
+
+## 7. Results
 
 **PENDING — not yet run.** To be filled in Phase D with the real numbers from `results/colab/training/`:
 training/validation loss curves, model comparison table (base / fine-tuned × closed-book / same-context; RAG),

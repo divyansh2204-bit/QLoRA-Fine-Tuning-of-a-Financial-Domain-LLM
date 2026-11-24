@@ -5,8 +5,8 @@ Two GPU runs are needed, both on a **free Google Colab T4**, both executed by th
 | Part | Notebook | Upload | Download → put in | Status |
 |---|---|---|---|---|
 | 1 | `notebooks/01_generate_dataset_colab.ipynb` | `colab_inputs/generation_inputs.zip` | `generation_outputs_<timestamp>.zip` → `results/colab/generation/` | **done** (2026-11-24, 660 items, 35 min generation) |
-| 1b | same notebook 01 (regeneration mode) | `colab_inputs/regeneration_inputs.zip` | `regeneration_outputs_<timestamp>.zip` → `results/colab/generation/` | **ready to run — NEXT** |
-| 2 | `notebooks/02_train_qlora_colab.ipynb` | `colab_inputs/training_inputs.zip` | `training_outputs_<timestamp>.zip` → `results/colab/training/` | written in Phase C (the input zip does not exist yet) |
+| 1b | same notebook 01 (regeneration mode) | `colab_inputs/regeneration_inputs.zip` | `regeneration_outputs_<timestamp>.zip` → `results/colab/generation/` | **done** (2026-11-24, 412 items, 26 min generation) |
+| 2 | `notebooks/02_train_qlora_colab.ipynb` | `colab_inputs/training_inputs.zip` | `training_outputs_<timestamp>.zip` → `results/colab/training/` | **ready to run — NEXT** |
 
 Neither notebook uses Google Drive, secrets or a Hugging Face login: both models are public and not gated.
 
@@ -134,6 +134,78 @@ number is reported and no training zip is built.
 
 ## Part 2 — QLoRA training and evaluation (Phase B2)
 
-**PENDING — not yet written.** Written in Phase C once at least 300 teacher examples pass and
-`colab_inputs/training_inputs.zip` exists (after Part 1b). Notebook 02 is already in `notebooks/` but cannot be run
-before that.
+### What you need
+
+* `colab_inputs/training_inputs.zip` (≈0.7 MB): code (`src/finllm`, `scripts/train.py`, `scripts/make_plots.py`,
+  `evaluation/evaluate.py|score.py|compare.py`), `configs/qlora_t4.yaml`, `configs/eval.yaml`,
+  `requirements-colab.txt`, the dataset splits (**train 383, validation 42, test 45**; document-level), the 20-question
+  benchmark, the RAG generator's sources for each benchmark question, the 37 gold pages (for the unsupported-number
+  metric) and the dataset report. `MANIFEST.json` lists SHA-256 hashes.
+* GPU: **T4 (16 GB)**. Student Qwen2.5-1.5B-Instruct in 4-bit NF4 (~1.3 GB weights). Peak VRAM during training is
+  expected well under 15 GB (2 sequences × ≤ 1,080 tokens; measured max length 1,080); evaluation prompts with RAG
+  context are up to 7,424 tokens.
+* Colab disk: ~4 GB (model download ~3.1 GB + checkpoints).
+
+### Steps
+
+1. Colab → **File → Upload notebook** → `notebooks/02_train_qlora_colab.ipynb` from the project.
+2. **Runtime → Change runtime type → T4 GPU → Save.** A fresh runtime is best (Runtime → Disconnect and delete
+   runtime first if you reuse the generation VM; the 7B teacher is not needed any more).
+3. File browser → `/content` → upload **`training_inputs.zip`** (keep the name).
+4. **Runtime → Run all.** Cell by cell:
+   1. GPU check — stops with a message if there is no GPU.
+   2. Unzip to `/content/work` (optional resume: see below) and print the manifest.
+   3. `pip install -r requirements-colab.txt` (same pins as the generation run).
+   4. Prints the dataset counts: must be `{'train': 383, 'validation': 42, 'test': 45}`.
+   5. **Baseline:** `evaluation/evaluate.py --system base` — the 4-bit base model answers the 20 benchmark questions
+      closed-book, the same 20 with the RAG sources, and the 45 internal test items; answers + latency saved per
+      batch to `outputs/eval/base/*.jsonl`.
+   6. **Training:** `scripts/train.py --config configs/qlora_t4.yaml …` — 72 optimizer steps (3 epochs × 24),
+      loss logged every 2 steps, validation loss and a checkpoint every 10 steps, best checkpoint (lowest validation
+      loss) kept as the adapter in `outputs/training/adapter`. Prints the trainable parameter count (~18.5 M).
+   7. **Loss curves:** `outputs/plots/loss_curve.png` (shown in the notebook).
+   8. **Fine-tuned:** the same evaluation with the adapter → `outputs/eval/finetuned/*.jsonl`.
+   9. **Scores:** `evaluation/score.py` → `outputs/eval/scores/` (benchmark table printed). The RAG comparison is added
+      locally in Phase D.
+   10. Five side-by-side examples (base vs fine-tuned).
+   11. Optional "package progress" cell (includes checkpoints, for resuming on a new VM).
+   12. **Final zip** `training_outputs_<YYYYMMDD_HHMMSS>.zip` (adapter, logs, loss plot, all answers, scores,
+       `run_metadata.json` with GPU and package versions; optimizer checkpoints excluded). Its name is printed in a
+       framed box.
+5. Download the final zip (file browser → `/content` → ⋮ → Download) and put it in **`results/colab/training/`**
+   of the project (do not unzip). Then ask for Phase D.
+
+### Expected runtime (estimate — not measured; the T4 generation runs are the only measured reference)
+
+| Step | Estimate |
+|---|---|
+| pip install | 1–2 min |
+| base model download + load | 2–4 min |
+| baseline evaluation (85 items: 20 closed-book, 20 with ~6,400-token RAG context, 45 internal) | 10–25 min |
+| QLoRA training, 72 steps × 16 sequences of ~860 tokens + 7 validation passes | 25–50 min |
+| fine-tuned evaluation | 10–25 min |
+| **total** | **≈ 1–1.75 h** |
+
+### Resume
+
+* **Kernel restart / disconnect, same VM:** **Runtime → Run all** again. Evaluation skips answers already saved;
+  training resumes from the newest `outputs/training/checkpoints/checkpoint-*`; a finished training run is not
+  repeated.
+* **VM recycled:** run the "package progress" cell whenever you can (e.g. after the baseline and after training) and
+  download `training_progress_*.zip`. On a new VM upload `training_inputs.zip` **and** that progress zip; it is
+  restored into `outputs/` before anything runs.
+
+### Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `NO GPU DETECTED` | switch to a T4 runtime and restart the session |
+| dataset counts differ from 383/42/45 | wrong zip uploaded; re-upload `training_inputs.zip` from `colab_inputs/` |
+| `CUDA out of memory` in evaluation | in `/content/work/configs/eval.yaml` set `batch_size: 2` (or 1) and re-run the cell; saved answers are kept |
+| `CUDA out of memory` in training | in `configs/qlora_t4.yaml` set `per_device_train_batch_size: 1` and `gradient_accumulation_steps: 16` (same effective batch), re-run; report that you changed it |
+| loss is `nan` or the run stops with an error | do not change other settings; package progress, download it and report the last printed lines |
+
+### What you hand back
+
+Only `training_outputs_<timestamp>.zip` → `results/colab/training/`. It is git-ignored; the adapter (~70 MB) is
+never committed.

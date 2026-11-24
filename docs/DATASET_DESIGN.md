@@ -215,3 +215,46 @@ failures); bundle `colab_inputs/regeneration_inputs.zip`; run: COLAB_RUN_INSTRUC
   the bank's value, passes the checks.
 * Topic overlap without answer leakage: an Axis FY2026 item mentions the completed Citibank consumer-business
   acquisition (benchmark Q07 asks for its date; the date is not in the item, so the leakage rules do not fire).
+
+## 9. Phase C, round 2 — final dataset (measured 2026-11-25)
+
+Input: `regeneration_outputs_20261124_211839.zip` — 412/412 items regenerated with prompt `gen-v2` on a Colab T4 in
+1,597 s (2 sessions; plan SHA-256 identical to `data/generation/regeneration_plan_v2.jsonl`); 2 unparseable,
+0 truncated. Merged with round 1 by `scripts/build_dataset.py --generation-zip <round1> <round2>` (the round-2
+attempt replaces round 1 for the 412 ids). **The checks were the frozen round-1 checks** (`git diff e406bcd -- src/
+scripts/build_dataset.py configs/` empty), run on every item.
+
+| | Items |
+|---|---|
+| round 1 (`gen-v1`) kept | 248 accepted (incl. 144 with repaired instructions) |
+| round 2 (`gen-v2`) | 172 of 412 accepted |
+| duplicates removed | 1 |
+| **teacher examples accepted (`auto-checked`)** | **420** (minimum 300: met) |
+| derived abstention examples | 50 (all auto-checked) |
+| **final dataset** | **470** (cap 500 not reached) |
+| splits (document-level) | train 383 (16 reports), validation 42 (`hdfc_fy2023`, `icici_fy2024`), test 45 (`axis_fy2025`, `kotak_fy2024`) |
+| cross-split overlap | clean (no shared reports, chunks or questions; no near-duplicates) |
+
+Final categories: fact_extraction 181, summary 89, unit_interpretation 62, terminology 57, abstention 50,
+comparison 31. Round 2 fixed summaries (81/102 accepted) but not comparisons (4/113): the teacher often answered a
+comparison item with a single figure, or wrote a title instead of a question.
+
+Removal waterfall over the merged 660 (first failing check; full tables in `results/dataset/dataset_report.md`):
+comparison without two figures 76, number not grounded (value + unit) 45, instruction not a question 41,
+unsupported comparative 24, response too short 19, summary bullets 14, target as actual 9, comparison that compares
+nothing 5, unparseable 2, figures not from one statement 2, duplicate 1, unsupported direction 1, term missing 1.
+Leakage: 0 (re-checked on every final record).
+
+Tokenised with the Qwen2.5 chat template: 0 conversations over `max_seq_length` (max 1,080 tokens, p50 856); 25,289
+supervised (answer) tokens in train.
+
+### 9.1 Known weak records in the final dataset (passed the frozen checks; listed, not removed)
+
+| id (all in train) | Problem |
+|---|---|
+| `icici_fy2023_mpnet_c500_00058__fact_extraction` | source chunk ends mid-figure ("… i.e. ₹ 10."); the answer "₹ 10" is faithful to the chunk but misleading (the scale unit is cut off) |
+| `kotak_fy2026_mpnet_c500_00076__fact_extraction` | answer "₹74,146.59" drops "crore" (the question says "in crore rupees"); the currency-only rule accepts it |
+| `kotak_fy2025_mpnet_c500_00285__comparison`, `kotak_fy2025_mpnet_c500_00887__fact_extraction` | rupee-glyph extraction artefact "H 3,283.11 crore" copied from the PDF text |
+
+Together 4 of 470 (0.9 %). Excluding them would need an explicit decision (the checks are frozen); the training zip
+contains them. Section 8.4's limitations (teacher definitions, filler phrases, topic overlap with Q07) still apply.
