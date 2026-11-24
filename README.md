@@ -4,8 +4,8 @@ Fine-tune **Qwen2.5-1.5B-Instruct** (Apache-2.0) with **QLoRA** (4-bit NF4 base 
 grounded in the annual reports of five Indian banks (SBI, HDFC Bank, ICICI Bank, Axis Bank, Kotak Mahindra Bank;
 FY2023–FY2026), and compare **base model vs fine-tuned model vs a RAG system** on the same 20-question benchmark.
 
-> **Status — Phase C complete (2026-11-25).** Dataset final: **470 examples** (420 teacher-generated `auto-checked` +
-> 50 derived abstention; train 383 / validation 42 / test 45, split by report). `colab_inputs/training_inputs.zip` is
+> **Status — Phase C complete (2026-11-25).** Dataset final: **468 examples** (418 teacher-generated `auto-checked` +
+> 50 derived abstention; train 379 / validation 43 / test 46, split by report). `colab_inputs/training_inputs.zip` is
 > ready (COLAB_RUN_INSTRUCTIONS.md Part 2). **Training and all model results are PENDING — not yet run.** Nothing in
 > this repository claims a trained model. Progress log: [PROGRESS.md](PROGRESS.md).
 
@@ -13,7 +13,7 @@ FY2023–FY2026), and compare **base model vs fine-tuned model vs a RAG system**
 
 | | Status |
 |---|---|
-| Generated dataset (target 300–500 auto-checked examples) | **470** (420 teacher + 50 abstention) after 2 generation rounds ([report](results/dataset/dataset_report.md)) |
+| Generated dataset (target 300–500 auto-checked examples) | **468** (418 teacher + 50 abstention) after 2 generation rounds, glyph fix and 2 owner exclusions ([report](results/dataset/dataset_report.md)) |
 | Training / validation loss curves | PENDING — not yet run |
 | Base vs fine-tuned (closed-book, same-context, unseen reports) | PENDING — not yet run |
 | RAG (`qwen2.5:7b`, saved outputs re-scored with this project's metrics) | 14/17 factually correct, 3/3 correct abstentions — same as the RAG project reports |

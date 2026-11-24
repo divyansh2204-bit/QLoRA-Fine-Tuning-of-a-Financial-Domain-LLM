@@ -232,7 +232,7 @@ scripts/build_dataset.py configs/` empty), run on every item.
 | **teacher examples accepted (`auto-checked`)** | **420** (minimum 300: met) |
 | derived abstention examples | 50 (all auto-checked) |
 | **final dataset** | **470** (cap 500 not reached) |
-| splits (document-level) | train 383 (16 reports), validation 42 (`hdfc_fy2023`, `icici_fy2024`), test 45 (`axis_fy2025`, `kotak_fy2024`) |
+| splits (document-level) | train 383 (16 reports), validation 42 (`hdfc_fy2023`, `icici_fy2024`), test 45 (`axis_fy2025`, `kotak_fy2024`) — superseded: 379 / 43 / 46 after §9.1 |
 | cross-split overlap | clean (no shared reports, chunks or questions; no near-duplicates) |
 
 Final categories: fact_extraction 181, summary 89, unit_interpretation 62, terminology 57, abstention 50,
@@ -248,15 +248,23 @@ Leakage: 0 (re-checked on every final record).
 Tokenised with the Qwen2.5 chat template: 0 conversations over `max_seq_length` (max 1,080 tokens, p50 856); 25,289
 supervised (answer) tokens in train.
 
-### 9.1 Known weak records in the final dataset (passed the frozen checks; listed, not removed)
+### 9.1 Records excluded by owner decision (2026-11-25)
 
-| id (all in train) | Problem |
+Two records passed every automatic check but are misleading. The project owner decided to exclude them; they are
+listed in `configs/exclusions.yaml` and `scripts/build_dataset.py` marks them `failed-check` with failure code
+`excluded:owner_decision` and an `exclusion_reason` field:
+
+| id (both were in train) | Exclusion reason |
 |---|---|
-| `icici_fy2023_mpnet_c500_00058__fact_extraction` | source chunk ends mid-figure ("… i.e. ₹ 10."); the answer "₹ 10" is faithful to the chunk but misleading (the scale unit is cut off) |
-| `kotak_fy2026_mpnet_c500_00076__fact_extraction` | answer "₹74,146.59" drops "crore" (the question says "in crore rupees"); the currency-only rule accepts it |
+| `icici_fy2023_mpnet_c500_00058__fact_extraction` | the source chunk ends mid-figure ("… i.e. ₹ 10."); the answer "₹ 10" omits the scale unit that was cut off and is misleading |
+| `kotak_fy2026_mpnet_c500_00076__fact_extraction` | the answer "₹74,146.59" drops the unit "crore" although the question asks for crore; it passes the currency-only rule of the number check but is misleading |
 
-Together 2 of 470 (0.4 %). The two "H 3,283.11 crore" glyph records listed here earlier are fixed by section 10.
-Section 8.4's limitations (teacher definitions, filler phrases, topic overlap with Q07) still apply.
+The checks themselves were not changed. Effect (all frozen checks re-run): 418 teacher examples + 50 derived
+abstention examples = **468**; **train 379 / validation 43 / test 46**. Besides the 2 removed train records, the
+seeded abstention selection (which draws from the accepted records) re-shuffled, moving abstention examples from
+43/3/4 to 41/4/5 across train/validation/test; 7 final records (all in train) now carry `normalised_fields`
+(the 6 normalised teacher records + 1 abstention excerpt). Section 8.4's limitations (teacher definitions, filler phrases, topic
+overlap with Q07) still apply.
 
 ## 10. Rupee-glyph normalisation "H" → "₹" (disclosed data fix, 2026-11-25)
 
@@ -285,7 +293,6 @@ had been classified ambiguous) and "face value H 5" is ₹ (its item had been ex
 1 candidate excluded as ambiguous (`hdfc_fy2025_mpnet_c500_00250__comparison`, "H800–H900"; it also failed
 `comparison_without_two_figures`, so no previously accepted item was lost), 3 abstention examples with a normalised
 excerpt, 12 eligible excerpts with an ambiguous "H" no longer used as abstention contexts (this changed the seeded
-choice of 9 abstention excerpts in train). **Counts unchanged: 420 teacher + 50 abstention = 470; train 383 /
-validation 42 / test 45; 9 final records carry `normalised_fields`; no final instruction or answer contains
-"H" + number.** The frozen check code (`numbers.py`, `quality.py`, `validation.py`, `leakage.py`, `repair.py`,
+choice of 9 abstention excerpts in train). Counts after this step: 420 teacher + 50 abstention = 470 (train 383 / validation 42 / test 45; superseded by the
+exclusions of §9.1: 468 = 379 / 43 / 46); no final instruction or answer contains "H" + number. The frozen check code (`numbers.py`, `quality.py`, `validation.py`, `leakage.py`, `repair.py`,
 `configs/`) is unchanged.

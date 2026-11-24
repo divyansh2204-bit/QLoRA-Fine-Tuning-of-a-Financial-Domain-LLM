@@ -136,10 +136,10 @@ number is reported and no training zip is built.
 
 ### What you need
 
-* `colab_inputs/training_inputs.zip` (≈0.7 MB; **rebuilt 2026-11-25 after the "H" → "₹" glyph normalisation** —
-  use this version, not an earlier download): code (`src/finllm`, `scripts/train.py`, `scripts/make_plots.py`,
+* `colab_inputs/training_inputs.zip` (≈0.7 MB; **rebuilt 2026-11-25 after the "H" → "₹" glyph normalisation and the
+  exclusion of 2 misleading records** — use this version, not an earlier download): code (`src/finllm`, `scripts/train.py`, `scripts/make_plots.py`,
   `evaluation/evaluate.py|score.py|compare.py`), `configs/qlora_t4.yaml`, `configs/eval.yaml`,
-  `requirements-colab.txt`, the dataset splits (**train 383, validation 42, test 45**; document-level), the 20-question
+  `requirements-colab.txt`, the dataset splits (**train 379, validation 43, test 46**; document-level), the 20-question
   benchmark, the RAG generator's sources for each benchmark question, the 37 gold pages (for the unsupported-number
   metric) and the dataset report. `MANIFEST.json` lists SHA-256 hashes.
 * GPU: **T4 (16 GB)**. Student Qwen2.5-1.5B-Instruct in 4-bit NF4 (~1.3 GB weights). Peak VRAM during training is
@@ -157,10 +157,10 @@ number is reported and no training zip is built.
    1. GPU check — stops with a message if there is no GPU.
    2. Unzip to `/content/work` (optional resume: see below) and print the manifest.
    3. `pip install -r requirements-colab.txt` (same pins as the generation run).
-   4. Prints the dataset counts: must be `{'train': 383, 'validation': 42, 'test': 45}` (unchanged by the glyph
-      normalisation; 9 records — 8 train, 1 validation — carry `normalised_fields`).
+   4. Prints the dataset counts: must be `{'train': 379, 'validation': 43, 'test': 46}` (7 records carry
+      `normalised_fields`).
    5. **Baseline:** `evaluation/evaluate.py --system base` — the 4-bit base model answers the 20 benchmark questions
-      closed-book, the same 20 with the RAG sources, and the 45 internal test items; answers + latency saved per
+      closed-book, the same 20 with the RAG sources, and the 46 internal test items; answers + latency saved per
       batch to `outputs/eval/base/*.jsonl`.
    6. **Training:** `scripts/train.py --config configs/qlora_t4.yaml …` — 72 optimizer steps (3 epochs × 24),
       loss logged every 2 steps, validation loss and a checkpoint every 10 steps, best checkpoint (lowest validation
@@ -183,7 +183,7 @@ number is reported and no training zip is built.
 |---|---|
 | pip install | 1–2 min |
 | base model download + load | 2–4 min |
-| baseline evaluation (85 items: 20 closed-book, 20 with ~6,400-token RAG context, 45 internal) | 10–25 min |
+| baseline evaluation (86 items: 20 closed-book, 20 with ~6,400-token RAG context, 46 internal) | 10–25 min |
 | QLoRA training, 72 steps × 16 sequences of ~860 tokens + 7 validation passes | 25–50 min |
 | fine-tuned evaluation | 10–25 min |
 | **total** | **≈ 1–1.75 h** |
@@ -202,7 +202,7 @@ number is reported and no training zip is built.
 | Symptom | Fix |
 |---|---|
 | `NO GPU DETECTED` | switch to a T4 runtime and restart the session |
-| dataset counts differ from 383/42/45 | wrong zip uploaded; re-upload `training_inputs.zip` from `colab_inputs/` |
+| dataset counts differ from 379/43/46 | wrong zip uploaded; re-upload `training_inputs.zip` from `colab_inputs/` |
 | `CUDA out of memory` in evaluation | in `/content/work/configs/eval.yaml` set `batch_size: 2` (or 1) and re-run the cell; saved answers are kept |
 | `CUDA out of memory` in training | in `configs/qlora_t4.yaml` set `per_device_train_batch_size: 1` and `gradient_accumulation_steps: 16` (same effective batch), re-run; report that you changed it |
 | loss is `nan` or the run stops with an error | do not change other settings; package progress, download it and report the last printed lines |

@@ -76,7 +76,7 @@ own reported 14/17 and 3/3, which shows the two projects score identically.
 | Item | Status |
 |---|---|
 | Benchmark gold answers | NEEDS HUMAN VERIFICATION (inherited from the RAG project) |
-| Generated dataset | final: 420 teacher examples `auto-checked` + 50 derived abstention = 470 (train 383 / validation 42 / test 45); "H" → "₹" glyph normalisation on 9 records (DATASET_DESIGN.md §10); 2 known weak records listed in §9.1 |
+| Generated dataset | final: 420 teacher examples `auto-checked` + 50 derived abstention = 470 (train 383 / validation 42 / test 45); "H" → "₹" glyph normalisation (DATASET_DESIGN.md §10); 2 misleading records excluded by owner decision (§9.1) → **final 468 = train 379 / validation 43 / test 46** |
 | Training | PENDING — not yet run |
 | Base / fine-tuned evaluation | PENDING — not yet run |
 | RAG comparison | RAG side available (saved outputs); comparison PENDING |
@@ -121,7 +121,14 @@ accepted), 1 excluded (already failing another check), 3 abstention excerpts nor
 383 / 42 / 45). Two classification bugs found on the first run and fixed (hyphenated half-year "H2-2025"; "face value
 H 5"). `training_inputs.zip` rebuilt. 178 tests pass. Details: DATASET_DESIGN.md §10.
 
-## 8. Results
+## 8. Owner exclusions (2026-11-25)
+
+Two misleading records that passed all checks (truncated "₹ 10"; "₹74,146.59" without "crore") excluded via
+`configs/exclusions.yaml` (failure code `excluded:owner_decision`). Frozen checks re-run: 418 teacher + 50 abstention
+= **468; train 379 / validation 43 / test 46** (abstention selection re-shuffled). `training_inputs.zip` rebuilt.
+178 tests pass.
+
+## 9. Results
 
 **PENDING — not yet run.** To be filled in Phase D with the real numbers from `results/colab/training/`:
 training/validation loss curves, model comparison table (base / fine-tuned × closed-book / same-context; RAG),

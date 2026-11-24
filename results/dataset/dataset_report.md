@@ -2,13 +2,14 @@
 
 * Teacher candidates generated: **660** of 660 planned
 * Passed all checks before repair: 277
-* Instructions repaired (bank/FY prefixed from metadata; responses unchanged): **144** — of these, 144 passed ALL checks on re-validation
-* Passed after repair, before de-duplication: 421
+* Instructions repaired (bank/FY prefixed from metadata; responses unchanged): **142** — of these, 142 passed ALL checks on re-validation
+* Passed after repair, before de-duplication: 419
 * Duplicates removed: 1
-* **Teacher examples accepted (auto-checked): 420** (minimum 300: met)
+* **Teacher examples accepted (auto-checked): 418** (minimum 300: met)
 * Derived abstention examples: 50 auto-checked of 50
+* Excluded by owner decision (configs/exclusions.yaml): 2
 * Rupee-glyph normalisation (rupee-glyph-H-v1, 'H' -> '₹'): 6 candidates normalised (6 of them accepted), 1 excluded as ambiguous; banks using 'H' for ₹: axis, hdfc, kotak, sbi
-* **Final dataset: 470** — train 383 (axis_fy2023, axis_fy2024, axis_fy2026, hdfc_fy2024, hdfc_fy2025, hdfc_fy2026, icici_fy2023, icici_fy2025, icici_fy2026, kotak_fy2023, kotak_fy2025, kotak_fy2026, sbi_fy2023, sbi_fy2024, sbi_fy2025, sbi_fy2026), validation 42 (hdfc_fy2023, icici_fy2024), test 45 (axis_fy2025, kotak_fy2024)
+* **Final dataset: 468** — train 379 (axis_fy2023, axis_fy2024, axis_fy2026, hdfc_fy2024, hdfc_fy2025, hdfc_fy2026, icici_fy2023, icici_fy2025, icici_fy2026, kotak_fy2023, kotak_fy2025, kotak_fy2026, sbi_fy2023, sbi_fy2024, sbi_fy2025, sbi_fy2026), validation 43 (hdfc_fy2023, icici_fy2024), test 46 (axis_fy2025, kotak_fy2024)
 * Cross-split overlap clean: True; removed cross-split near-duplicates: 0
 
 ## Removal waterfall (each rejected item counted once, at the first check it fails, in this order)
@@ -24,6 +25,7 @@
 | target reported as actual (quality) | 9 |
 | comparison that compares nothing (quality) | 5 |
 | parse / missing fields | 2 |
+| excluded by owner decision (configs/exclusions.yaml) | 2 |
 | compared figures not from same statement (quality) | 2 |
 | ambiguous 'H' rupee glyph (excluded) | 1 |
 | duplicate instruction | 1 |
@@ -34,6 +36,7 @@
 
 | Check | Before repair | After repair |
 |---|---|---|
+| excluded by owner decision (configs/exclusions.yaml) | 2 | 2 |
 | ambiguous 'H' rupee glyph (excluded) | 1 | 1 |
 | parse / missing fields | 2 | 2 |
 | leakage | 0 | 0 |
@@ -57,7 +60,7 @@
 | terminology term missing | 2 | 2 |
 | instruction refers to 'the excerpt' | 0 | 0 |
 | other format | 0 | 0 |
-| instruction missing bank / FY | 144 | 0 |
+| instruction missing bank / FY | 144 | 2 |
 | duplicate instruction | 0 | 1 |
 
 ## Pass rate by category (after repair, before de-duplication)
@@ -67,7 +70,7 @@
 | terminology | 110 | 57 |
 | comparison | 140 | 31 |
 | summary | 110 | 89 |
-| fact_extraction | 220 | 181 |
+| fact_extraction | 220 | 179 |
 | unit_interpretation | 80 | 62 |
 
 Random accepted examples: `results/dataset/accepted_examples_sample.md` (generated dataset content, git-ignored).

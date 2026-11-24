@@ -44,6 +44,7 @@ from finllm.validation import (build_record, failure_summary, find_duplicates, r
 # order in which a failing record is attributed to ONE check (the first one it fails) in the removal waterfall:
 # substantive content checks first, then format, then the (repairable) missing bank/FY
 WATERFALL = [
+    ("excluded by owner decision (configs/exclusions.yaml)", ("excluded:owner_decision",)),
     ("ambiguous 'H' rupee glyph (excluded)", ("excluded:ambiguous_H_glyph",)),
     ("parse / missing fields", ("parse", "missing_fields")),
     ("leakage", ("leakage:",)),
@@ -117,6 +118,7 @@ def main() -> None:
     ap.add_argument("--max-final", type=int, default=500)
     ap.add_argument("--min-final", type=int, default=300)
     ap.add_argument("--no-repair", action="store_true")
+    ap.add_argument("--exclusions", default="configs/exclusions.yaml")
     ap.add_argument("--examples", type=int, default=10)
     args = ap.parse_args()
     cfg = load_yaml(resolve(args.config))
@@ -152,8 +154,18 @@ def main() -> None:
             pool.append(original)
     chunk_texts = {c["chunk_id"]: c["text"] for c in eligible}
 
+    excl_path = resolve(args.exclusions)
+    exclusions = {e["id"]: e["reason"] for e in (load_yaml(excl_path).get("exclude") or [])} if excl_path.exists() else {}
+    missing_excl = sorted(set(exclusions) - set(plan))
+    if missing_excl:
+        sys.exit(f"exclusion ids not in the plan: {missing_excl}")
+
     def validate(r):
         r = validate_record(r, leak=leak, chunk_texts=chunk_texts)
+        if r["id"] in exclusions:
+            r["verification_status"] = "failed-check"
+            r["checks"]["failures"].append("excluded:owner_decision")
+            r["exclusion_reason"] = exclusions[r["id"]]
         if r.get("glyph_ambiguous"):
             r["verification_status"] = "failed-check"
             r["checks"]["failures"].append("excluded:ambiguous_H_glyph")
@@ -202,6 +214,9 @@ def main() -> None:
         "teacher_records_auto_checked": len(passed),
         "abstention_derived": len(abst), "abstention_auto_checked": len(abst_ok),
         "min_final": args.min_final, "teacher_target_met": enough,
+        "owner_exclusions": {i: {"reason": exclusions[i],
+                                 "other_failures": [f for f in next(r for r in records if r["id"] == i)["checks"]["failures"]
+                                                    if f != "excluded:owner_decision"]} for i in sorted(exclusions)},
         "glyph_normalisation": {
             "rule": GLYPH_RULE, "banks_using_H_for_rupee": sorted(h_banks),
             "candidates_normalised": sum(1 for r in records if r.get("normalised_fields")),
@@ -264,6 +279,7 @@ def write_md(path: Path, rep: dict, sample: list[dict]) -> None:
          f"* **Teacher examples accepted (auto-checked): {rep['teacher_records_auto_checked']}** "
          f"(minimum {rep['min_final']}: {'met' if rep['teacher_target_met'] else 'NOT met'})",
          f"* Derived abstention examples: {rep['abstention_auto_checked']} auto-checked of {rep['abstention_derived']}",
+         f"* Excluded by owner decision (configs/exclusions.yaml): {len(rep['owner_exclusions'])}",
          f"* Rupee-glyph normalisation ({rep['glyph_normalisation']['rule']}, 'H' -> '₹'): "
          f"{rep['glyph_normalisation']['candidates_normalised']} candidates normalised "
          f"({rep['glyph_normalisation']['accepted_normalised']} of them accepted), "

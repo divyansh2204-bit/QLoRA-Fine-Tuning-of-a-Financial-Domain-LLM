@@ -1,0 +1,8 @@
+# Records excluded by decision of the project owner (2026-11-25), after they passed every automatic check.
+# Applied by scripts/build_dataset.py as failure code "excluded:owner_decision" (verification_status failed-check).
+# Reasons: docs/DATASET_DESIGN.md §9.1.
+exclude:
+  - id: icici_fy2023_mpnet_c500_00058__fact_extraction
+    reason: "source chunk ends mid-figure ('… i.e. ₹ 10.'); the answer '₹ 10' omits the scale unit that was cut off and is misleading"
+  - id: kotak_fy2026_mpnet_c500_00076__fact_extraction
+    reason: "answer '₹74,146.59' drops the unit 'crore' (the question asks for crore); passes the currency-only rule but is misleading"

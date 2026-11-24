@@ -74,9 +74,13 @@ All GPU-dependent results are **PENDING — not yet run** until Phase D.
   train 383 / validation 42 / test 45**; 0 final instructions/answers with "H"+number. Training zip rebuilt;
   COLAB_RUN_INSTRUCTIONS Part 2 updated. 178 tests pass.
 
+- 2026-11-25 — **Owner exclusions.** The 2 misleading records of DATASET_DESIGN.md §9.1 (truncated "₹ 10";
+  "₹74,146.59" without "crore") excluded via `configs/exclusions.yaml` (`excluded:owner_decision`). Frozen checks re-run:
+  418 teacher + 50 abstention = **468; train 379 / validation 43 / test 46**. Training zip rebuilt; COLAB_RUN_INSTRUCTIONS
+  Part 2 updated. 178 tests pass.
+
 ## Next
-- **Owner (Phase B2):** run `notebooks/02_train_qlora_colab.ipynb` on a Colab T4 with the **rebuilt**
-  `colab_inputs/training_inputs.zip` (docs/COLAB_RUN_INSTRUCTIONS.md Part 2, ≈1–1.75 h, estimate); put
-  `training_outputs_*.zip` in `results/colab/training/`; then ask for Phase D.
-- Owner (optional decision): keep or exclude the 2 remaining weak records of DATASET_DESIGN.md §9.1.
+- **Owner (Phase B2):** run `notebooks/02_train_qlora_colab.ipynb` on a Colab T4 with the **latest**
+  `colab_inputs/training_inputs.zip` (counts must print 379 / 43 / 46; docs/COLAB_RUN_INSTRUCTIONS.md Part 2, ≈1–1.75 h,
+  estimate); put `training_outputs_*.zip` in `results/colab/training/`; then ask for Phase D.
 - Owner (any time): verify the 20 benchmark gold answers against the PDFs (NEEDS HUMAN VERIFICATION).
