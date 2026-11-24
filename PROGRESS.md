@@ -37,6 +37,9 @@ All GPU-dependent results are **PENDING — not yet run** until Phase D.
   extra steps; table chunks never eligible; false leakage hit from the metadata source line.
 - Docs written (results sections PENDING). COLAB_RUN_INSTRUCTIONS.md Part 1 written.
 
+- Phase A committed (e4cbf83); new PRIVATE repo created and pushed:
+  https://github.com/divyansh2204-bit/banking-llm-qlora-finetune (branch main). Pre-push forbidden-file check: clean.
+
 ## Next
 - **Owner (Phase B1):** run `notebooks/01_generate_dataset_colab.ipynb` on a Colab T4 with
   `colab_inputs/generation_inputs.zip` (steps: docs/COLAB_RUN_INSTRUCTIONS.md Part 1, ≈1–1.75 h), put the downloaded
