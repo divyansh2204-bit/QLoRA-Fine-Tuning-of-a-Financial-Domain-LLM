@@ -1,0 +1,14 @@
+# Evaluation (notebook 02 and scripts/evaluate.py). Same settings for base and fine-tuned models.
+generation:
+  max_new_tokens: 320
+  do_sample: false
+  repetition_penalty: 1.0
+  batch_size: 4
+eval_sets:
+  benchmark_closed_book: true     # 20 RAG-benchmark questions, question only
+  benchmark_rag_context: true     # same questions + the exact sources the RAG generator (qwen2.5:7b) saw
+  internal_test: true             # generated examples from the 2 held-out test reports (with their excerpt)
+rag:
+  saved_outputs: data/rag/rag_outputs.jsonl
+  contexts: data/rag/benchmark_rag_contexts.jsonl
+  model: qwen2.5:7b (Ollama, temperature 0) — MPNet 1,000-token chunks, dense top-5, metadata filter on

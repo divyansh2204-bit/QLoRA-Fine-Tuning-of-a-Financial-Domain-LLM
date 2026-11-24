@@ -1,0 +1,625 @@
+{
+ "description": "SYNTHETIC demonstration dataset for pipeline tests. Demo Bank and all figures are fictional.",
+ "examples": [
+  {
+   "id": "demo_000_fact_extraction",
+   "instruction": "What was Demo Bank's standalone net profit for FY2098-99?",
+   "context": "SYNTHETIC TEST DOCUMENT - Demo Bank is fictional. Demo Bank's standalone net profit rose by 11.5% to ₹4,210 crore in FY 2098-99 from ₹3,776 crore in the previous year. Total deposits stood at ₹1,25,400 crore as on March 31, 2099.",
+   "response": "Demo Bank's standalone net profit for FY 2098-99 was ₹4,210 crore, up 11.5% from ₹3,776 crore.\n\nSource: Demo Bank Annual Report 2098-99, PDF p. 1",
+   "source": {
+    "doc_id": "demo_fy2099",
+    "company": "Demo Bank",
+    "financial_year": "FY2099",
+    "fy_label": "2098-99",
+    "filename": "demo_fy2099.pdf",
+    "page_start": 1,
+    "page_end": 1,
+    "pages": [
+     1
+    ],
+    "chunk_id": "demo_fy2099|demo|c500|00001"
+   },
+   "task_category": "fact_extraction",
+   "term": null,
+   "verification_status": "auto-checked",
+   "generation": {
+    "method": "synthetic demo, written for pipeline tests"
+   },
+   "synthetic": true,
+   "checks": {
+    "failures": [],
+    "numbers": {
+     "response": {
+      "ok": true,
+      "n_numbers": 4,
+      "failures": [],
+      "checked": [
+       {
+        "number": "FY 2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       },
+       {
+        "number": "4,210",
+        "unit": "crore",
+        "status": "exact",
+        "detail": ""
+       },
+       {
+        "number": "11.5",
+        "unit": "percent",
+        "status": "exact",
+        "detail": ""
+       },
+       {
+        "number": "3,776",
+        "unit": "crore",
+        "status": "exact",
+        "detail": ""
+       }
+      ]
+     },
+     "instruction": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "FY2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo_001_fact_extraction",
+   "instruction": "What were Demo Bank's total deposits as on March 31, 2099?",
+   "context": "SYNTHETIC TEST DOCUMENT - Demo Bank is fictional. Demo Bank's standalone net profit rose by 11.5% to ₹4,210 crore in FY 2098-99 from ₹3,776 crore in the previous year. Total deposits stood at ₹1,25,400 crore as on March 31, 2099.",
+   "response": "Total deposits were ₹1,25,400 crore as on March 31, 2099.\n\nSource: Demo Bank Annual Report 2098-99, PDF p. 1",
+   "source": {
+    "doc_id": "demo_fy2099",
+    "company": "Demo Bank",
+    "financial_year": "FY2099",
+    "fy_label": "2098-99",
+    "filename": "demo_fy2099.pdf",
+    "page_start": 1,
+    "page_end": 1,
+    "pages": [
+     1
+    ],
+    "chunk_id": "demo_fy2099|demo|c500|00001"
+   },
+   "task_category": "fact_extraction",
+   "term": null,
+   "verification_status": "auto-checked",
+   "generation": {
+    "method": "synthetic demo, written for pipeline tests"
+   },
+   "synthetic": true,
+   "checks": {
+    "failures": [],
+    "numbers": {
+     "response": {
+      "ok": true,
+      "n_numbers": 3,
+      "failures": [],
+      "checked": [
+       {
+        "number": "1,25,400",
+        "unit": "crore",
+        "status": "exact",
+        "detail": ""
+       },
+       {
+        "number": "31",
+        "unit": null,
+        "status": "plain",
+        "detail": ""
+       },
+       {
+        "number": "2099",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     },
+     "instruction": {
+      "ok": true,
+      "n_numbers": 2,
+      "failures": [],
+      "checked": [
+       {
+        "number": "31",
+        "unit": null,
+        "status": "plain",
+        "detail": ""
+       },
+       {
+        "number": "2099",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo_002_comparison",
+   "instruction": "How did Demo Bank's CASA ratio change in FY2098-99?",
+   "context": "SYNTHETIC TEST DOCUMENT - Demo Bank is fictional. The CASA ratio of Demo Bank was 41.2% at the end of FY 2098-99, compared with 43.0% a year earlier. Net interest margin was 3.85%.",
+   "response": "The CASA ratio decreased from 43.0% to 41.2% at the end of FY 2098-99.\n\nSource: Demo Bank Annual Report 2098-99, PDF p. 2",
+   "source": {
+    "doc_id": "demo_fy2099",
+    "company": "Demo Bank",
+    "financial_year": "FY2099",
+    "fy_label": "2098-99",
+    "filename": "demo_fy2099.pdf",
+    "page_start": 2,
+    "page_end": 2,
+    "pages": [
+     2
+    ],
+    "chunk_id": "demo_fy2099|demo|c500|00002"
+   },
+   "task_category": "comparison",
+   "term": null,
+   "verification_status": "auto-checked",
+   "generation": {
+    "method": "synthetic demo, written for pipeline tests"
+   },
+   "synthetic": true,
+   "checks": {
+    "failures": [],
+    "numbers": {
+     "response": {
+      "ok": true,
+      "n_numbers": 3,
+      "failures": [],
+      "checked": [
+       {
+        "number": "43.0",
+        "unit": "percent",
+        "status": "exact",
+        "detail": ""
+       },
+       {
+        "number": "41.2",
+        "unit": "percent",
+        "status": "exact",
+        "detail": ""
+       },
+       {
+        "number": "FY 2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     },
+     "instruction": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "FY2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo_003_comparison",
+   "instruction": "How did Demo Bank's gross NPA ratio change in FY2098-99?",
+   "context": "SYNTHETIC TEST DOCUMENT - Demo Bank is fictional. Asset quality: gross NPA ratio improved to 1.9% from 2.4%, and net NPA ratio was 0.6%. The provision coverage ratio stood at 72.5%.",
+   "response": "The gross NPA ratio improved (decreased) from 2.4% to 1.9% in FY 2098-99.\n\nSource: Demo Bank Annual Report 2098-99, PDF p. 3",
+   "source": {
+    "doc_id": "demo_fy2099",
+    "company": "Demo Bank",
+    "financial_year": "FY2099",
+    "fy_label": "2098-99",
+    "filename": "demo_fy2099.pdf",
+    "page_start": 3,
+    "page_end": 3,
+    "pages": [
+     3
+    ],
+    "chunk_id": "demo_fy2099|demo|c500|00003"
+   },
+   "task_category": "comparison",
+   "term": null,
+   "verification_status": "auto-checked",
+   "generation": {
+    "method": "synthetic demo, written for pipeline tests"
+   },
+   "synthetic": true,
+   "checks": {
+    "failures": [],
+    "numbers": {
+     "response": {
+      "ok": true,
+      "n_numbers": 3,
+      "failures": [],
+      "checked": [
+       {
+        "number": "2.4",
+        "unit": "percent",
+        "status": "exact",
+        "detail": ""
+       },
+       {
+        "number": "1.9",
+        "unit": "percent",
+        "status": "exact",
+        "detail": ""
+       },
+       {
+        "number": "FY 2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     },
+     "instruction": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "FY2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo_004_unit_interpretation",
+   "instruction": "In what unit does Demo Bank's FY2098-99 deposit schedule report term deposits?",
+   "context": "SYNTHETIC TEST DOCUMENT - Demo Bank is fictional. Schedule 3 - Deposits (₹ in thousands) Term deposits 85,61,20,450 Savings deposits 39,78,79,550. The capital adequacy ratio (CRAR) was 16.8% under Basel III.",
+   "response": "Term deposits are shown as 85,61,20,450 in a schedule stated in ₹ thousands (₹ in thousands).\n\nSource: Demo Bank Annual Report 2098-99, PDF p. 4",
+   "source": {
+    "doc_id": "demo_fy2099",
+    "company": "Demo Bank",
+    "financial_year": "FY2099",
+    "fy_label": "2098-99",
+    "filename": "demo_fy2099.pdf",
+    "page_start": 4,
+    "page_end": 4,
+    "pages": [
+     4
+    ],
+    "chunk_id": "demo_fy2099|demo|c500|00004"
+   },
+   "task_category": "unit_interpretation",
+   "term": null,
+   "verification_status": "auto-checked",
+   "generation": {
+    "method": "synthetic demo, written for pipeline tests"
+   },
+   "synthetic": true,
+   "checks": {
+    "failures": [],
+    "numbers": {
+     "response": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "85,61,20,450",
+        "unit": null,
+        "status": "plain",
+        "detail": ""
+       }
+      ]
+     },
+     "instruction": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "FY2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo_005_terminology",
+   "instruction": "What is the provision coverage ratio, and what was Demo Bank's in FY2098-99?",
+   "context": "SYNTHETIC TEST DOCUMENT - Demo Bank is fictional. Asset quality: gross NPA ratio improved to 1.9% from 2.4%, and net NPA ratio was 0.6%. The provision coverage ratio stood at 72.5%.",
+   "response": "The provision coverage ratio is the share of non-performing loans that a bank has set aside provisions for. Demo Bank's provision coverage ratio stood at 72.5%.\n\nSource: Demo Bank Annual Report 2098-99, PDF p. 3",
+   "source": {
+    "doc_id": "demo_fy2099",
+    "company": "Demo Bank",
+    "financial_year": "FY2099",
+    "fy_label": "2098-99",
+    "filename": "demo_fy2099.pdf",
+    "page_start": 3,
+    "page_end": 3,
+    "pages": [
+     3
+    ],
+    "chunk_id": "demo_fy2099|demo|c500|00003"
+   },
+   "task_category": "terminology",
+   "term": null,
+   "verification_status": "auto-checked",
+   "generation": {
+    "method": "synthetic demo, written for pipeline tests"
+   },
+   "synthetic": true,
+   "checks": {
+    "failures": [],
+    "numbers": {
+     "response": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "72.5",
+        "unit": "percent",
+        "status": "exact",
+        "detail": ""
+       }
+      ]
+     },
+     "instruction": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "FY2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo_006_terminology",
+   "instruction": "What does net interest margin mean, and what NIM did Demo Bank report for FY2098-99?",
+   "context": "SYNTHETIC TEST DOCUMENT - Demo Bank is fictional. The CASA ratio of Demo Bank was 41.2% at the end of FY 2098-99, compared with 43.0% a year earlier. Net interest margin was 3.85%.",
+   "response": "Net interest margin is net interest income expressed as a share of the bank's average interest-earning assets. Demo Bank reported a net interest margin of 3.85%.\n\nSource: Demo Bank Annual Report 2098-99, PDF p. 2",
+   "source": {
+    "doc_id": "demo_fy2099",
+    "company": "Demo Bank",
+    "financial_year": "FY2099",
+    "fy_label": "2098-99",
+    "filename": "demo_fy2099.pdf",
+    "page_start": 2,
+    "page_end": 2,
+    "pages": [
+     2
+    ],
+    "chunk_id": "demo_fy2099|demo|c500|00002"
+   },
+   "task_category": "terminology",
+   "term": null,
+   "verification_status": "auto-checked",
+   "generation": {
+    "method": "synthetic demo, written for pipeline tests"
+   },
+   "synthetic": true,
+   "checks": {
+    "failures": [],
+    "numbers": {
+     "response": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "3.85",
+        "unit": "percent",
+        "status": "exact",
+        "detail": ""
+       }
+      ]
+     },
+     "instruction": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "FY2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo_007_summary",
+   "instruction": "Summarise Demo Bank's branch network and staffing in FY2098-99.",
+   "context": "SYNTHETIC TEST DOCUMENT - Demo Bank is fictional. Demo Bank opened 120 new branches during FY 2098-99, taking its network to 1,450 branches. Its employee headcount was 21,300.",
+   "response": "- Demo Bank opened 120 new branches during FY 2098-99.\n- Its network reached 1,450 branches.\n- Employee headcount was 21,300.\n\nSource: Demo Bank Annual Report 2098-99, PDF p. 5",
+   "source": {
+    "doc_id": "demo_fy2099",
+    "company": "Demo Bank",
+    "financial_year": "FY2099",
+    "fy_label": "2098-99",
+    "filename": "demo_fy2099.pdf",
+    "page_start": 5,
+    "page_end": 5,
+    "pages": [
+     5
+    ],
+    "chunk_id": "demo_fy2099|demo|c500|00005"
+   },
+   "task_category": "summary",
+   "term": null,
+   "verification_status": "auto-checked",
+   "generation": {
+    "method": "synthetic demo, written for pipeline tests"
+   },
+   "synthetic": true,
+   "checks": {
+    "failures": [],
+    "numbers": {
+     "response": {
+      "ok": true,
+      "n_numbers": 4,
+      "failures": [],
+      "checked": [
+       {
+        "number": "120",
+        "unit": null,
+        "status": "plain",
+        "detail": ""
+       },
+       {
+        "number": "FY 2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       },
+       {
+        "number": "1,450",
+        "unit": null,
+        "status": "plain",
+        "detail": ""
+       },
+       {
+        "number": "21,300",
+        "unit": null,
+        "status": "plain",
+        "detail": ""
+       }
+      ]
+     },
+     "instruction": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "FY2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo_008_fact_extraction",
+   "instruction": "What capital adequacy ratio did Demo Bank report for FY2098-99?",
+   "context": "SYNTHETIC TEST DOCUMENT - Demo Bank is fictional. Schedule 3 - Deposits (₹ in thousands) Term deposits 85,61,20,450 Savings deposits 39,78,79,550. The capital adequacy ratio (CRAR) was 16.8% under Basel III.",
+   "response": "Demo Bank's capital adequacy ratio (CRAR) was 16.8% under Basel III.\n\nSource: Demo Bank Annual Report 2098-99, PDF p. 4",
+   "source": {
+    "doc_id": "demo_fy2099",
+    "company": "Demo Bank",
+    "financial_year": "FY2099",
+    "fy_label": "2098-99",
+    "filename": "demo_fy2099.pdf",
+    "page_start": 4,
+    "page_end": 4,
+    "pages": [
+     4
+    ],
+    "chunk_id": "demo_fy2099|demo|c500|00004"
+   },
+   "task_category": "fact_extraction",
+   "term": null,
+   "verification_status": "auto-checked",
+   "generation": {
+    "method": "synthetic demo, written for pipeline tests"
+   },
+   "synthetic": true,
+   "checks": {
+    "failures": [],
+    "numbers": {
+     "response": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "16.8",
+        "unit": "percent",
+        "status": "exact",
+        "detail": ""
+       }
+      ]
+     },
+     "instruction": {
+      "ok": true,
+      "n_numbers": 1,
+      "failures": [],
+      "checked": [
+       {
+        "number": "FY2098-99",
+        "unit": null,
+        "status": "year_ok",
+        "detail": ""
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo_009_abstention",
+   "instruction": "What was Demo Bank's standalone net profit for FY2098-99?",
+   "context": "SYNTHETIC TEST DOCUMENT - Demo Bank is fictional. Demo Bank opened 120 new branches during FY 2098-99, taking its network to 1,450 branches. Its employee headcount was 21,300.",
+   "response": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+   "source": {
+    "doc_id": "demo_fy2099",
+    "company": "Demo Bank",
+    "financial_year": "FY2099",
+    "fy_label": "2098-99",
+    "filename": "demo_fy2099.pdf",
+    "page_start": 5,
+    "page_end": 5,
+    "pages": [
+     5
+    ],
+    "chunk_id": "demo_fy2099|demo|c500|00005"
+   },
+   "task_category": "abstention",
+   "term": null,
+   "verification_status": "auto-checked",
+   "generation": {
+    "method": "synthetic demo, written for pipeline tests"
+   },
+   "synthetic": true,
+   "checks": {
+    "failures": []
+   }
+  }
+ ]
+}

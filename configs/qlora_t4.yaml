@@ -1,0 +1,41 @@
+# QLoRA training on a Google Colab T4 (16 GB VRAM, compute capability 7.5: fp16 yes, bf16 NO).
+# Every value is explained in docs/TRAINING_GUIDE.md.
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct          # Apache-2.0, not gated (verified on the model card, 2026-11-24)
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  family: qwen2
+
+quantization:                               # 4-bit base weights (frozen), as in the QLoRA paper
+  load_in_4bit: true
+  quant_type: nf4                           # NormalFloat4: quantiles of a normal distribution (weights ~ N(0, s))
+  double_quant: true                        # also quantise the per-block scales (~0.4 bit/param saved)
+  compute_dtype: float16                    # T4 has no bf16; matmuls de-quantise to fp16
+
+lora:
+  r: 16                                     # adapter rank
+  alpha: 32                                 # scaling = alpha / r = 2
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]  # all linear layers
+
+training:
+  max_seq_length: 2048                      # longer conversations are dropped (reported), never truncated
+  num_train_epochs: 3
+  learning_rate: 2.0e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.0
+  max_grad_norm: 0.3                        # QLoRA paper setting
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8            # effective batch = 16 sequences
+  optim: paged_adamw_8bit                   # 8-bit optimizer states, paged to CPU RAM on memory spikes
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+  logging_steps: 2
+  eval_steps: 10
+  save_steps: 10
+  save_total_limit: 3
+  load_best_model_at_end: true              # keep the adapter with the lowest validation loss
+  seed: 42

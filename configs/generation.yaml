@@ -1,0 +1,17 @@
+# Teacher generation (notebook 01, Colab T4).
+teacher:
+  name: Qwen/Qwen2.5-7B-Instruct            # Apache-2.0, not gated (verified on the model card, 2026-11-24)
+  revision: a09a35458c702b33eeacc393d103063234e8bc28
+quantization:
+  load_in_4bit: true                        # ~5.5 GB VRAM for 7B in NF4
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: float16
+generation:
+  batch_size: 8
+  do_sample: false                          # greedy: reproducible
+  repetition_penalty: 1.0
+  default_max_new_tokens: 256
+  max_new_tokens:
+    summary: 384
+    terminology: 320

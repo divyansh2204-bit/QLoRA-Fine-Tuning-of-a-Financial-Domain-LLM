@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finllm"
+version = "0.1.0"
+description = "QLoRA fine-tuning of a small open-weight LLM on Indian bank annual-report instruction data"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
+markers = [
+  "slow: builds a tiny random model and runs a few optimisation steps on CPU",
+  "realdata: needs data/source exported from the RAG project (skipped if absent)",
+]

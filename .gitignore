@@ -1,0 +1,42 @@
+# ---- Never commit: weights, adapters, checkpoints, archives, generated data, extracted report text, secrets ----
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.ckpt
+*.zip
+*.jsonl
+.env
+.env.*
+.venv/
+venv/
+
+# model / training outputs
+models/
+outputs/
+checkpoints/
+adapters/
+**/checkpoint-*/
+wandb/
+runs/
+
+# data derived from the annual reports (extracted text, chunks, generated dataset, splits)
+data/source/
+data/generation/
+data/dataset/
+data/rag/
+colab_inputs/
+results/colab/*/*
+!results/colab/generation/.gitkeep
+!results/colab/training/.gitkeep
+results/smoke/
+
+# python / tooling
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.hf_cache/

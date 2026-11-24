@@ -1,0 +1,45 @@
+# Data import, leakage exclusion, candidate selection and splitting. Paths are relative to the project root
+# unless absolute; `~` is expanded.
+rag_project_dir: ~/Desktop/bank-annual-report-rag          # READ-ONLY source project
+rag_files:
+  chunks: data/processed/chunks/mpnet_c500.jsonl            # source chunks for generation (500 tokens, 75 overlap)
+  pages: data/processed/pages.jsonl                         # only gold pages are read (leakage checks)
+  benchmark: data/benchmark/questions.json                  # 20-question benchmark (gold: NEEDS HUMAN VERIFICATION)
+  rag_outputs: results/answers/mpnet_1000_5_on_dense.jsonl  # saved RAG answers of the RAG default configuration
+  rag_context_chunks: data/processed/chunks/mpnet_c1000.jsonl  # texts of the chunks the RAG generator saw
+
+outputs:
+  eligible_chunks: data/source/eligible_chunks.jsonl
+  gold_pages: data/source/gold_pages.jsonl
+  leakage_report: data/source/leakage_report.json
+  benchmark_copy: data/benchmark/questions.json
+  rag_outputs: data/rag/rag_outputs.jsonl
+  rag_contexts: data/rag/benchmark_rag_contexts.jsonl
+  generation_plan: data/generation/generation_plan.jsonl
+  generation_plan_stats: data/generation/generation_plan_stats.json
+
+leakage:
+  shingle_n: 5                # word 5-grams
+  near_dup_threshold: 0.5     # containment (either direction) vs any gold page
+  min_answer_digits: 3        # answer figures with fewer digits (e.g. "8") are too generic to exclude on
+
+selection:
+  seed: 42
+  min_chars: 400
+  min_chunk_gap: 2            # selected chunks of a document are >= 2 chunk indices apart (chunks overlap 75 tokens)
+  quotas:                     # ~660 teacher candidates for a 300-500 final target (failures are expected)
+    fact_extraction: 220
+    comparison: 140
+    unit_interpretation: 80
+    summary: 110
+    terminology: 110
+
+splits:                       # document-level split: a report is entirely in one split
+  seed: 42
+  validation_docs: [hdfc_fy2023, icici_fy2024]
+  test_docs: [axis_fy2025, kotak_fy2024]
+  near_dup_threshold: 0.6     # cross-split near-duplicate threshold (instruction+context shingles)
+
+abstention:
+  fraction: 0.12              # derived abstention examples, as a fraction of auto-checked teacher examples
+  seed: 42

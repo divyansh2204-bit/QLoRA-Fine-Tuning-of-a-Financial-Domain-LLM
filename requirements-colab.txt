@@ -1,0 +1,8 @@
+# Installed by both Colab notebooks. torch is NOT reinstalled: Colab's preinstalled CUDA build is used and its
+# version is recorded in run_metadata.json (bitsandbytes needs torch>=2.4, transformers needs Python>=3.11).
+transformers==5.22.2
+peft==0.21.3
+accelerate==1.15.0
+datasets==5.1.0
+bitsandbytes==0.50.2
+PyYAML==6.0.4
