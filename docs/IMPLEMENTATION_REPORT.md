@@ -76,7 +76,7 @@ own reported 14/17 and 3/3, which shows the two projects score identically.
 | Item | Status |
 |---|---|
 | Benchmark gold answers | NEEDS HUMAN VERIFICATION (inherited from the RAG project) |
-| Generated dataset | final: 420 teacher examples `auto-checked` + 50 derived abstention = 470 (train 383 / validation 42 / test 45); 4 known weak records listed in DATASET_DESIGN.md §9.1 |
+| Generated dataset | final: 420 teacher examples `auto-checked` + 50 derived abstention = 470 (train 383 / validation 42 / test 45); "H" → "₹" glyph normalisation on 9 records (DATASET_DESIGN.md §10); 2 known weak records listed in §9.1 |
 | Training | PENDING — not yet run |
 | Base / fine-tuned evaluation | PENDING — not yet run |
 | RAG comparison | RAG side available (saved outputs); comparison PENDING |
@@ -113,7 +113,15 @@ own reported 14/17 and 3/3, which shows the two projects score identically.
   → score) run inside the unpacked `training_inputs.zip` with the tiny CPU model.
 * `colab_inputs/training_inputs.zip` (0.73 MB) built; COLAB_RUN_INSTRUCTIONS.md Part 2 written.
 
-## 7. Results
+## 7. Rupee-glyph normalisation (2026-11-25)
+
+"H" → "₹" for clear rupee-glyph artefacts in instruction, response and grounding excerpt (`src/finllm/glyphs.py`),
+recorded per record (`normalised_fields`); ambiguous cases exclude the item. 6 generated candidates normalised (all
+accepted), 1 excluded (already failing another check), 3 abstention excerpts normalised; counts unchanged (470;
+383 / 42 / 45). Two classification bugs found on the first run and fixed (hyphenated half-year "H2-2025"; "face value
+H 5"). `training_inputs.zip` rebuilt. 178 tests pass. Details: DATASET_DESIGN.md §10.
+
+## 8. Results
 
 **PENDING — not yet run.** To be filled in Phase D with the real numbers from `results/colab/training/`:
 training/validation loss curves, model comparison table (base / fine-tuned × closed-book / same-context; RAG),

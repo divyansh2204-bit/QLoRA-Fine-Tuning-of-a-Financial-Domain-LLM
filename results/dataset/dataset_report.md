@@ -7,6 +7,7 @@
 * Duplicates removed: 1
 * **Teacher examples accepted (auto-checked): 420** (minimum 300: met)
 * Derived abstention examples: 50 auto-checked of 50
+* Rupee-glyph normalisation (rupee-glyph-H-v1, 'H' -> '₹'): 6 candidates normalised (6 of them accepted), 1 excluded as ambiguous; banks using 'H' for ₹: axis, hdfc, kotak, sbi
 * **Final dataset: 470** — train 383 (axis_fy2023, axis_fy2024, axis_fy2026, hdfc_fy2024, hdfc_fy2025, hdfc_fy2026, icici_fy2023, icici_fy2025, icici_fy2026, kotak_fy2023, kotak_fy2025, kotak_fy2026, sbi_fy2023, sbi_fy2024, sbi_fy2025, sbi_fy2026), validation 42 (hdfc_fy2023, icici_fy2024), test 45 (axis_fy2025, kotak_fy2024)
 * Cross-split overlap clean: True; removed cross-split near-duplicates: 0
 
@@ -14,7 +15,7 @@
 
 | Check | Items removed |
 |---|---|
-| comparison without two figures (quality) | 76 |
+| comparison without two figures (quality) | 75 |
 | number not grounded (value + unit) | 45 |
 | instruction not a question (quality) | 41 |
 | unsupported comparative claim (quality) | 24 |
@@ -24,6 +25,7 @@
 | comparison that compares nothing (quality) | 5 |
 | parse / missing fields | 2 |
 | compared figures not from same statement (quality) | 2 |
+| ambiguous 'H' rupee glyph (excluded) | 1 |
 | duplicate instruction | 1 |
 | unsupported direction (quality) | 1 |
 | terminology term missing | 1 |
@@ -32,6 +34,7 @@
 
 | Check | Before repair | After repair |
 |---|---|---|
+| ambiguous 'H' rupee glyph (excluded) | 1 | 1 |
 | parse / missing fields | 2 | 2 |
 | leakage | 0 | 0 |
 | source reference | 0 | 0 |

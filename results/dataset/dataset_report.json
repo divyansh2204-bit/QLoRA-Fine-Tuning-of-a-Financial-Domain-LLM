@@ -16,8 +16,42 @@
   "abstention_auto_checked": 50,
   "min_final": 300,
   "teacher_target_met": true,
+  "glyph_normalisation": {
+    "rule": "rupee-glyph-H-v1",
+    "banks_using_H_for_rupee": [
+      "axis",
+      "hdfc",
+      "kotak",
+      "sbi"
+    ],
+    "candidates_normalised": 6,
+    "candidates_normalised_by_field": {
+      "context": 6,
+      "response": 2,
+      "instruction": 1
+    },
+    "candidates_excluded_ambiguous": 1,
+    "excluded_ids": [
+      "hdfc_fy2025_mpnet_c500_00250__comparison"
+    ],
+    "accepted_normalised": 6,
+    "accepted_normalised_ids": [
+      "kotak_fy2025_mpnet_c500_00285__comparison",
+      "kotak_fy2025_mpnet_c500_00887__fact_extraction",
+      "sbi_fy2024_mpnet_c500_00017__terminology",
+      "sbi_fy2024_mpnet_c500_00414__unit_interpretation",
+      "sbi_fy2025_mpnet_c500_00055__terminology",
+      "sbi_fy2025_mpnet_c500_00260__unit_interpretation"
+    ],
+    "abstention_normalised_ids": [
+      "axis_fy2023_mpnet_c500_00011__abstention",
+      "hdfc_fy2023_mpnet_c500_00082__abstention",
+      "sbi_fy2024_mpnet_c500_00279__abstention"
+    ],
+    "eligible_chunks_with_ambiguous_H_not_used_for_abstention": 12
+  },
   "removal_waterfall": {
-    "comparison without two figures (quality)": 76,
+    "comparison without two figures (quality)": 75,
     "number not grounded (value + unit)": 45,
     "instruction not a question (quality)": 41,
     "unsupported comparative claim (quality)": 24,
@@ -27,11 +61,13 @@
     "comparison that compares nothing (quality)": 5,
     "parse / missing fields": 2,
     "compared figures not from same statement (quality)": 2,
+    "ambiguous 'H' rupee glyph (excluded)": 1,
     "duplicate instruction": 1,
     "unsupported direction (quality)": 1,
     "terminology term missing": 1
   },
   "failing_each_check_after_repair": {
+    "ambiguous 'H' rupee glyph (excluded)": 1,
     "parse / missing fields": 2,
     "leakage": 0,
     "source reference": 0,
@@ -58,6 +94,7 @@
     "duplicate instruction": 1
   },
   "failing_each_check_before_repair": {
+    "ambiguous 'H' rupee glyph (excluded)": 1,
     "parse / missing fields": 2,
     "leakage": 0,
     "source reference": 0,
@@ -94,10 +131,11 @@
       "summary_bullets": 16,
       "quality:target_as_actual": 11,
       "teacher_declined": 3,
-      "parse": 2,
       "missing_fields": 2,
+      "parse": 2,
       "quality:compared_figures_not_from_same_statement": 2,
       "term_not_mentioned": 2,
+      "excluded:ambiguous_H_glyph": 1,
       "duplicate_of": 1,
       "quality:unsupported_direction": 1
     },
@@ -109,8 +147,8 @@
         "response_number_not_grounded": 33,
         "teacher_declined": 1,
         "quality:target_as_actual": 2,
-        "parse": 1,
         "missing_fields": 1,
+        "parse": 1,
         "term_not_mentioned": 2,
         "quality:unsupported_comparative": 1
       },
@@ -122,6 +160,7 @@
         "quality:unsupported_comparative": 19,
         "quality:instruction_not_a_question": 21,
         "quality:target_as_actual": 2,
+        "excluded:ambiguous_H_glyph": 1,
         "response_length": 3,
         "teacher_declined": 1,
         "quality:compared_figures_not_from_same_statement": 2,
@@ -131,8 +170,8 @@
       "summary": {
         "_total": 110,
         "_passed": 89,
-        "parse": 1,
         "missing_fields": 1,
+        "parse": 1,
         "summary_bullets": 16,
         "quality:target_as_actual": 3,
         "duplicate_of": 1,

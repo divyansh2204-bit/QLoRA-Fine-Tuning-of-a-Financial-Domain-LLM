@@ -136,7 +136,8 @@ number is reported and no training zip is built.
 
 ### What you need
 
-* `colab_inputs/training_inputs.zip` (≈0.7 MB): code (`src/finllm`, `scripts/train.py`, `scripts/make_plots.py`,
+* `colab_inputs/training_inputs.zip` (≈0.7 MB; **rebuilt 2026-11-25 after the "H" → "₹" glyph normalisation** —
+  use this version, not an earlier download): code (`src/finllm`, `scripts/train.py`, `scripts/make_plots.py`,
   `evaluation/evaluate.py|score.py|compare.py`), `configs/qlora_t4.yaml`, `configs/eval.yaml`,
   `requirements-colab.txt`, the dataset splits (**train 383, validation 42, test 45**; document-level), the 20-question
   benchmark, the RAG generator's sources for each benchmark question, the 37 gold pages (for the unsupported-number
@@ -156,7 +157,8 @@ number is reported and no training zip is built.
    1. GPU check — stops with a message if there is no GPU.
    2. Unzip to `/content/work` (optional resume: see below) and print the manifest.
    3. `pip install -r requirements-colab.txt` (same pins as the generation run).
-   4. Prints the dataset counts: must be `{'train': 383, 'validation': 42, 'test': 45}`.
+   4. Prints the dataset counts: must be `{'train': 383, 'validation': 42, 'test': 45}` (unchanged by the glyph
+      normalisation; 9 records — 8 train, 1 validation — carry `normalised_fields`).
    5. **Baseline:** `evaluation/evaluate.py --system base` — the 4-bit base model answers the 20 benchmark questions
       closed-book, the same 20 with the RAG sources, and the 45 internal test items; answers + latency saved per
       batch to `outputs/eval/base/*.jsonl`.

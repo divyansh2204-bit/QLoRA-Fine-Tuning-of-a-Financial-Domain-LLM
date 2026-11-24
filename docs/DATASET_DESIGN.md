@@ -254,7 +254,38 @@ supervised (answer) tokens in train.
 |---|---|
 | `icici_fy2023_mpnet_c500_00058__fact_extraction` | source chunk ends mid-figure ("… i.e. ₹ 10."); the answer "₹ 10" is faithful to the chunk but misleading (the scale unit is cut off) |
 | `kotak_fy2026_mpnet_c500_00076__fact_extraction` | answer "₹74,146.59" drops "crore" (the question says "in crore rupees"); the currency-only rule accepts it |
-| `kotak_fy2025_mpnet_c500_00285__comparison`, `kotak_fy2025_mpnet_c500_00887__fact_extraction` | rupee-glyph extraction artefact "H 3,283.11 crore" copied from the PDF text |
 
-Together 4 of 470 (0.9 %). Excluding them would need an explicit decision (the checks are frozen); the training zip
-contains them. Section 8.4's limitations (teacher definitions, filler phrases, topic overlap with Q07) still apply.
+Together 2 of 470 (0.4 %). The two "H 3,283.11 crore" glyph records listed here earlier are fixed by section 10.
+Section 8.4's limitations (teacher definitions, filler phrases, topic overlap with Q07) still apply.
+
+## 10. Rupee-glyph normalisation "H" → "₹" (disclosed data fix, 2026-11-25)
+
+**Problem.** Some report PDFs render the rupee sign with a glyph that text extraction turns into the letter "H"
+("H 3,283.11 crore"); the teacher copied it into answers. **Fix** (`src/finllm/glyphs.py`, rule `rupee-glyph-H-v1`,
+applied by `scripts/build_dataset.py` before validation): every "H" directly before a number is classified, and only
+clear cases are changed to "₹" — in the instruction, the response **and** the source excerpt used for grounding (the
+grounding excerpts in `chunk_texts`, each record's `context` and the abstention pool are normalised by the same
+deterministic function, so the grounding check still compares like with like).
+
+| Class | Pattern | Action |
+|---|---|---|
+| ₹ (unit) | "H" + number + crore / lakh / billion / million / thousand / trillion (also ranges "H10- 50 Lakh") | → "₹" |
+| ₹ (marker) | "H" + number + "/-", "each", "per (equity) share", "paid up"; or "face value (of)" / "dividend of" directly before "H" | → "₹" |
+| ₹ (same bank) | "H" + a formatted amount (digit grouping or decimals: "H 10,000", "H 2.50") in an excerpt of a bank whose excerpts contain at least one "H <number> <unit>" case — SBI, Kotak, Axis, HDFC (not ICICI) | → "₹" |
+| not ₹ | half-years "H1 FY25", "H2 2025", "H2-2025", "H1FY23"; "H2H" (host-to-host) | unchanged |
+| ambiguous | anything else (e.g. "H800–H900" without unit) | item **excluded** (never guessed); such excerpts are not used as abstention contexts |
+
+Every change is recorded on the record: `normalised_fields` (e.g. `["context", "response"]`) and `normalisation`
+(rule, replacement, per-field count and example snippets). Responses are otherwise unchanged; numbers and units are
+not touched. Two rules were added after inspecting the first run of the normaliser: "H2-2025" is a half-year (it
+had been classified ambiguous) and "face value H 5" is ₹ (its item had been excluded). Tests: `tests/test_glyphs.py`.
+
+**Result (frozen checks re-run on all 660 items + abstention):** 6 generated candidates normalised (all 6 accepted;
+5 only in the excerpt, plus the two Kotak records whose answers read "₹ 3,283.11 crore" and "₹ 10,000"),
+1 candidate excluded as ambiguous (`hdfc_fy2025_mpnet_c500_00250__comparison`, "H800–H900"; it also failed
+`comparison_without_two_figures`, so no previously accepted item was lost), 3 abstention examples with a normalised
+excerpt, 12 eligible excerpts with an ambiguous "H" no longer used as abstention contexts (this changed the seeded
+choice of 9 abstention excerpts in train). **Counts unchanged: 420 teacher + 50 abstention = 470; train 383 /
+validation 42 / test 45; 9 final records carry `normalised_fields`; no final instruction or answer contains
+"H" + number.** The frozen check code (`numbers.py`, `quality.py`, `validation.py`, `leakage.py`, `repair.py`,
+`configs/`) is unchanged.

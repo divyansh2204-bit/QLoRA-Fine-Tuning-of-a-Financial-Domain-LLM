@@ -31,6 +31,7 @@ from pathlib import Path
 import _bootstrap  # noqa: F401
 
 from finllm.colab import safe_unzip
+from finllm.glyphs import RULE_VERSION as GLYPH_RULE, bank_of, banks_using_h, normalise, normalise_record
 from finllm.io_utils import load_yaml, read_jsonl, write_json, write_jsonl
 from finllm.leakage import LeakageIndex
 from finllm.paths import resolve
@@ -43,6 +44,7 @@ from finllm.validation import (build_record, failure_summary, find_duplicates, r
 # order in which a failing record is attributed to ONE check (the first one it fails) in the removal waterfall:
 # substantive content checks first, then format, then the (repairable) missing bank/FY
 WATERFALL = [
+    ("ambiguous 'H' rupee glyph (excluded)", ("excluded:ambiguous_H_glyph",)),
     ("parse / missing fields", ("parse", "missing_fields")),
     ("leakage", ("leakage:",)),
     ("source reference", ("bad_page_range", "pages_inconsistent", "chunk_doc_mismatch", "unknown_chunk",
@@ -137,13 +139,29 @@ def main() -> None:
     leak = LeakageIndex.build(questions, gold, near_dup_threshold=lk["near_dup_threshold"],
                               shingle_n=lk["shingle_n"], min_answer_digits=lk["min_answer_digits"])
     eligible = read_jsonl(o["eligible_chunks"])
+    # 0. rupee-glyph normalisation "H" -> "₹" (finllm.glyphs): the SAME function is applied to the grounding excerpts,
+    #    the record contexts/instructions/responses and the abstention pool, so grounding still matches.
+    h_banks = banks_using_h((c["doc_id"], c["text"]) for c in eligible)
+    pool, pool_ambiguous = [], 0
+    for c in eligible:
+        original = dict(c)                            # abstention contexts start from the ORIGINAL text, so that
+        c["text"], _, amb = normalise(c["text"], bank_of(c["doc_id"]) in h_banks)   # normalise_record records it
+        if amb:
+            pool_ambiguous += 1                       # never used as an abstention context
+        else:
+            pool.append(original)
     chunk_texts = {c["chunk_id"]: c["text"] for c in eligible}
 
     def validate(r):
-        return validate_record(r, leak=leak, chunk_texts=chunk_texts)
+        r = validate_record(r, leak=leak, chunk_texts=chunk_texts)
+        if r.get("glyph_ambiguous"):
+            r["verification_status"] = "failed-check"
+            r["checks"]["failures"].append("excluded:ambiguous_H_glyph")
+        return r
 
-    # 1. all checks on every item
-    records = [validate(build_record(plan[i], raw[i])) for i in sorted(raw)]
+    # 1. all checks on every item (after glyph normalisation)
+    records = [validate(normalise_record(build_record(plan[i], raw[i]), bank_of(plan[i]["doc_id"]) in h_banks))
+               for i in sorted(raw)]
     for r in records:
         r["generation"]["raw_file"] = raw[r["id"]].get("_raw_file")
         r["generation"]["prompt_version"] = raw[r["id"]].get("prompt_version")
@@ -169,8 +187,8 @@ def main() -> None:
     waterfall = Counter(attribute(r["checks"]["failures"]) for r in records if r["verification_status"] != "auto-checked")
     # 5. derived abstention
     ab = cfg["abstention"]
-    abst = [validate(a) for a in derive_abstention_examples(passed, eligible, round(ab["fraction"] * len(passed)),
-                                                            seed=ab["seed"])]
+    abst = [validate(normalise_record(a, bank_of(a["source"]["doc_id"]) in h_banks))
+            for a in derive_abstention_examples(passed, pool, round(ab["fraction"] * len(passed)), seed=ab["seed"])]
     abst_ok = [a for a in abst if a["verification_status"] == "auto-checked"]
     out = resolve(args.out_dir)
     write_jsonl(out / "all_candidates.jsonl", records + abst)
@@ -184,6 +202,16 @@ def main() -> None:
         "teacher_records_auto_checked": len(passed),
         "abstention_derived": len(abst), "abstention_auto_checked": len(abst_ok),
         "min_final": args.min_final, "teacher_target_met": enough,
+        "glyph_normalisation": {
+            "rule": GLYPH_RULE, "banks_using_H_for_rupee": sorted(h_banks),
+            "candidates_normalised": sum(1 for r in records if r.get("normalised_fields")),
+            "candidates_normalised_by_field": dict(Counter(f for r in records for f in r.get("normalised_fields", []))),
+            "candidates_excluded_ambiguous": sum(1 for r in records if r.get("glyph_ambiguous")),
+            "excluded_ids": sorted(r["id"] for r in records if r.get("glyph_ambiguous")),
+            "accepted_normalised": sum(1 for r in passed if r.get("normalised_fields")),
+            "accepted_normalised_ids": sorted(r["id"] for r in passed if r.get("normalised_fields")),
+            "abstention_normalised_ids": sorted(a["id"] for a in abst if a.get("normalised_fields")),
+            "eligible_chunks_with_ambiguous_H_not_used_for_abstention": pool_ambiguous},
         "removal_waterfall": dict(waterfall.most_common()),
         "failing_each_check_after_repair": check_counts(records),
         "failing_each_check_before_repair": check_counts([{"checks": {"failures": f}} for f in before_repair.values()]),
@@ -235,7 +263,12 @@ def write_md(path: Path, rep: dict, sample: list[dict]) -> None:
          f"* Duplicates removed: {rep['duplicates_removed']}",
          f"* **Teacher examples accepted (auto-checked): {rep['teacher_records_auto_checked']}** "
          f"(minimum {rep['min_final']}: {'met' if rep['teacher_target_met'] else 'NOT met'})",
-         f"* Derived abstention examples: {rep['abstention_auto_checked']} auto-checked of {rep['abstention_derived']}"]
+         f"* Derived abstention examples: {rep['abstention_auto_checked']} auto-checked of {rep['abstention_derived']}",
+         f"* Rupee-glyph normalisation ({rep['glyph_normalisation']['rule']}, 'H' -> '₹'): "
+         f"{rep['glyph_normalisation']['candidates_normalised']} candidates normalised "
+         f"({rep['glyph_normalisation']['accepted_normalised']} of them accepted), "
+         f"{rep['glyph_normalisation']['candidates_excluded_ambiguous']} excluded as ambiguous; banks using 'H' for ₹: "
+         f"{', '.join(rep['glyph_normalisation']['banks_using_H_for_rupee'])}"]
     if rep.get("final") is not None:
         L += [f"* **Final dataset: {rep['final']}** — " + ", ".join(
             f"{k} {v['n']} ({', '.join(v['docs'])})" for k, v in rep["splits"].items()),

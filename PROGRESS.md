@@ -66,10 +66,17 @@ All GPU-dependent results are **PENDING — not yet run** until Phase D.
   splits; full notebook-02 command sequence inside the unpacked bundle (tiny CPU model).
 - `colab_inputs/training_inputs.zip` (0.73 MB) built; COLAB_RUN_INSTRUCTIONS.md Part 2 written.
 
+- 2026-11-25 — **Rupee-glyph fix (before training).** `src/finllm/glyphs.py`: clear "H"-for-₹ cases (unit after,
+  rupee marker, or formatted amount in a bank that uses "H" for ₹ — SBI/Kotak/Axis/HDFC) normalised to "₹" in
+  instruction, response and grounding excerpt; half-years/H2H untouched; ambiguous → item excluded. Recorded in
+  `normalised_fields`; disclosed in DATASET_DESIGN.md §10. Frozen checks re-run on everything: 6 candidates normalised
+  (all accepted), 1 excluded (already failing), 3 abstention excerpts normalised; **counts unchanged: 470 =
+  train 383 / validation 42 / test 45**; 0 final instructions/answers with "H"+number. Training zip rebuilt;
+  COLAB_RUN_INSTRUCTIONS Part 2 updated. 178 tests pass.
+
 ## Next
-- **Owner (Phase B2):** run `notebooks/02_train_qlora_colab.ipynb` on a Colab T4 with `colab_inputs/training_inputs.zip`
-  (docs/COLAB_RUN_INSTRUCTIONS.md Part 2, ≈1–1.75 h, estimate); put `training_outputs_*.zip` in
-  `results/colab/training/`; then ask for Phase D.
-- Owner (optional decision): keep or exclude the 4 weak records of DATASET_DESIGN.md §9.1 (excluding requires a rebuild
-  of the training zip before B2).
+- **Owner (Phase B2):** run `notebooks/02_train_qlora_colab.ipynb` on a Colab T4 with the **rebuilt**
+  `colab_inputs/training_inputs.zip` (docs/COLAB_RUN_INSTRUCTIONS.md Part 2, ≈1–1.75 h, estimate); put
+  `training_outputs_*.zip` in `results/colab/training/`; then ask for Phase D.
+- Owner (optional decision): keep or exclude the 2 remaining weak records of DATASET_DESIGN.md §9.1.
 - Owner (any time): verify the 20 benchmark gold answers against the PDFs (NEEDS HUMAN VERIFICATION).
