@@ -36,7 +36,7 @@ def test_build_dataset_end_to_end_with_mock_teacher(tmp_path):
     write_jsonl(raw, [{"id": p["id"], "parsed": mock_teacher(p), "parse_error": None, "truncated": False,
                        "raw_output": "", "teacher": {"model": "MOCK"}, "prompt_version": "mock"} for p in plan])
     r = subprocess.run([sys.executable, str(ROOT / "scripts/build_dataset.py"), "--raw", str(raw),
-                        "--out-dir", str(tmp_path / "ds"), "--report-dir", str(tmp_path / "rep")],
+                        "--out-dir", str(tmp_path / "ds"), "--report-dir", str(tmp_path / "rep"), "--min-final", "0"],
                        capture_output=True, text=True, timeout=900, cwd=ROOT)
     assert r.returncode == 0, r.stderr[-3000:]
     rep = json.loads((tmp_path / "rep/dataset_report.json").read_text())
@@ -52,3 +52,25 @@ def test_build_dataset_end_to_end_with_mock_teacher(tmp_path):
             assert x["verification_status"] == "auto-checked" and not x["checks"]["failures"]
     allc = read_jsonl(tmp_path / "ds/all_candidates.jsonl")
     assert {x["verification_status"] for x in allc} <= {"auto-checked", "failed-check"}
+
+
+@pytest.mark.realdata
+@pytest.mark.slow
+@pytest.mark.skipif(not PLAN.exists(), reason="run Phase A data steps first")
+def test_below_minimum_writes_no_splits_and_later_raw_file_wins(tmp_path):
+    plan = read_jsonl(PLAN)
+    r1, r2 = tmp_path / "r1.jsonl", tmp_path / "r2.jsonl"
+    rows = [{"id": p["id"], "parsed": mock_teacher(p), "parse_error": None, "truncated": False, "raw_output": "",
+             "teacher": {"model": "MOCK"}, "prompt_version": "gen-v1"} for p in plan]
+    write_jsonl(r1, rows)
+    write_jsonl(r2, [{**rows[0], "parsed": None, "parse_error": "invalid_json", "prompt_version": "gen-v2"}])
+    r = subprocess.run([sys.executable, str(ROOT / "scripts/build_dataset.py"), "--raw", str(r1), str(r2),
+                        "--out-dir", str(tmp_path / "ds"), "--report-dir", str(tmp_path / "rep"),
+                        "--min-final", "100000"], capture_output=True, text=True, timeout=900, cwd=ROOT)
+    assert r.returncode == 0, r.stderr[-3000:]
+    rep = json.loads((tmp_path / "rep/dataset_report.json").read_text())
+    assert rep["final"] is None and not rep["teacher_target_met"]
+    assert not (tmp_path / "ds/train.jsonl").exists()                    # no splits -> no training zip possible
+    first = next(x for x in read_jsonl(tmp_path / "ds/all_candidates.jsonl") if x["id"] == rows[0]["id"])
+    assert first["generation"]["prompt_version"] == "gen-v2" and first["verification_status"] == "failed-check"
+    assert sum(rep["removal_waterfall"].values()) + rep["teacher_records_auto_checked"] == len(plan)

@@ -40,3 +40,7 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .hf_cache/
+
+# generated dataset content (examples) — never commit
+results/dataset/accepted_examples_sample.md
+results/dataset/round1_accepted_examples_sample.md

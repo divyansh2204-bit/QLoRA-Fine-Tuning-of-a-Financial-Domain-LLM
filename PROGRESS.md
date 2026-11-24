@@ -8,8 +8,10 @@ Authoritative spec: `docs/spec.md` (section 16 overrides sections 1–15).
 | Phase | Who | What | Status |
 |---|---|---|---|
 | A | Claude Code | Leakage-filtered chunk export → `colab_inputs/generation_inputs.zip`; generation prompts + task categories; notebook 01 (generation); validation, splitting, training config/script, notebook 02 (baseline → QLoRA → fine-tuned eval → plots → zip); inference + evaluation code; tests (tiny/mocked models); `docs/COLAB_RUN_INSTRUCTIONS.md` Part 1; docs drafts; git commit; private GitHub repo `banking-llm-qlora-finetune`; push | done (see log) |
-| B1 | Owner | Run notebook 01 on Colab T4, put its zip in `results/colab/generation/` | **NEXT** |
-| C | Claude Code | Unpack, validate, dedupe, leakage checks, splits, real counts → `colab_inputs/training_inputs.zip`; COLAB_RUN_INSTRUCTIONS Part 2; commit, push | waiting |
+| B1 | Owner | Run notebook 01 on Colab T4, put its zip in `results/colab/generation/` | done (2026-11-24) |
+| C (round 1) | Claude Code | Validate round 1, repair, quality checks; < 300 → regeneration plan + bundle + notebook mode | done (2026-11-25) |
+| B1b | Owner | Run notebook 01 with `regeneration_inputs.zip`, put its zip in `results/colab/generation/` | **NEXT** |
+| C (round 2) | Claude Code | Merge round 2, all checks, splits, real counts → `colab_inputs/training_inputs.zip`; COLAB_RUN_INSTRUCTIONS Part 2; commit, push | waiting |
 | B2 | Owner | Run notebook 02 on Colab T4, put its zip in `results/colab/training/` | waiting |
 | D | Claude Code | Unpack, RAG comparison, error analysis, plots, finish docs with real results; commit, push | waiting |
 
@@ -40,8 +42,23 @@ All GPU-dependent results are **PENDING — not yet run** until Phase D.
 - Phase A committed (e4cbf83); new PRIVATE repo created and pushed:
   https://github.com/divyansh2204-bit/banking-llm-qlora-finetune (branch main). Pre-push forbidden-file check: clean.
 
+- 2026-11-25 — **Phase C, round 1.** Zip `generation_outputs_20261124_192208.zip`: 660/660 generated (T4, 2,139 s,
+  Python 3.13, pinned versions OK, plan SHA matches). Phase A checks reproduce Colab's 166/660.
+- Disclosed repair: 145 items failing ONLY on missing bank/FY got "For <bank>'s <FY> annual report, …" from their own
+  metadata (responses unchanged, `repaired_fields` recorded); all checks re-run on every item; 145/145 then passed.
+- New quality checks (src/finllm/quality.py): metric mismatch, unsupported comparative (cue must be in the same source
+  statement as the figures), unsupported direction, direction contradicts figures, compared figures not from one
+  statement, comparison without two figures / without a comparison, target reported as actual, quantitative question
+  without figure, instruction not a question; "this part/section" counts as referring to the excerpt.
+  Development disclosure in docs/DATASET_DESIGN.md §8.2; checks frozen before the regeneration plan.
+- Result: **248 teacher examples auto-checked (< 300)** + 30 derived abstention. Biggest removers: refers to the
+  excerpt / "this part" 73, too short 73, number not grounded 69, unparseable 44 (42 nested-JSON summaries),
+  unsupported comparative 39. Report: results/dataset/round1_report.md. No splits, no training zip.
+- Regeneration: 412 failed items, prompt gen-v2 → `colab_inputs/regeneration_inputs.zip` (0.44 MB); notebook 01 has a
+  regeneration mode; COLAB_RUN_INSTRUCTIONS.md Part 1b written. 158 tests pass.
+
 ## Next
-- **Owner (Phase B1):** run `notebooks/01_generate_dataset_colab.ipynb` on a Colab T4 with
-  `colab_inputs/generation_inputs.zip` (steps: docs/COLAB_RUN_INSTRUCTIONS.md Part 1, ≈1–1.75 h), put the downloaded
-  `generation_outputs_*.zip` in `results/colab/generation/`, then ask for Phase C.
+- **Owner (Phase B1b):** run the *current* `notebooks/01_generate_dataset_colab.ipynb` on a Colab T4 with
+  `colab_inputs/regeneration_inputs.zip` (docs/COLAB_RUN_INSTRUCTIONS.md Part 1b, ≈30–45 min); put
+  `regeneration_outputs_*.zip` in `results/colab/generation/` next to the round-1 zip; then ask for Phase C (round 2).
 - Owner (any time): verify the 20 benchmark gold answers against the PDFs (NEEDS HUMAN VERIFICATION).

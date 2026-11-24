@@ -80,7 +80,7 @@ def run_generation(plan: list[dict[str, Any]], out_path: str | Path, generate_fn
                 "raw_output": r.text, "parsed": parsed, "parse_error": err, "truncated": bool(r.truncated),
                 "n_input_tokens": r.n_input_tokens, "n_output_tokens": r.n_output_tokens,
                 "batch_latency_s": round(r.batch_latency_s, 3), "max_new_tokens": mnt,
-                "teacher": teacher_meta, "prompt_version": PROMPT_VERSION,
+                "teacher": teacher_meta, "prompt_version": p.get("prompt_version") or PROMPT_VERSION,
                 "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
             })
         append_jsonl(out_path, rows)

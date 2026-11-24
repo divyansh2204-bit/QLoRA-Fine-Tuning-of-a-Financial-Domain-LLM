@@ -74,74 +74,115 @@ for p in ["torch", "transformers", "peft", "accelerate", "datasets", "bitsandbyt
 '''
 
 
+UNPACK_GEN = r"""
+# Unpack the ONE input zip you uploaded to /content (file browser, left sidebar -> folder icon -> upload).
+#   generation_inputs.zip   -> round 1 (all 660 planned items, prompt gen-v1)
+#   regeneration_inputs.zip -> round 2 (only the items that failed round 1, improved prompt gen-v2)
+import glob, json, os, zipfile, pathlib
+WORK = pathlib.Path("/content/work"); WORK.mkdir(exist_ok=True)
+regen = sorted(glob.glob("/content/regeneration_inputs*.zip"))
+gen = sorted(glob.glob("/content/generation_inputs*.zip"))
+if regen:
+    INPUT_ZIP = regen[-1]
+elif gen:
+    INPUT_ZIP = gen[-1]
+else:
+    raise FileNotFoundError("Upload generation_inputs.zip (round 1) or regeneration_inputs.zip (round 2) to /content "
+                            "first (file browser -> upload), then re-run.")
+with zipfile.ZipFile(INPUT_ZIP) as z:
+    for n in z.namelist():
+        assert not n.startswith("/") and ".." not in pathlib.PurePosixPath(n).parts, n
+    z.extractall(WORK)
+os.chdir(WORK)
+M = json.load(open("MANIFEST.json"))
+PLAN = M.get("plan_file", "data/generation/generation_plan.jsonl")
+PREFIX = M.get("output_prefix", "generation_outputs")
+OUTDIR = M.get("outputs_dir", "outputs/generation")
+print(f"MODE: {M.get('mode', 'generation').upper()}  input={INPUT_ZIP}  plan={PLAN} ({M['plan_items']} items)  "
+      f"prompt={M.get('prompt_versions', ['gen-v1'])}  outputs -> {OUTDIR}")
+
+# OPTIONAL RESUME after the VM was recycled: also upload the last <PREFIX>_*.zip you downloaded from this notebook;
+# it is restored so finished items are skipped. (Same VM: nothing needed, /content/work/outputs survives restarts.)
+OUT = WORK / OUTDIR
+prev = sorted(glob.glob(f"/content/{PREFIX}_*.zip"))
+if prev and not OUT.exists():
+    with zipfile.ZipFile(prev[-1]) as z:
+        z.extractall(OUT)
+    print("restored previous progress from", prev[-1])
+OUT.mkdir(parents=True, exist_ok=True)
+"""
+
+
 def nb01() -> nbf.NotebookNode:
     nb = nbf.v4.new_notebook()
     nb.cells = [
-        md(r'''
+        md(r"""
 # 01 — Generate the instruction dataset (teacher model, Colab T4)
 
-**Input:** `generation_inputs.zip` (upload to `/content`). **Output:** `generation_outputs_<timestamp>.zip`
-(download it and put it in `results/colab/generation/` of the project).
+**Round 1 input:** `generation_inputs.zip` → output `generation_outputs_<timestamp>.zip`.
+**Round 2 (regeneration) input:** `regeneration_inputs.zip` → output `regeneration_outputs_<timestamp>.zip`.
+Upload ONE of them to `/content`; the notebook detects the mode from the file name. Put the downloaded output zip
+in `results/colab/generation/` of the project.
 
 What this does: the teacher model **Qwen/Qwen2.5-7B-Instruct** (Apache-2.0, not gated, 4-bit NF4) writes one
-question + answer for each of the planned annual-report excerpts (`data/generation/generation_plan.jsonl`, already
-filtered so that no excerpt touches the held-out benchmark's evidence pages, quotes or answer figures).
+question + answer for each planned annual-report excerpt (already filtered so that no excerpt touches the held-out
+benchmark's evidence pages, quotes or answer figures). Round 2 regenerates only the items that failed the
+automatic checks of round 1, with an improved prompt (`gen-v2`); the checks themselves are unchanged.
 
 **Knowledge-distillation disclosure:** the dataset is written by a larger teacher model; training a smaller model on
 it is a form of knowledge distillation. Numbers are checked automatically against the source excerpt (exact value
 and unit); nothing is reviewed by a human, and records are labelled at most `auto-checked`.
 
-* Runtime: about 1–1.5 h on a T4 for ~660 items (plus ~5 min model download). Greedy decoding (reproducible).
+* Runtime on a T4: round 1 (660 items) took 35 min of generation; round 2 (364 items) ≈ 20–25 min + model load.
 * No Google Drive, no secrets, no Hugging Face login.
-* **Resuming:** every batch is appended to `outputs/generation/raw_generations.jsonl`. If the kernel restarts,
-  just run all cells again: finished items are skipped. If the whole VM is recycled, upload the last
-  `generation_outputs_*.zip` you downloaded together with the input zip; it is restored and generation continues.
-  Use the "package progress now" cell at any time to download a progress zip.
-'''),
+* **Resuming:** every batch is appended to the outputs JSONL. If the kernel restarts, run all cells again:
+  finished items are skipped. If the VM is recycled, upload the last output zip you downloaded together with the
+  input zip; it is restored and generation continues. The "package progress now" cell can be run any time.
+"""),
         code(GPU_CHECK),
-        code(unpack_cell("generation_inputs.zip", "generation_outputs_*.zip", "generation")),
+        code(UNPACK_GEN),
         code(PIP),
         md("### Quick check: generate 8 items first and look at them (they are kept; nothing is wasted)"),
-        code(r'''
-!python scripts/generate_dataset.py --plan data/generation/generation_plan.jsonl --config configs/generation.yaml --out-dir outputs/generation --limit 8
+        code(r"""
+!python scripts/generate_dataset.py --plan {PLAN} --config configs/generation.yaml --out-dir {OUTDIR} --limit 8
 import json, sys
 sys.path.insert(0, "src")
 from finllm.io_utils import read_jsonl
-for r in read_jsonl("outputs/generation/raw_generations.jsonl")[:8]:
-    print("-" * 100); print(r["id"], "| parse_error:", r["parse_error"], "| truncated:", r["truncated"])
+for r in read_jsonl(f"{OUTDIR}/raw_generations.jsonl")[:8]:
+    print("-" * 100); print(r["id"], "|", r.get("prompt_version"), "| parse_error:", r["parse_error"], "| truncated:", r["truncated"])
     print(json.dumps(r["parsed"], ensure_ascii=False, indent=1) if r["parsed"] else r["raw_output"][:500])
-'''),
+"""),
         md("### Full generation (resumable — re-run this cell after any interruption)"),
-        code(r'''
-!python scripts/generate_dataset.py --plan data/generation/generation_plan.jsonl --config configs/generation.yaml --out-dir outputs/generation
-'''),
-        md("### Preliminary automatic checks (format + unit-aware numbers; the authoritative checks incl. leakage "
-           "run locally in Phase C)"),
-        code(r'''
-import sys, collections
+        code(r"""
+!python scripts/generate_dataset.py --plan {PLAN} --config configs/generation.yaml --out-dir {OUTDIR}
+"""),
+        md("### Preliminary automatic checks (format, unit-aware numbers, quality; the authoritative checks incl. "
+           "leakage, duplicates and splits run locally in Phase C)"),
+        code(r"""
+import sys
 sys.path.insert(0, "src")
 from finllm.io_utils import read_jsonl
 from finllm.validation import build_record, validate_record, failure_summary
-plan = {p["id"]: p for p in read_jsonl("data/generation/generation_plan.jsonl")}
-raw = {r["id"]: r for r in read_jsonl("outputs/generation/raw_generations.jsonl")}
+plan = {p["id"]: p for p in read_jsonl(PLAN)}
+raw = {r["id"]: r for r in read_jsonl(f"{OUTDIR}/raw_generations.jsonl")}
 recs = [validate_record(build_record(plan[i], raw[i])) for i in raw]
 ok = sum(r["verification_status"] == "auto-checked" for r in recs)
 print(f"generated {len(raw)}/{len(plan)}; passing preliminary checks: {ok}")
 fs = failure_summary(recs)
 for k, v in list(fs["failure_reasons"].items())[:15]: print(f"{v:5d}  {k}")
-'''),
+"""),
         md("### Package progress now (optional, any time) / final output zip"),
-        code(r'''
-import json, shutil, sys
+        code(r"""
+import shutil, sys
 sys.path.insert(0, "src")
 from finllm.colab import package_outputs
-shutil.copy("MANIFEST.json", "outputs/generation/input_MANIFEST.json")
-zip_path = package_outputs("outputs/generation", "generation_outputs")
-'''),
-        md(r'''
-**Done.** Download the zip printed above (file browser → `/content` → right-click → Download) and put it in
-`results/colab/generation/` of the project on your Mac. Then ask for Phase C.
-'''),
+shutil.copy("MANIFEST.json", f"{OUTDIR}/input_MANIFEST.json")
+zip_path = package_outputs(OUTDIR, PREFIX)
+"""),
+        md(r"""
+**Done.** Download the zip printed above (file browser → `/content` → ⋮ → Download) and put it in
+`results/colab/generation/` of the project on your Mac (keep the round-1 zip there too). Then ask for Phase C.
+"""),
     ]
     return nb
 

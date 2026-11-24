@@ -1,8 +1,8 @@
 # Implementation report
 
-Last updated: 2026-11-24, end of **Phase A**. Everything below marked *measured* was actually run on the Mac.
-**All GPU-dependent results — dataset generation, QLoRA training, loss curves, base/fine-tuned evaluation, the
-model comparison and the error analysis — are PENDING — not yet run.**
+Last updated: 2026-11-25, **Phase C round 1** (stopped for regeneration). Everything marked *measured* was actually
+run. Round-1 dataset generation ran on Colab (owner, 2026-11-24). **QLoRA training, loss curves, base/fine-tuned
+evaluation, the model comparison and the error analysis are PENDING — not yet run.**
 
 ## 1. What was built
 
@@ -21,7 +21,7 @@ model comparison and the error analysis — are PENDING — not yet run.**
 | Notebook 02 (baseline → train → fine-tuned eval → plots → zip) | `notebooks/02_…` | built; input zip is created in Phase C; **not yet run** |
 | Inference + common evaluation interface + CLI comparison | `inference.py`, `evaluation/` | done; smoke-tested on CPU |
 | Saved-RAG adapter | `SavedRAGSystem` | done; re-scored saved RAG outputs |
-| Tests | `tests/` | 122 passing |
+| Tests | `tests/` | 158 passing |
 | Docs | `docs/` | drafted; results sections PENDING |
 
 ## 2. Measured in Phase A
@@ -76,14 +76,33 @@ own reported 14/17 and 3/3, which shows the two projects score identically.
 | Item | Status |
 |---|---|
 | Benchmark gold answers | NEEDS HUMAN VERIFICATION (inherited from the RAG project) |
-| Generated dataset | PENDING — not yet run; will be labelled `auto-checked` / `failed-check` only |
+| Generated dataset | round 1 done: 248/660 `auto-checked` (< 300); round 2 (regeneration of 412) PENDING — not yet run |
 | Training | PENDING — not yet run |
 | Base / fine-tuned evaluation | PENDING — not yet run |
 | RAG comparison | RAG side available (saved outputs); comparison PENDING |
 | Licences | checked on the model cards (Apache-2.0, not gated) on 2026-11-24 |
 | 7B student | not attempted; not claimed |
 
-## 5. Results
+## 5. Phase C, round 1 (measured 2026-11-25)
+
+* Colab run (owner): Tesla T4, Python 3.13.16, torch 2.14.1+cu130, transformers 5.22.2, peft 0.21.3, bitsandbytes
+  0.50.2 (the pinned versions installed cleanly); 660/660 items in 2,139 s; plan SHA-256 matches the local plan.
+  The Colab preliminary check reported 166/660 passing (Phase A checks, no leakage/duplicate checks).
+* Locally: Phase A checks reproduce **166/660** exactly. With the disclosed instruction repair (145 repaired; responses
+  unchanged) and the new quality checks, **248 teacher examples pass** (+ 30 derived abstention examples) — below the
+  300 minimum. Checks were not loosened; no splits and no training zip were built.
+* New in Phase C: `src/finllm/repair.py`, `src/finllm/quality.py` (10 checks), stricter `instruction_refers_to_excerpt`,
+  removal waterfall and per-check tables in `scripts/build_dataset.py`, `scripts/build_regeneration_plan.py`,
+  prompt `gen-v2`, regeneration mode of notebook 01, `colab_inputs/regeneration_inputs.zip` (412 items),
+  COLAB_RUN_INSTRUCTIONS.md Part 1b. Details and the check-development disclosure: DATASET_DESIGN.md §8.
+* Problems found while building the checks (fixed, with tests): multi-word cues not matching across line breaks;
+  the source sentence splitter not splitting after "%." or before digits; "State …" treated as an imperative verb
+  ("State Bank of India FY2023" accepted as an instruction); the year in "FY2099" matched as a compared figure;
+  "~15%" not parsed; dates counted as compared figures. The local smoke run of prompt `gen-v2` with
+  Qwen2.5-0.5B-Instruct showed that weak models copy concrete examples from the prompt verbatim, so the v2 prompt uses
+  placeholders only.
+
+## 6. Results
 
 **PENDING — not yet run.** To be filled in Phase D with the real numbers from `results/colab/training/`:
 training/validation loss curves, model comparison table (base / fine-tuned × closed-book / same-context; RAG),

@@ -19,7 +19,7 @@ import _bootstrap  # noqa: F401
 from finllm.generation import run_generation
 from finllm.inference import GenerationSettings, generate_batch, load_model, load_tokenizer
 from finllm.io_utils import load_yaml, read_jsonl, write_json
-from finllm.prompts import PROMPT_VERSION, TEACHER_SYSTEM, TEACHER_TASKS
+from finllm.prompts import PROMPT_VERSION, TEACHER_PROMPTS
 
 
 def main() -> None:
@@ -55,8 +55,10 @@ def main() -> None:
                            limit=args.limit)
     meta_path = out / "run_metadata.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {"sessions": []}
-    meta.update({"teacher": teacher_meta, "generation_config": g, "prompt_version": PROMPT_VERSION,
-                 "teacher_system_prompt": TEACHER_SYSTEM, "teacher_tasks": TEACHER_TASKS,
+    versions = sorted({p.get("prompt_version") or PROMPT_VERSION for p in plan})
+    meta.update({"teacher": teacher_meta, "generation_config": g, "prompt_versions": versions,
+                 "teacher_prompts": {v: {"system": TEACHER_PROMPTS[v][0], "tasks": TEACHER_PROMPTS[v][1]}
+                                     for v in versions},
                  "plan_items": len(plan), "plan_file": str(args.plan)})
     meta["sessions"].append({"gpu": gpu, "env": env_metadata(), **stats})
     rows = read_jsonl(out / "raw_generations.jsonl")

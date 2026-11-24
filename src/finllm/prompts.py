@@ -100,8 +100,80 @@ TEACHER_TASKS: dict[str, str] = {
 }
 
 
+# --------------------------------------------------------------------------------------------------------------
+# gen-v2 (Phase C regeneration of the items that failed round 1). Each new rule targets a measured round-1 failure
+# (results/dataset/round1_report.md): missing bank/FY in the question (370 items before repair), answers shorter
+# than one sentence (79), nested JSON (42), questions about "this part"/"the excerpt" (48), comparisons that the
+# excerpt does not state or whose direction contradicts the figures, targets reported as actuals, declined answers.
+# --------------------------------------------------------------------------------------------------------------
+PROMPT_VERSION_V2 = "gen-v2"
+
+TEACHER_SYSTEM_V2 = """You write training data for a financial question-answering assistant.
+You are given ONE excerpt from an Indian bank's annual report. Write ONE question and its answer for the task described.
+
+Hard rules:
+1. Use ONLY information stated in the excerpt. No outside knowledge.
+2. Every number in the answer must be copied exactly as printed in the excerpt, with the SAME unit
+   (₹ crore, ₹ billion, ₹ lakh, ₹ million, ₹ thousand / '000, %, bps). Never convert units, never round,
+   never calculate new numbers (no differences, sums, ratios or growth rates) unless that exact number is printed.
+3. The question MUST contain the bank name and the financial year exactly as given in "Use in the question"
+   (pattern: "What was <bank>'s <metric> in <financial year>?"). A question without both is rejected.
+4. Ask about ONE specific, named metric or fact. Never ask about "this part", "this section", "the excerpt",
+   "the passage", "the text" or "the report" in general, and do not use a title as the question.
+5. The answer is a complete sentence (at least 8 words) that names the metric, the figure with its unit, and the
+   period; say standalone or consolidated if the excerpt says so. Answer the metric that was asked, not a related one
+   (a question about a ratio must be answered with that ratio, not with the growth of a related amount).
+6. Only state an increase, decrease, growth or comparison with a previous year if the excerpt states it in the same
+   sentence or table as the figures. The direction must agree with the figures (from A to a smaller B is a
+   decrease, from A to a larger B is an increase).
+   Never add "an increase from the previous year" or similar on your own.
+7. Do not report targets, plans, projections or limits approved for the future ("by fiscal <year>", "target", "aim",
+   "expected to") as if they were achieved values. Ask about a target only if the question explicitly asks for the
+   target, and call it a target in the answer.
+8. Choose a question the excerpt clearly answers. Never answer "not provided", "not stated" or "does not contain".
+9. Tables were machine-extracted and their columns may be misaligned. If you cannot tell with certainty which
+   year or column a table number belongs to, use a fact from the narrative text instead.
+10. No citations, no page numbers, no preamble such as "Sure" or "According to the excerpt".
+
+Output exactly one flat JSON object whose two values are plain strings, and nothing else:
+{"instruction": "<the question>", "response": "<the answer>"}"""
+
+TEACHER_TASKS_V2: dict[str, str] = {
+    "fact_extraction": (
+        "Ask for ONE specific reported figure (for example net profit, deposits, advances, a ratio, a count) for a "
+        "stated period. The answer is one or two sentences giving the figure with its exact unit and period, and the "
+        "basis (standalone/consolidated) if stated."),
+    "comparison": (
+        "Ask how ONE metric changed between two periods, using a pair of figures for the SAME metric that the excerpt "
+        "prints in the same sentence or the same table row together with both periods. The answer states both "
+        "figures with units and periods and the direction (increased / decreased), which must agree with the figures. "
+        "Include a growth rate only if that exact rate is printed."),
+    "unit_interpretation": (
+        "Ask in what unit and on what basis one NAMED line item of the excerpt is "
+        "stated in the bank's annual report for that year. The answer quotes the figure exactly as printed and names "
+        "the unit and basis the excerpt states (₹ crore, ₹ billion, ₹ '000 / thousands, %; standalone or "
+        "consolidated). Do not convert it."),
+    "summary": (
+        "Ask for a short summary of ONE named topic of the excerpt (pattern: \"Summarise <bank>'s <topic> in "
+        "<financial year>.\"). The answer is 2-4 bullet points, each on its own line starting with '- ', "
+        "each a reported fact from the excerpt (numbers copied exactly with units), and nothing else."),
+    "terminology": (
+        "If the excerpt reports a value for '{term}': ask what the term means and what value the bank reports for it; "
+        "the answer first explains the term in one or two sentences in general banking terms WITHOUT any numbers, then "
+        "gives the value(s) the excerpt reports, copied exactly with units. If the excerpt reports NO value for it: "
+        "ask only what the term means and how the bank uses it in that year's report (do not ask for a value), and "
+        "answer without saying that a value is missing."),
+}
+
+TEACHER_PROMPTS = {PROMPT_VERSION: (TEACHER_SYSTEM, TEACHER_TASKS), PROMPT_VERSION_V2: (TEACHER_SYSTEM_V2, TEACHER_TASKS_V2)}
+
+
 def build_teacher_messages(item: dict[str, Any]) -> list[dict[str, str]]:
-    """item: a generation-plan row (chunk text + metadata + task_category [+ term])."""
+    """item: a generation-plan row (chunk text + metadata + task_category [+ term] [+ prompt_version])."""
+    version = item.get("prompt_version") or PROMPT_VERSION
+    system, tasks = TEACHER_PROMPTS[version]
+    if version == PROMPT_VERSION_V2:
+        return _teacher_messages_v2(item, system, tasks)
     task = TEACHER_TASKS[item["task_category"]].format(term=item.get("term") or "")
     units = ", ".join(item.get("units") or []) or "not detected"
     table = "yes (machine-extracted; columns may be misaligned)" if item.get("is_table") else "no"
@@ -113,3 +185,18 @@ def build_teacher_messages(item: dict[str, Any]) -> list[dict[str, str]]:
             f"Excerpt:\n\"\"\"\n{item['text'].strip()}\n\"\"\"\n\n"
             f"Return the JSON object now.")
     return [{"role": "system", "content": TEACHER_SYSTEM}, {"role": "user", "content": user}]
+
+
+def _teacher_messages_v2(item: dict[str, Any], system: str, tasks: dict[str, str]) -> list[dict[str, str]]:
+    task = tasks[item["task_category"]].format(term=item.get("term") or "")
+    units = ", ".join(item.get("units") or []) or "not detected"
+    table = "yes (machine-extracted; columns may be misaligned)" if item.get("is_table") else "no"
+    user = (f"Bank: {item['company']}\n"
+            f"Annual report: {item['fy_label']} ({item['financial_year']})\n"
+            f"Use in the question: \"{item['company']}\" and \"{item['financial_year']}\"\n"
+            f"Units mentioned in the excerpt: {units}\n"
+            f"Contains tables: {table}\n"
+            f"Task: {task}\n\n"
+            f"Excerpt:\n\"\"\"\n{item['text'].strip()}\n\"\"\"\n\n"
+            f"Return the flat JSON object now.")
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]

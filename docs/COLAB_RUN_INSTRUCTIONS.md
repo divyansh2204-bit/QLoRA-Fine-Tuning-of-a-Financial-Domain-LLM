@@ -4,7 +4,8 @@ Two GPU runs are needed, both on a **free Google Colab T4**, both executed by th
 
 | Part | Notebook | Upload | Download → put in | Status |
 |---|---|---|---|---|
-| 1 | `notebooks/01_generate_dataset_colab.ipynb` | `colab_inputs/generation_inputs.zip` | `generation_outputs_<timestamp>.zip` → `results/colab/generation/` | **ready to run** |
+| 1 | `notebooks/01_generate_dataset_colab.ipynb` | `colab_inputs/generation_inputs.zip` | `generation_outputs_<timestamp>.zip` → `results/colab/generation/` | **done** (2026-11-24, 660 items, 35 min generation) |
+| 1b | same notebook 01 (regeneration mode) | `colab_inputs/regeneration_inputs.zip` | `regeneration_outputs_<timestamp>.zip` → `results/colab/generation/` | **ready to run — NEXT** |
 | 2 | `notebooks/02_train_qlora_colab.ipynb` | `colab_inputs/training_inputs.zip` | `training_outputs_<timestamp>.zip` → `results/colab/training/` | written in Phase C (the input zip does not exist yet) |
 
 Neither notebook uses Google Drive, secrets or a Hugging Face login: both models are public and not gated.
@@ -86,7 +87,53 @@ versions, timing per session, prompts used) and the input manifest. It is git-ig
 
 ---
 
+## Part 1b — regeneration of the failed items (Phase B1b)
+
+**Why:** after the Phase C checks (incl. the disclosed instruction repair and the new quality checks), only **248 of
+660** round-1 items passed — below the 300 minimum. The checks are not loosened. Instead the **412 failed items**
+(same excerpts, same task categories) are regenerated once with an improved teacher prompt, `gen-v2`
+(`src/finllm/prompts.py`): bank and FY required in every question, a complete-sentence answer naming the metric,
+flat JSON, no "this part / the excerpt" questions, comparisons only when stated in the same sentence/table with a
+direction that agrees with the figures, no targets reported as actuals, no "not provided" answers. The 248 accepted
+items are kept as they are. Round-1 report: `results/dataset/round1_report.md`.
+
+### Steps
+
+Same notebook, same procedure as Part 1 — only the uploaded zip differs:
+
+1. Open `notebooks/01_generate_dataset_colab.ipynb` in Colab (upload the **current** version from the project: it
+   now has a regeneration mode) → **Runtime → Change runtime type → T4 GPU**.
+2. Upload **`colab_inputs/regeneration_inputs.zip`** (≈0.4 MB) to `/content`. If you reuse an old VM where
+   `generation_inputs.zip` is still present, that is fine: the regeneration zip takes precedence.
+3. **Runtime → Run all.** The unpack cell must print
+   `MODE: REGENERATION … plan=data/generation/regeneration_plan_v2.jsonl (412 items) prompt=['gen-v2'] outputs -> outputs/regeneration`.
+   If it says `MODE: GENERATION`, the wrong zip was found — stop and check the uploaded file name.
+4. Look at the 8 quick-check items: questions should now name the bank and FY (e.g. "… Axis Bank … FY2024 …"),
+   answers should be full sentences, and every printed record should show `gen-v2`.
+5. When it finishes, download **`regeneration_outputs_<YYYYMMDD_HHMMSS>.zip`** and put it in
+   **`results/colab/generation/`** next to the round-1 zip (keep both). Then ask for Phase C again.
+
+### Expected runtime (estimate from the measured round 1: 652 items in 2,115 s)
+
+Install 1–2 min + teacher download/load 4–10 min + 412 items ≈ 22–35 min → **≈ 30–45 min**. VRAM ~6–8 GB.
+
+### Resume
+
+As in Part 1: re-run all cells after a kernel restart (finished items are skipped); after a VM recycle, upload
+`regeneration_inputs.zip` **and** the last `regeneration_outputs_*.zip` you downloaded. Round-1 and round-2 outputs
+use separate folders and zip names, so they cannot be mixed up.
+
+### What happens next (Phase C, on the Mac)
+
+`scripts/build_dataset.py --generation-zip <round1.zip> <round2.zip>`: the round-2 attempt replaces round 1 for the
+412 regenerated ids, every check (unchanged) runs on every item, and the real count is reported. If ≥ 300 teacher
+examples pass, the dataset is split and `colab_inputs/training_inputs.zip` + Part 2 are written; if not, the real
+number is reported and no training zip is built.
+
+---
+
 ## Part 2 — QLoRA training and evaluation (Phase B2)
 
-**PENDING — written in Phase C**, after the generated dataset has been validated and split and
-`colab_inputs/training_inputs.zip` exists. Notebook 02 is already in `notebooks/` but cannot be run before that.
+**PENDING — not yet written.** Written in Phase C once at least 300 teacher examples pass and
+`colab_inputs/training_inputs.zip` exists (after Part 1b). Notebook 02 is already in `notebooks/` but cannot be run
+before that.

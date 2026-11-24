@@ -9,6 +9,8 @@ Per-record checks (a record failing ANY check gets verification_status = "failed
                  unit (numbers.check_grounding)
   source       – source reference complete and consistent with the chunk (doc, pages, chunk text)
   leakage      – context/response do not touch benchmark gold pages, quotes or answer figures
+  quality      – (Phase C) metric asked = metric answered, no comparison/trend claim the source does not state,
+                 no target/plan reported as an actual value, comparisons contain two figures (finllm.quality)
 """
 from __future__ import annotations
 
@@ -18,6 +20,7 @@ from typing import Any
 
 from .leakage import LeakageIndex, jaccard, norm_ws, shingles
 from .numbers import check_grounding, extract_mentions, fy_keys
+from .quality import quality_failures
 from .schema import (ABSTENTION_PREFIX, TASK_CATEGORIES, VERIFICATION_STATUSES, missing_fields, page_ref,
                      source_line)
 
@@ -32,7 +35,7 @@ BANK_ALIASES = {
 _ARTEFACT_RE = re.compile(r"<\|im_|<\|endoftext|```|\bas an ai\b|^\s*(?:sure|certainly)\b|\[S\d+\]|"
                           r"\"(?:instruction|response)\"\s*:", re.I | re.M)
 _REFERS_TO_EXCERPT_RE = re.compile(r"\b(?:the|this|given|provided|above)\s+(?:excerpt|passage|text|document "
-                                   r"excerpt|extract)\b", re.I)
+                                   r"excerpt|extract)\b|\bthis\s+(?:part|section|portion|page)\b", re.I)
 _SELF_CITE_RE = re.compile(r"(?mi)^\s*source\s*:|\b(?:PDF\s+)?pp?\.\s*\d+|\bpage\s+\d+", re.I)
 _DECLINE_RE = re.compile(r"\b(?:does not|doesn't|do not) (?:contain|provide|state|mention|specify|report)|"
                          r"\bnot (?:available|provided|mentioned|specified) in\b|\bcannot (?:be )?determine", re.I)
@@ -186,6 +189,7 @@ def validate_record(rec: dict[str, Any], *, leak: LeakageIndex | None = None,
         if rec["task_category"] != "abstention":
             nerr, details["numbers"] = check_numbers(rec)
             failures += nerr
+            failures += [f"quality:{q}" for q in quality_failures(rec, response_body(rec["response"]))]
         if leak is not None:
             lr = leak.reasons(rec["source"]["doc_id"], rec["source"].get("pages") or
                               range(int(rec["source"]["page_start"]), int(rec["source"]["page_end"]) + 1),

@@ -113,3 +113,9 @@ def test_context_must_equal_source_chunk(demo):
     texts = {r["source"]["chunk_id"]: r["context"] + " changed"}
     validate_record(r, chunk_texts=texts)
     assert "context_differs_from_chunk" in r["checks"]["failures"]
+
+
+def test_instruction_about_this_part_is_not_self_contained(demo):
+    r = copy.deepcopy(demo[0])
+    r["instruction"] = "What are the key reported facts in this part of Demo Bank's annual report for FY2099?"
+    assert "instruction_refers_to_excerpt" in check_format(r)

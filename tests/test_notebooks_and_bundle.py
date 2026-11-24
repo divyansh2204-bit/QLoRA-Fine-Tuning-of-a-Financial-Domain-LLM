@@ -25,9 +25,9 @@ def test_notebook_contract(nb, zipname, outprefix):
     nbformat.validate(nbformat.read(nb, 4))
     src = _code(nb)
     assert "torch.cuda.is_available()" in src and "raise RuntimeError" in src          # stops without GPU
-    assert f"/content/{zipname}" in src                                                  # ONE uploaded zip
+    assert f"/content/{zipname.replace('.zip', '')}" in src                              # ONE uploaded zip
     assert "pip install -q -r requirements-colab.txt" in src                            # pinned deps
-    assert f'"{outprefix}"' in src and "package_outputs" in src                          # ONE output zip
+    assert (f'"{outprefix}"' in src or "PREFIX" in src) and "package_outputs" in src     # ONE output zip
     for banned in ("drive.mount", "google.colab import drive", "notebook_login", "HF_TOKEN", "userdata.get"):
         assert banned not in src
     nbm = nbformat.read(nb, 4).metadata
@@ -87,3 +87,37 @@ print(len(recs))
     r = subprocess.run([sys.executable, "-I", "-c", code], cwd=tmp_path, capture_output=True, text=True, timeout=300)
     assert r.returncode == 0, r.stderr[-3000:]
     assert r.stdout.strip().splitlines()[-1] == "6"
+
+
+def test_notebook1_supports_regeneration_mode():
+    src = _code(NB1)
+    assert "/content/regeneration_inputs" in src and "/content/generation_inputs" in src
+    assert 'M.get("plan_file"' in src and 'M.get("output_prefix"' in src and "--plan {PLAN}" in src
+    assert src.index("regeneration_inputs") < src.index("elif gen:")       # round-2 zip takes precedence
+
+
+REGEN_ZIP = ROOT / "colab_inputs/regeneration_inputs.zip"
+
+
+@pytest.mark.realdata
+@pytest.mark.skipif(not REGEN_ZIP.exists(), reason="run scripts/package_generation_inputs.py --mode regeneration")
+def test_regeneration_bundle(tmp_path):
+    with zipfile.ZipFile(REGEN_ZIP) as z:
+        names = z.namelist()
+        z.extractall(tmp_path)
+    m = json.loads((tmp_path / "MANIFEST.json").read_text())
+    assert m["mode"] == "regeneration" and m["output_prefix"] == "regeneration_outputs"
+    assert m["plan_file"] in names and m["prompt_versions"] == ["gen-v2"]
+    plan = [json.loads(l) for l in (tmp_path / m["plan_file"]).read_text().splitlines()]
+    assert len(plan) == m["plan_items"] > 0 and all(p["prompt_version"] == "gen-v2" for p in plan)
+    assert all(p["previous_failures"] for p in plan)
+    code = r"""
+import sys, json
+sys.path.insert(0, "src")
+from finllm.prompts import build_teacher_messages
+from finllm.io_utils import read_jsonl
+p = read_jsonl(sys.argv[1])[0]
+print("Use in the question" in build_teacher_messages(p)[1]["content"])
+"""
+    r = subprocess.run([sys.executable, "-I", "-c", code, m["plan_file"]], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 0 and r.stdout.strip() == "True", r.stderr
