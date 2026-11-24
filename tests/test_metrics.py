@@ -99,3 +99,13 @@ def test_saved_rag_outputs_rescored_consistently_with_rag_project():
     rows = [score_benchmark_answer(q, a.answer) for q, a in zip(qs, ans)]
     s = summarise_benchmark(rows)
     assert s["factual_correct"] == "14/17" and s["correct_abstention"] == "3/3"
+
+
+def test_internal_summary_skips_nan_and_none():
+    from finllm.evaluation.metrics import summarise_internal
+    rows = [{"task_category": "fact_extraction", "numbers_grounded": True, "ref_number_recall": float("nan"),
+             "rouge_l_f1": 0.5, "source_line_ok": True, "abstention_ok": True},
+            {"task_category": "fact_extraction", "numbers_grounded": False, "ref_number_recall": 1.0,
+             "rouge_l_f1": 0.7, "source_line_ok": None, "abstention_ok": True}]
+    s = summarise_internal(rows)["all"]
+    assert s["ref_number_recall"] == 1.0 and s["source_line_ok"] == 1.0 and s["numbers_grounded"] == 0.5

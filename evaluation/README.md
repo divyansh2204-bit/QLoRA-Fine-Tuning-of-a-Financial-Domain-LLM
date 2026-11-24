@@ -8,4 +8,5 @@ Command-line entry points over `src/finllm/evaluation` (methodology: `docs/EVALU
 | `score.py` | scores every system's saved answers with the same deterministic metrics; adds the saved RAG answers with `--rag`; writes `benchmark_scores.csv`, `internal_test_scores.csv`, `summary.json`, `benchmark_table.md` | no model |
 | `compare.py` | side-by-side answers for one question: base vs fine-tuned (live, GPU) or from saved eval outputs (`--from-eval-dir`, works offline), plus the saved RAG answer for benchmark ids | GPU only for live mode |
 
-Results: **PENDING — not yet run** (Phase B2/D).
+Results (measured): `results/evaluation/` (scores, `benchmark_table.md`, `error_analysis.md`) and
+`docs/IMPLEMENTATION_REPORT.md` §9.

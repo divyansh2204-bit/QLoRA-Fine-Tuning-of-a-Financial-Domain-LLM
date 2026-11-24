@@ -1,7 +1,8 @@
 # Evaluation methodology
 
-Status: framework implemented and tested. **All model results: PENDING — not yet run.**
-The RAG system's answers already exist (saved outputs of the RAG project) and are re-scored with the same code.
+Status: complete. Results were measured on 2026-11-24/25 (Colab T4 run + local scoring); they are in
+`docs/IMPLEMENTATION_REPORT.md` §9, `results/evaluation/` and `results/plots/`. The RAG system's answers are the RAG
+project's saved outputs, re-scored with the same code (not re-generated).
 
 ## 1. Systems compared
 
@@ -82,3 +83,18 @@ two questions are noise, and the report will say so.
 For each system and question: wrong figure (which one — previous year? other basis? other unit?), unit error
 (crore vs billion), standalone/consolidated confusion, hallucinated number, wrong abstention, format failure.
 Example response comparisons (base vs fine-tuned vs RAG) for the most informative questions.
+
+## 7. Measured results (summary; details in IMPLEMENTATION_REPORT.md §9)
+
+| System | Factually correct (17) | Correct abstention (3) | Unsupported-number answers (20) |
+|---|---|---|---|
+| Base 1.5B closed-book | 0 | 0 | 17 |
+| Fine-tuned 1.5B closed-book | 0 | 3 | 5 |
+| Base 1.5B + RAG's sources | 9 | 0 | 4 |
+| Fine-tuned 1.5B + RAG's sources | 9 | 3 | 2 |
+| RAG qwen2.5:7b (own retrieval) | 14 | 3 | 1 |
+
+As expected in §5: closed-book factual accuracy did not improve; the measurable gains are format and abstention /
+fewer invented numbers. The same-context comparison shows the fine-tuned 1.5B reader at 9/17 vs RAG's 7B generator at
+14/17 — confounded by model size. Metric limitation observed: the number-based rule scored three RAG answers correct
+whose conclusion or unit statement is partly wrong (Q14, Q15, Q16; see `results/evaluation/error_analysis.md`).

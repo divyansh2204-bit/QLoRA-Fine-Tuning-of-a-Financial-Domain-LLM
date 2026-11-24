@@ -22,6 +22,7 @@ Internal test split (generated examples from held-out reports, answered with the
 """
 from __future__ import annotations
 
+import math
 import re
 from collections import defaultdict
 from typing import Any
@@ -152,7 +153,8 @@ def score_internal_answer(rec: dict[str, Any], answer: str, truncated: bool = Fa
 
 
 def _mean(xs):
-    xs = [float(x) for x in xs if x is not None]
+    """Mean of applicable values: None and NaN (pandas' encoding of "not applicable") are skipped."""
+    xs = [float(x) for x in xs if x is not None and not (isinstance(x, float) and math.isnan(x))]
     return round(sum(xs) / len(xs), 4) if xs else None
 
 

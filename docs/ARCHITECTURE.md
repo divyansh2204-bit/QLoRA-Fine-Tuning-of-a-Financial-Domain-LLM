@@ -61,7 +61,7 @@ are thin CLIs over the package. The notebooks call those scripts, so Colab runs 
 7. **Thin notebooks + resumable scripts**: append-and-fsync JSONL for generation/eval, Trainer checkpoints for
    training, optional "progress zip" to survive a recycled VM; no Drive, no secrets, no login.
 8. **Honest labels**: `auto-checked` / `failed-check` only; gold answers keep NEEDS HUMAN VERIFICATION;
-   GPU results are PENDING until they exist.
+   GPU results were marked PENDING until the Colab run existed (now measured, IMPLEMENTATION_REPORT.md §9).
 
 ## Data that never enters git
 

@@ -12,10 +12,10 @@ Authoritative spec: `docs/spec.md` (section 16 overrides sections 1–15).
 | C (round 1) | Claude Code | Validate round 1, repair, quality checks; < 300 → regeneration plan + bundle + notebook mode | done (2026-11-25) |
 | B1b | Owner | Run notebook 01 with `regeneration_inputs.zip`, put its zip in `results/colab/generation/` | done (2026-11-24) |
 | C (round 2) | Claude Code | Merge round 2, all checks, splits, real counts → `colab_inputs/training_inputs.zip`; COLAB_RUN_INSTRUCTIONS Part 2; commit, push | done (2026-11-25) |
-| B2 | Owner | Run notebook 02 on Colab T4, put its zip in `results/colab/training/` | **NEXT** |
-| D | Claude Code | Unpack, RAG comparison, error analysis, plots, finish docs with real results; commit, push | waiting |
+| B2 | Owner | Run notebook 02 on Colab T4, put its zip in `results/colab/training/` | done (2026-11-24) |
+| D | Claude Code | Unpack, RAG comparison, error analysis, plots, finish docs with real results; commit, push | done (2026-11-25) |
 
-All GPU-dependent results are **PENDING — not yet run** until Phase D.
+All results are measured (Phase D complete). GPU-dependent results were marked PENDING until the Colab runs existed.
 
 ## Log
 - 2026-11-24: git initialised; PROGRESS.md created.
@@ -79,8 +79,18 @@ All GPU-dependent results are **PENDING — not yet run** until Phase D.
   418 teacher + 50 abstention = **468; train 379 / validation 43 / test 46**. Training zip rebuilt; COLAB_RUN_INSTRUCTIONS
   Part 2 updated. 178 tests pass.
 
-## Next
-- **Owner (Phase B2):** run `notebooks/02_train_qlora_colab.ipynb` on a Colab T4 with the **latest**
-  `colab_inputs/training_inputs.zip` (counts must print 379 / 43 / 46; docs/COLAB_RUN_INSTRUCTIONS.md Part 2, ≈1–1.75 h,
-  estimate); put `training_outputs_*.zip` in `results/colab/training/`; then ask for Phase D.
-- Owner (any time): verify the 20 benchmark gold answers against the PDFs (NEEDS HUMAN VERIFICATION).
+- 2026-11-25 — **Phase D.** `training_outputs_20261124_225500.zip` unpacked (git-ignored). Verified: input manifest
+  379 / 43 / 46 and SHA-256 of splits, configs, benchmark and RAG contexts equal the local files; 0 conversations
+  dropped. Training: 72 steps, 1,376 s (23 min), peak 6.59 GB, train loss 0.713 → ~0.05–0.09, val 0.188 → 0.1476
+  (best, step 30, kept) → 0.150. Benchmark (17 answerable / 3 unanswerable): factual correct base 0 → FT 0 closed-book,
+  9 → 9 with RAG's sources; RAG 7B 14. Correct abstention 0/3 → 3/3; answers with unsupported numbers 17 → 5
+  (closed-book), 4 → 2 (with sources). Internal test: source line 0 % → 98 %, ROUGE-L 0.39 → 0.71. Colab scores
+  reproduced locally exactly. Error analysis: results/evaluation/error_analysis.md (fabricated "Source:" lines
+  closed-book = new failure mode). Plots: results/plots/. Fixed: NaN aggregation in summarise_internal (test added).
+  All docs updated with measured results; conclusion: gains in formatting + abstention, not factual accuracy; RAG ahead
+  on accuracy, confounded by model size (7B vs 1.5B).
+
+## Next (optional, owner)
+- Verify the 20 benchmark gold answers against the PDFs (NEEDS HUMAN VERIFICATION) and re-run `evaluation/score.py`.
+- Possible follow-ups (not done): closed-book refusal examples in training (to stop fabricated source lines), a
+  2-epoch schedule, a size-matched 7B student, the fine-tuned model as the RAG generator, several seeds.

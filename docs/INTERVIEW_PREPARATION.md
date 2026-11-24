@@ -1,6 +1,6 @@
 # Interview preparation — 30 technical questions
 
-Answers refer to this project's actual choices. Results-dependent answers say so (results PENDING until Phase D).
+Answers refer to this project's actual choices and measured results (IMPLEMENTATION_REPORT.md §9).
 
 ### Transformers and fine-tuning
 
@@ -127,13 +127,26 @@ the same retrieved evidence isolates reading ability — the behaviour the train
 **28. Is fine-tuning better than RAG?**
 Not claimed. They solve different problems: RAG injects up-to-date facts with citations; fine-tuning shapes behaviour.
 Here the comparison is also confounded by model size (1.5B vs 7B). The natural combination is a fine-tuned reader
-inside a RAG pipeline. (Measured comparison: PENDING.)
+inside a RAG pipeline. Measured: RAG (7B) 14/17 vs fine-tuned 1.5B with the same sources 9/17 — RAG ahead, confounded by size.
 
 **29. How would you tell whether gains are format, terminology or facts?**
 Format: source-line/format metrics and answer length; terminology: terminology-category scores and term usage; facts:
 number match and unsupported numbers, separately for closed-book and same-context modes, plus manual error categories
-(wrong year, wrong basis, wrong unit, hallucination). (PENDING.)
+(wrong year, wrong basis, wrong unit, hallucination). Measured here: gains were format (source line 0 % → 98 %)
+and abstention (0/3 → 3/3; invented-number answers 17 → 5), not facts (0/17 → 0/17 closed-book, 9/17 → 9/17 with sources).
 
 **30. What would you do next with more budget?**
 Human verification of the benchmark and of a sample of training data; more questions (17 answerable is small); a 7B
 student for a size-matched RAG comparison; fine-tuned model as the RAG generator; DPO on abstention/unit errors.
+
+### Bonus — questions about this run's results
+
+**31. Your validation loss bottomed at step 30 of 72. What does that tell you and what did you do?**
+After ~1.25 epochs the model had learned the answer format; further steps lowered training loss (to ~0.05–0.09) but not
+validation loss (0.148 → 0.150): mild over-fitting to the training reports' wording. `load_best_model_at_end` kept the
+step-30 adapter; a 2-epoch schedule would save about a third of the compute.
+
+**32. Fine-tuning added a new failure mode. Which one, and how would you fix it?**
+Closed-book, the fine-tuned model appends an invented "Source: …" line to wrong answers, because every training answer
+had a source line and no training example was closed-book. Fixes: closed-book training examples whose correct output is
+a refusal (or no source line), or generating the source line programmatically from retrieved metadata at inference.

@@ -1,7 +1,8 @@
 # Training guide
 
-Status: the training pipeline is implemented and smoke-tested locally on CPU with a tiny random model.
-**Real QLoRA training: PENDING — not yet run** (Colab T4, Phase B2).
+Status: implemented, smoke-tested locally, and **run for real on a Colab T4 (2026-11-24)**: 72 steps in 1,376 s
+(23 min), peak GPU memory 6.59 GB, best validation loss 0.1476 at step 30 (kept as the adapter). See §6 and
+IMPLEMENTATION_REPORT.md §9.1.
 
 ## 1. Hardware strategy (inspected 2026-11-24)
 
@@ -114,9 +115,16 @@ Tests run offline (`HF_HUB_OFFLINE=1`). Fetch the tokenizer (a few MB, no weight
 
 Tokenizer-dependent tests are skipped (not failed) if it is missing.
 
-## 6. Reading the loss curves (after Phase B2)
+## 6. Reading the loss curves (measured run)
 
 * Training loss should fall quickly in the first epoch (format and phrasing are learned fast) and flatten.
 * Validation loss on unseen reports should fall and then flatten; if it rises in epoch 3 while training loss keeps
   falling, the adapter is memorising — the best checkpoint is kept automatically.
 * Loss is per answer token, averaged; it is not comparable across tokenizers or prompt formats.
+
+Measured (`results/plots/loss_curve.png`, `results/training/log_history.json`): training loss 0.713 → ~0.05–0.09 in
+epoch 3; validation loss 0.188 (step 10) → 0.1476 (step 30) → 0.148–0.150 (steps 40–72). The validation loss stopped
+improving after ~1.25 epochs while the training loss kept falling: the expected mild over-fitting, handled by keeping
+the step-30 checkpoint. A shorter schedule (≈ 2 epochs) or fewer, more diverse examples would be the next experiment.
+Measured config values in use: everything in §3 unchanged (no OOM, no resume needed); trainable parameters
+18,464,768; throughput 0.83 samples/s.

@@ -1,8 +1,8 @@
 # Implementation report
 
-Last updated: 2026-11-25, **end of Phase C** (dataset final, training zip built). Everything marked *measured* was
-actually run. Dataset generation (2 rounds) ran on Colab (owner). **QLoRA training, loss curves, base/fine-tuned
-evaluation, the model comparison and the error analysis are PENDING — not yet run.**
+Last updated: 2026-11-25, **end of Phase D**. Every result below was measured: dataset generation (2 rounds) and
+QLoRA training + evaluation ran on a Colab T4 (executed by the project owner); validation, scoring, the RAG comparison
+and the error analysis ran locally. The RAG system's answers are the RAG project's saved outputs (not re-generated).
 
 ## 1. What was built
 
@@ -14,15 +14,15 @@ evaluation, the model comparison and the error analysis are PENDING — not yet 
 | Leakage exclusion before generation | `src/finllm/leakage.py` | done, measured, tested |
 | Generation plan (5 categories, 660 candidates) | `scripts/build_generation_plan.py` | done, measured |
 | Teacher prompts + task categories | `src/finllm/prompts.py`, DATASET_DESIGN.md | done |
-| Notebook 01 (generation) + bundle | `notebooks/01_…`, `colab_inputs/generation_inputs.zip` | built; **not yet run** |
+| Notebook 01 (generation) + bundle | `notebooks/01_…`, `colab_inputs/generation_inputs.zip` | run on Colab T4 (2 rounds) |
 | Validation, dedup, abstention, splits, overlap | `validation.py`, `splitting.py`, `scripts/build_dataset.py` | done; dry-run on the real plan with a mock teacher |
 | Tokenisation + loss masking | `src/finllm/tokenization.py` | done, tested with the real Qwen2.5 tokenizer |
 | QLoRA config + training script | `configs/qlora_t4.yaml`, `scripts/train.py`, `training.py` | done; CPU smoke run with a tiny random model |
-| Notebook 02 (baseline → train → fine-tuned eval → plots → zip) | `notebooks/02_…` | built; input zip is created in Phase C; **not yet run** |
+| Notebook 02 (baseline → train → fine-tuned eval → plots → zip) | `notebooks/02_…` | run on Colab T4 (2026-11-24, 1 session, no resume needed) |
 | Inference + common evaluation interface + CLI comparison | `inference.py`, `evaluation/` | done; smoke-tested on CPU |
 | Saved-RAG adapter | `SavedRAGSystem` | done; re-scored saved RAG outputs |
 | Tests | `tests/` | 158 passing |
-| Docs | `docs/` | drafted; results sections PENDING |
+| Docs | `docs/` | complete, with measured results |
 
 ## 2. Measured in Phase A
 
@@ -77,9 +77,9 @@ own reported 14/17 and 3/3, which shows the two projects score identically.
 |---|---|
 | Benchmark gold answers | NEEDS HUMAN VERIFICATION (inherited from the RAG project) |
 | Generated dataset | final: 420 teacher examples `auto-checked` + 50 derived abstention = 470 (train 383 / validation 42 / test 45); "H" → "₹" glyph normalisation (DATASET_DESIGN.md §10); 2 misleading records excluded by owner decision (§9.1) → **final 468 = train 379 / validation 43 / test 46** |
-| Training | PENDING — not yet run |
-| Base / fine-tuned evaluation | PENDING — not yet run |
-| RAG comparison | RAG side available (saved outputs); comparison PENDING |
+| Training | measured (Colab T4, 72 steps, 1,376 s, peak 6.59 GB) |
+| Base / fine-tuned evaluation | measured (86 items each; scores reproduced locally from the saved answers) |
+| RAG comparison | done on the same 20 questions (saved RAG outputs, same metrics) |
 | Licences | checked on the model cards (Apache-2.0, not gated) on 2026-11-24 |
 | 7B student | not attempted; not claimed |
 
@@ -128,9 +128,115 @@ Two misleading records that passed all checks (truncated "₹ 10"; "₹74,146.59
 = **468; train 379 / validation 43 / test 46** (abstention selection re-shuffled). `training_inputs.zip` rebuilt.
 178 tests pass.
 
-## 9. Results
+## 9. Results (measured, Phase D)
 
-**PENDING — not yet run.** To be filled in Phase D with the real numbers from `results/colab/training/`:
-training/validation loss curves, model comparison table (base / fine-tuned × closed-book / same-context; RAG),
-internal test metrics, error analysis, example response comparisons, and an assessment of whether changes are in
-formatting, terminology or factual accuracy.
+Run: `results/colab/training/training_outputs_20261124_225500.zip` (Tesla T4 15 GB, Python 3.13.16, torch
+2.14.1+cu130, transformers 5.22.2, peft 0.21.3, bitsandbytes 0.50.2). **Input verified:** the manifest shows
+train 379 / validation 43 / test 46 and its SHA-256 hashes of the three splits, both configs, the benchmark and the
+RAG contexts equal the local files; 379/379 and 43/43 conversations tokenised, none dropped (max 1,080 tokens).
+Artefacts kept in git: `results/training/*.json`, `results/evaluation/*`, `results/plots/*.png`.
+
+### 9.1 Training
+
+| | Measured |
+|---|---|
+| model | Qwen/Qwen2.5-1.5B-Instruct, 4-bit NF4 + double quant, fp16 compute |
+| trainable parameters | 18,464,768 LoRA parameters (r 16, all 7 linear layers × 28 blocks) — 1.2 % of the 1.54 B logical parameters (2.0 % of the 907 M parameter *tensors as stored*, where 4-bit weights are packed) |
+| steps / epochs | 72 optimizer steps, 3 epochs, effective batch 16 |
+| training time | **1,376 s (23 min)**; 0.83 samples/s |
+| peak GPU memory (training) | **6.59 GB** (`torch.cuda.max_memory_allocated`; T4 has 15 GB) |
+| training loss | 0.713 (step 1) → 0.26 (step 8) → ~0.12 (epoch 2) → ~0.05–0.09 (epoch 3); mean 0.163 |
+| validation loss | 0.188 (step 10) → 0.162 (20) → **0.1476 (step 30, best)** → 0.148–0.150 (steps 40–72) |
+| kept adapter | checkpoint-30 (lowest validation loss; `load_best_model_at_end`) |
+
+![loss curve](../results/plots/loss_curve.png)
+
+Interpretation: the answer format and phrasing are learned within ~1 epoch. After step 30 the training loss keeps
+falling (to ~0.05–0.09) while the validation loss on the two held-out reports stays flat/slightly up (0.148 → 0.150):
+mild over-fitting to the training reports' wording. The best-checkpoint rule kept the step-30 adapter. The very low
+absolute losses mean the student imitates the teacher's style closely; they say nothing about factual accuracy.
+
+### 9.2 Benchmark: base vs fine-tuned vs RAG (20 questions: 17 answerable, 3 unanswerable)
+
+Same questions for all systems; deterministic metrics; greedy decoding; base and fine-tuned share prompts and 4-bit
+quantisation. "+ RAG's sources" = the exact sources the RAG generator saw (Q18 has none).
+
+| System | Factually correct (of 17) | Number match | Abstained on answerable | Correct abstention (of 3) | Answers with unsupported numbers (of 20) | Mean output tokens | Mean latency |
+|---|---|---|---|---|---|---|---|
+| Base 1.5B, closed-book | 0 | 0/15 | 0 | 0 | 17 | 30 | 0.69 s |
+| **Fine-tuned 1.5B, closed-book** | 0 | 0/15 | 8 | **3** | **5** | 39 | 1.45 s |
+| Base 1.5B + RAG's sources | 9 | 7/15 | 0 | 0 | 4 | 29 | 3.46 s |
+| **Fine-tuned 1.5B + RAG's sources** | 9 | 7/15 | 1 | **3** | **2** | 58 | 5.65 s |
+| RAG (qwen2.5:7b, own retrieval) | **14** | 12/15 | 2 | 3 | 1 | — | 24.4 s* |
+
+\* RAG latency was measured by the RAG project on the owner's Mac with Ollama (retrieval + generation) and is **not
+comparable** to the T4 numbers. T4 latency = wall time of a batch of 4 ÷ 4.
+
+![benchmark comparison](../results/plots/benchmark_comparison.png)
+
+**Model-size confounder.** The RAG system's generator is `qwen2.5:7b`; the student is 1.5B. With identical sources
+the 7B generator answers 14/17 and the fine-tuned 1.5B 9/17: that gap mixes model size (≈5×), a different prompt
+(numbered sources with citations) and fine-tuning. These numbers do **not** show that fine-tuning beats RAG — they show
+the opposite on factual accuracy — and they do not isolate "fine-tuning vs retrieval" either. With 17 answerable
+questions one question is 5.9 points; differences of 1–2 questions are noise.
+
+### 9.3 Internal test (46 generated items from the 2 unseen test reports, answered with their excerpt)
+
+| Metric | Base | Fine-tuned |
+|---|---|---|
+| ROUGE-L F1 vs teacher reference | 0.386 | **0.712** |
+| reference numbers reproduced | 0.758 | **0.828** |
+| every number in the excerpt with the same unit | 0.976 | 0.976 |
+| exact canonical "Source:" line | 0.000 | **0.976** |
+| abstains exactly when it should (5 abstention items + 41 answerable) | 0.913 | **0.957** (abstention items 2/5 → 5/5) |
+| mean output tokens / latency | 53 / 1.70 s | 75 / 3.37 s |
+
+![internal test](../results/plots/internal_test.png)
+
+The references are teacher outputs, so ROUGE-L measures closeness to the teacher's style (distillation), not truth.
+
+### 9.4 Error analysis (full table: `results/evaluation/error_analysis.md`)
+
+* **Closed-book, base:** answers every question, including the 3 unanswerable ones, with invented figures
+  (17/20 answers contain unsupported numbers; placeholder-like values such as "₹ 1,234,567 crore").
+* **Closed-book, fine-tuned:** abstains on 8 answerable and all 3 unanswerable questions; still answers 9 answerable
+  questions wrongly. **New failure mode introduced by fine-tuning:** all 9 of those answers end with an invented
+  "Source: …" line (it learned the citation *format*; with no excerpt it cites nothing real), and its abstention
+  template says "the provided excerpt" even when no excerpt was given (11 answers). Unsupported numbers 17 → 5.
+* **With RAG's sources:** base and fine-tuned both 9/17, but not the same 9: fine-tuning fixed Q14 (states both PAT
+  figures) and broke Q01 (picked ₹70,901 crore instead of ₹80,032 crore). Remaining errors of both: wrong figure for a
+  second quantity (Q09 growth rate), metric confusion (Q10: the fine-tuned model answered NIM with net-interest-income
+  amounts), unsupported cross-bank conclusion when the sources only cover one bank (Q12), unit/scale errors with
+  ₹ billion and ₹ '000 (Q15, Q16), standalone-vs-consolidated confusion (Q17). Q03's CASA ratio is not in the retrieved
+  sources: the fine-tuned model (and RAG) abstain, the base invents 1.76 %. All 16 fine-tuned source lines in this mode
+  cite pages of a provided excerpt.
+* **RAG 7B:** 14/17; errors are retrieval misses (Q03, Q12 → correct abstentions on missing evidence) and basis
+  confusion (Q17). Two answers are scored correct by the number rule although part of the answer is wrong (Q15 unit
+  conversion; Q16 says "crore" for a ₹ '000 balance sheet) and Q14 says "No … increased" although reported PAT fell —
+  a limitation of the deterministic metric that applies to all systems.
+
+### 9.5 What improved: formatting, terminology or factual accuracy?
+
+* **Formatting — yes, clearly.** Canonical source line 0 % → 98 % on unseen reports; complete-sentence answers
+  naming the metric, unit and period (output roughly doubles in length); closer to the teacher's style (ROUGE-L
+  0.39 → 0.71).
+* **Abstention / unsupported numbers — yes, the most useful change.** Unanswerable questions 0/3 → 3/3 in both modes;
+  answers with unsupported numbers 17 → 5 (closed-book) and 4 → 2 (with sources); abstention items on unseen reports
+  2/5 → 5/5. Cost: 8/17 answerable questions refused closed-book (the base answered them all — wrongly).
+* **Domain terminology — not measurable here.** The benchmark has no terminology questions and the internal test
+  has only 3 terminology items (ROUGE-L 0.67 → 0.79); no claim is made.
+* **Factual accuracy — no improvement.** Closed-book 0/17 → 0/17 (expected: the training data excludes every
+  benchmark answer and most facts are after the base model's training data); with identical sources 9/17 → 9/17.
+  Reference-number recall on unseen reports rose modestly (0.76 → 0.83), but numbers grounded in the excerpt stayed
+  at 0.98.
+* **Versus RAG:** RAG (7B, own retrieval) is ahead on factual accuracy, 14/17 vs 9/17 for the fine-tuned 1.5B with the
+  same sources, confounded by model size. Fine-tuning made the small model *safer* (fewer invented numbers, correct
+  refusals) but not more *accurate*. The natural next step is the combination: a fine-tuned reader inside the RAG
+  pipeline — a size-matched comparison (7B student) would be needed to separate the effects.
+
+### 9.6 Limitations
+
+17 answerable questions (gold answers NEEDS HUMAN VERIFICATION); one training run, one seed, greedy decoding (no
+variance estimate); teacher-generated training data (knowledge distillation; references of the internal test are also
+teacher outputs); deterministic number-based scoring misses wrong conclusions with right numbers; latency not
+comparable across hardware; the fine-tuned model's adapter is not merged (adds latency).

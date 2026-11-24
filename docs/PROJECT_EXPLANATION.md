@@ -44,6 +44,8 @@ abstention, format, latency). Model size (1.5B vs RAG's 7B) is a confounder and 
 
 ## Status
 
-Phase A (this commit): everything that can be built without a GPU — import, leakage exclusion, plan, prompts,
-validation, splitting, training, inference, evaluation, notebooks, tests, docs. Dataset generation, training and all
-model results are **PENDING — not yet run** (Colab runs by the owner). See PROGRESS.md.
+Complete (2026-11-25). Dataset: 468 examples (two teacher rounds, automatic checks, disclosed repairs). Measured
+outcome: fine-tuning changed **format and abstention** (correct refusals 0/3 → 3/3; answers with invented numbers
+17/20 → 5/20 closed-book) but **not factual accuracy** (0/17 closed-book before and after; 9/17 with RAG's sources
+before and after). RAG with a 7B generator answers 14/17 — ahead, but confounded by model size.
+Details: IMPLEMENTATION_REPORT.md §9.

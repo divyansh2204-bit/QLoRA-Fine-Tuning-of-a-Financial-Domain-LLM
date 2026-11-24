@@ -1,7 +1,7 @@
 # Dataset design: sources, leakage exclusion, task categories, prompts, checks
 
 Status: the design, the leakage-filtered source export and the generation plan are **done** (Phase A).
-The dataset itself is **PENDING — not yet run** (generated in Colab, Phase B1; validated in Phase C).
+The dataset was generated in Colab (two rounds) and validated in Phase C: **468 examples** (§9, §9.1, §10).
 
 ## 1. Source documents
 

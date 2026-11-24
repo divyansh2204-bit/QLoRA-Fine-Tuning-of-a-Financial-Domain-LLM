@@ -4,19 +4,35 @@ Fine-tune **Qwen2.5-1.5B-Instruct** (Apache-2.0) with **QLoRA** (4-bit NF4 base 
 grounded in the annual reports of five Indian banks (SBI, HDFC Bank, ICICI Bank, Axis Bank, Kotak Mahindra Bank;
 FY2023–FY2026), and compare **base model vs fine-tuned model vs a RAG system** on the same 20-question benchmark.
 
-> **Status — Phase C complete (2026-11-25).** Dataset final: **468 examples** (418 teacher-generated `auto-checked` +
-> 50 derived abstention; train 379 / validation 43 / test 46, split by report). `colab_inputs/training_inputs.zip` is
-> ready (COLAB_RUN_INSTRUCTIONS.md Part 2). **Training and all model results are PENDING — not yet run.** Nothing in
-> this repository claims a trained model. Progress log: [PROGRESS.md](PROGRESS.md).
+> **Status — complete (Phase D, 2026-11-25).** Dataset: 468 examples (418 teacher-generated `auto-checked` + 50
+> derived abstention; train 379 / validation 43 / test 46, split by report). QLoRA training and evaluation ran on a
+> free Colab T4; all results below are measured. Progress log: [PROGRESS.md](PROGRESS.md).
 
-## Results
+## Results (measured)
 
-| | Status |
-|---|---|
-| Generated dataset (target 300–500 auto-checked examples) | **468** (418 teacher + 50 abstention) after 2 generation rounds, glyph fix and 2 owner exclusions ([report](results/dataset/dataset_report.md)) |
-| Training / validation loss curves | PENDING — not yet run |
-| Base vs fine-tuned (closed-book, same-context, unseen reports) | PENDING — not yet run |
-| RAG (`qwen2.5:7b`, saved outputs re-scored with this project's metrics) | 14/17 factually correct, 3/3 correct abstentions — same as the RAG project reports |
+**Training** — Qwen2.5-1.5B-Instruct, 4-bit NF4 + LoRA r 16 on all linear layers (18.5 M trainable parameters):
+72 steps / 3 epochs in **23 min** on a T4, **6.6 GB** peak GPU memory. Validation loss 0.188 → **0.148** (best, step 30,
+kept) → 0.150; training loss kept falling → mild over-fitting after epoch 1.
+
+**Benchmark** — the RAG project's 20 questions (17 answerable + 3 unanswerable; gold answers NEEDS HUMAN VERIFICATION):
+
+| System | Factually correct | Correct abstention (unanswerable) | Answers with unsupported numbers |
+|---|---|---|---|
+| Base 1.5B, closed-book | 0/17 | 0/3 | 17/20 |
+| Fine-tuned 1.5B, closed-book | 0/17 (8 refusals) | **3/3** | **5/20** |
+| Base 1.5B + RAG's sources | 9/17 | 0/3 | 4/20 |
+| Fine-tuned 1.5B + RAG's sources | 9/17 | **3/3** | **2/20** |
+| RAG (`qwen2.5:7b`, own retrieval) | **14/17** | 3/3 | 1/20 |
+
+**What fine-tuning changed:** formatting (canonical source line 0 % → 98 % on unseen reports, ROUGE-L vs teacher
+0.39 → 0.71) and calibration (correct refusals, far fewer invented numbers) — **not factual accuracy** (0/17 → 0/17
+closed-book, 9/17 → 9/17 with identical sources). New failure mode: closed-book, the fine-tuned model attaches an
+invented "Source:" line to its (wrong) answers. **RAG is ahead on accuracy (14/17 vs 9/17)**, but it uses a 7B
+generator vs the 1.5B student, so **model size is a confounder**; fine-tuning is not shown to beat RAG.
+Full analysis: [IMPLEMENTATION_REPORT.md §9](docs/IMPLEMENTATION_REPORT.md), per-question errors:
+[results/evaluation/error_analysis.md](results/evaluation/error_analysis.md).
+
+![benchmark](results/plots/benchmark_comparison.png)
 
 ## How it works
 
@@ -67,7 +83,7 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/import_rag_sources.py        # needs the RAG project's exports (read-only)
 .venv/bin/python scripts/build_generation_plan.py
 .venv/bin/python scripts/package_generation_inputs.py  # -> colab_inputs/generation_inputs.zip
-.venv/bin/python -m pytest -q                          # 158 tests
+.venv/bin/python -m pytest -q                          # 179 tests
 ```
 
 Colab steps, runtime and resume instructions: **[docs/COLAB_RUN_INSTRUCTIONS.md](docs/COLAB_RUN_INSTRUCTIONS.md)**.
@@ -82,7 +98,7 @@ Local smoke training/evaluation: [docs/TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md
 * [TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md) — hardware, models and licences, every config value explained
 * [EVALUATION_METHODOLOGY.md](docs/EVALUATION_METHODOLOGY.md) — systems, sets, metrics, confounders
 * [INTERVIEW_PREPARATION.md](docs/INTERVIEW_PREPARATION.md) — 30 technical questions with answers
-* [IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md) — what was built, measured, fixed and what is pending
+* [IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md) — what was built, measured, fixed, and the results
 * [COLAB_RUN_INSTRUCTIONS.md](docs/COLAB_RUN_INSTRUCTIONS.md) — exact Colab steps (Part 1 ready; Part 2 in Phase C)
 * [docs/spec.md](docs/spec.md) — the task specification
 
