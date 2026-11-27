@@ -7,7 +7,7 @@ Authoritative spec: `docs/spec.md` (section 16 overrides sections 1–15).
 
 | Phase | Who | What | Status |
 |---|---|---|---|
-| A | Claude Code | Leakage-filtered chunk export → `colab_inputs/generation_inputs.zip`; generation prompts + task categories; notebook 01 (generation); validation, splitting, training config/script, notebook 02 (baseline → QLoRA → fine-tuned eval → plots → zip); inference + evaluation code; tests (tiny/mocked models); `docs/COLAB_RUN_INSTRUCTIONS.md` Part 1; docs drafts; git commit; private GitHub repo `banking-llm-qlora-finetune`; push | done (see log) |
+| A | Claude Code | Leakage-filtered chunk export → `colab_inputs/generation_inputs.zip`; generation prompts + task categories; notebook 01 (generation); validation, splitting, training config/script, notebook 02 (baseline → QLoRA → fine-tuned eval → plots → zip); inference + evaluation code; tests (tiny/mocked models); `docs/COLAB_RUN_INSTRUCTIONS.md` Part 1; docs drafts; git commit; private GitHub repo `QLoRA-Fine-Tuning-of-a-Financial-Domain-LLM`; push | done (see log) |
 | B1 | Owner | Run notebook 01 on Colab T4, put its zip in `results/colab/generation/` | done (2026-11-24) |
 | C (round 1) | Claude Code | Validate round 1, repair, quality checks; < 300 → regeneration plan + bundle + notebook mode | done (2026-11-25) |
 | B1b | Owner | Run notebook 01 with `regeneration_inputs.zip`, put its zip in `results/colab/generation/` | done (2026-11-24) |
@@ -40,7 +40,7 @@ All results are measured (Phase D complete). GPU-dependent results were marked P
 - Docs written (results sections PENDING). COLAB_RUN_INSTRUCTIONS.md Part 1 written.
 
 - Phase A committed (e4cbf83); new PRIVATE repo created and pushed:
-  https://github.com/divyansh2204-bit/banking-llm-qlora-finetune (branch main). Pre-push forbidden-file check: clean.
+  https://github.com/divyansh2204-bit/QLoRA-Fine-Tuning-of-a-Financial-Domain-LLM (branch main). Pre-push forbidden-file check: clean.
 
 - 2026-11-25 — **Phase C, round 1.** Zip `generation_outputs_20261124_192208.zip`: 660/660 generated (T4, 2,139 s,
   Python 3.13, pinned versions OK, plan SHA matches). Phase A checks reproduce Colab's 166/660.
