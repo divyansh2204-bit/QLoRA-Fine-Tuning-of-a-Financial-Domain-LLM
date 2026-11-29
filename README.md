@@ -4,9 +4,7 @@ Fine-tune **Qwen2.5-1.5B-Instruct** (Apache-2.0) with **QLoRA** (4-bit NF4 base 
 grounded in the annual reports of five Indian banks (SBI, HDFC Bank, ICICI Bank, Axis Bank, Kotak Mahindra Bank;
 FY2023–FY2026), and compare **base model vs fine-tuned model vs a RAG system** on the same 20-question benchmark.
 
-> **Status — complete (Phase D, 2026-11-25).** Dataset: 468 examples (418 teacher-generated `auto-checked` + 50
-> derived abstention; train 379 / validation 43 / test 46, split by report). QLoRA training and evaluation ran on a
-> free Colab T4; all results below are measured. Progress log: [PROGRESS.md](PROGRESS.md).
+The dataset contains **468 examples**: 418 teacher-generated examples that passed automated checks and 50 derived abstention examples. The report-level split contains 379 training, 43 validation and 46 test examples. QLoRA training and evaluation ran on a Colab T4 on 25 November 2026.
 
 ## Results (measured)
 
@@ -14,7 +12,7 @@ FY2023–FY2026), and compare **base model vs fine-tuned model vs a RAG system**
 72 steps / 3 epochs in **23 min** on a T4, **6.6 GB** peak GPU memory. Validation loss 0.188 → **0.148** (best, step 30,
 kept) → 0.150; training loss kept falling → mild over-fitting after epoch 1.
 
-**Benchmark** — the RAG project's 20 questions (17 answerable + 3 unanswerable; gold answers NEEDS HUMAN VERIFICATION):
+**Benchmark** — the RAG project's 20 questions (17 answerable + 3 unanswerable; reference answers pending independent validation):
 
 | System | Factually correct | Correct abstention (unanswerable) | Answers with unsupported numbers |
 |---|---|---|---|
@@ -37,7 +35,7 @@ Full analysis: [IMPLEMENTATION_REPORT.md §9](docs/IMPLEMENTATION_REPORT.md), pe
 ## How it works
 
 1. **Import (read-only)** chunk exports, gold pages, benchmark and saved answers from the separate RAG project
-   (`~/Desktop/bank-annual-report-rag`). **Leakage exclusion before generation:** 1,000 of 16,128 chunks removed
+   ([Financial Document RAG with Retrieval Evaluation](https://github.com/divyansh2204-bit/Financial-Document-RAG-with-Retrieval-Evaluation)). Set `rag_project_dir` in `configs/data.yaml` to the local checkout containing the RAG exports. **Leakage exclusion before generation:** 1,000 of 16,128 chunks removed
    (gold pages, near-duplicates, gold quotes, same-bank chunks containing benchmark answer figures/dates);
    8,372 remain eligible.
 2. **Plan** 660 candidates in 5 task categories (fact extraction, comparison, unit interpretation, summary,
@@ -62,11 +60,11 @@ Full analysis: [IMPLEMENTATION_REPORT.md §9](docs/IMPLEMENTATION_REPORT.md), pe
 src/finllm/        library: numbers (unit-aware grounding), schema, prompts, leakage, source_import, generation,
                    validation, splitting, tokenization (loss masking), training, inference, evaluation/, plots, colab
 scripts/           import_rag_sources, build_generation_plan, package_generation_inputs, generate_dataset (GPU),
-                   build_dataset (Phase C), package_training_inputs, train, make_plots, make_demo_dataset, build_notebooks
+                   build_dataset, package_training_inputs, train, make_plots, make_demo_dataset, build_notebooks
 evaluation/        evaluate (generate answers), score (metrics + comparison tables), compare (CLI side-by-side)
 notebooks/         01_generate_dataset_colab.ipynb, 02_train_qlora_colab.ipynb
 configs/           data.yaml, generation.yaml, qlora_t4.yaml, smoke_cpu.yaml, eval.yaml
-data/benchmark/    questions.json (20-question benchmark from the RAG project; gold answers NEEDS HUMAN VERIFICATION)
+data/benchmark/    questions.json (20-question benchmark from the RAG project; reference answers pending independent validation)
 data/demo/         demo_dataset.json — SYNTHETIC "Demo Bank" records for pipeline tests (fictional figures)
 data/{source,rag,generation,dataset}/   generated / imported data (git-ignored)
 colab_inputs/      zips to upload to Colab (git-ignored)
@@ -75,9 +73,13 @@ tests/             pytest suite (tiny random model, real tokenizer, mocked teach
 docs/              see below
 ```
 
-## Quick start (Mac, CPU only)
+## Local preparation (macOS, CPU)
+
+These commands prepare the data and upload package; the full QLoRA training run requires the Colab GPU workflow linked below. Before importing, set `rag_project_dir` in `configs/data.yaml` and generate the required exports in the RAG project.
 
 ```bash
+git clone https://github.com/divyansh2204-bit/QLoRA-Fine-Tuning-of-a-Financial-Domain-LLM.git
+cd QLoRA-Fine-Tuning-of-a-Financial-Domain-LLM
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e .
 .venv/bin/python scripts/import_rag_sources.py        # needs the RAG project's exports (read-only)
@@ -97,13 +99,11 @@ Local smoke training/evaluation: [docs/TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md
 * [QLORA_CONCEPTS.md](docs/QLORA_CONCEPTS.md) — transformers, loss, quantisation, LoRA, QLoRA, adapters, hyperparameters
 * [TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md) — hardware, models and licences, every config value explained
 * [EVALUATION_METHODOLOGY.md](docs/EVALUATION_METHODOLOGY.md) — systems, sets, metrics, confounders
-* [INTERVIEW_PREPARATION.md](docs/INTERVIEW_PREPARATION.md) — 30 technical questions with answers
 * [IMPLEMENTATION_REPORT.md](docs/IMPLEMENTATION_REPORT.md) — what was built, measured, fixed, and the results
-* [COLAB_RUN_INSTRUCTIONS.md](docs/COLAB_RUN_INSTRUCTIONS.md) — exact Colab steps (Part 1 ready; Part 2 in Phase C)
-* [docs/spec.md](docs/spec.md) — the task specification
+* [COLAB_RUN_INSTRUCTIONS.md](docs/COLAB_RUN_INSTRUCTIONS.md) — dataset generation and QLoRA training instructions
 
 ## Licences and data
 
 Code: this repository. Models: Qwen2.5-1.5B-Instruct and Qwen2.5-7B-Instruct, Apache-2.0 (verified on the model cards,
-not gated). Annual reports: owner-supplied public filings, not redistributed — no report text, chunks, generated data,
+not gated). Annual reports: public filings supplied for the project, not redistributed — no report text, chunks, generated data,
 weights, adapters or zips are committed.
