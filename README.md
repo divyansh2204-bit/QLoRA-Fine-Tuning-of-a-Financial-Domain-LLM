@@ -4,7 +4,7 @@ Fine-tune **Qwen2.5-1.5B-Instruct** (Apache-2.0) with **QLoRA** (4-bit NF4 base 
 grounded in the annual reports of five Indian banks (SBI, HDFC Bank, ICICI Bank, Axis Bank, Kotak Mahindra Bank;
 FY2023–FY2026), and compare **base model vs fine-tuned model vs a RAG system** on the same 20-question benchmark.
 
-The dataset contains **468 examples**: 418 teacher-generated examples that passed automated checks and 50 derived abstention examples. The report-level split contains 379 training, 43 validation and 46 test examples. QLoRA training and evaluation ran on a Colab T4 on 25 November 2026.
+The dataset contains **468 examples**: 418 teacher-generated examples that passed automated checks and 50 derived abstention examples. The report-level split contains 379 training, 43 validation and 46 test examples. QLoRA training and evaluation ran on a Colab T4 (run ended 24 Nov 2026, 22:55 UTC / 25 Nov IST).
 
 ## Results (measured)
 
@@ -105,5 +105,6 @@ Local smoke training/evaluation: [docs/TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md
 ## Licences and data
 
 Code: this repository. Models: Qwen2.5-1.5B-Instruct and Qwen2.5-7B-Instruct, Apache-2.0 (verified on the model cards,
-not gated). Annual reports: public filings supplied for the project, not redistributed — no report text, chunks, generated data,
-weights, adapters or zips are committed.
+not gated). Annual reports: public filings supplied for the project, not redistributed — apart from 38 short evidence
+quotes (~2,000 characters) in `data/benchmark/questions.json`, no report text is committed; nor are chunks, generated
+data, weights, adapters or zips.

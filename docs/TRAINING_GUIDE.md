@@ -1,6 +1,6 @@
 # Training guide
 
-Status: implemented, smoke-tested locally, and **run for real on a Colab T4 (2026-11-24)**: 72 steps in 1,376 s
+Status: implemented, smoke-tested locally, and **run for real on a Colab T4 (24 Nov 2026, 22:55 UTC / 25 Nov IST)**: 72 steps in 1,376 s
 (23 min), peak GPU memory 6.59 GB, best validation loss 0.1476 at step 30 (kept as the adapter). See §6 and
 IMPLEMENTATION_REPORT.md §9.1.
 

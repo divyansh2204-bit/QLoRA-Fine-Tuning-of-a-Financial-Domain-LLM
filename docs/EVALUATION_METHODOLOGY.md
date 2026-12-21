@@ -1,6 +1,6 @@
 # Evaluation methodology
 
-Status: complete. Results were measured on 2026-11-24/25 (Colab T4 run + local scoring); they are in
+Status: complete. Results were measured in the Colab T4 run that ended 24 Nov 2026, 22:55 UTC / 25 Nov IST, then scored locally; they are in
 `docs/IMPLEMENTATION_REPORT.md` §9, `results/evaluation/` and `results/plots/`. The RAG system's answers are the RAG
 project's saved outputs, re-scored with the same code (not re-generated).
 
@@ -22,7 +22,8 @@ table says PENDING — RAG outputs are never invented.
 1. **Benchmark, closed-book** — the RAG project's 20 questions (17 answerable, 3 unanswerable), question only.
    Gold answers are marked **NEEDS HUMAN VERIFICATION** in the RAG project and remain so here.
 2. **Benchmark, same context as RAG** — the same 20 questions, each with the exact sources the RAG generator saw
-   (4–5 chunks of ~1,000 tokens; Q18 has none because the RAG system abstained before retrieval). This isolates
+   (4–5 chunks of ~1,000 tokens; Q19, SBI FY2027, has none because that report is not in the corpus and the RAG system
+   abstained before retrieval; Q18 had 5 chunks and the RAG model abstained after seeing them). This isolates
    the *generator*: base 1.5B vs fine-tuned 1.5B vs RAG's 7B, given identical evidence.
 3. **Internal test split** — generated, auto-checked examples from two held-out reports (`axis_fy2025`,
    `kotak_fy2024`), answered with their excerpt. Measures the trained behaviour on unseen documents. Its

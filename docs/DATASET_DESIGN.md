@@ -17,7 +17,8 @@ The dataset was generated in Colab (two rounds) and validated in Phase C: **468 
   * `results/answers/mpnet_1000_5_on_dense.jsonl` — saved RAG answers of the RAG default configuration, plus the
     texts of the chunks its generator saw (from `mpnet_c1000.jsonl`).
 * Copies land in `data/source/`, `data/rag/` (git-ignored) and `data/benchmark/questions.json` (committed, as in the
-  RAG project). Extracted report text is never committed.
+  RAG project). Apart from the 38 short evidence quotes (~2,000 characters) in that benchmark file, no report text is
+  committed.
 
 ### Import interface for other corpora
 

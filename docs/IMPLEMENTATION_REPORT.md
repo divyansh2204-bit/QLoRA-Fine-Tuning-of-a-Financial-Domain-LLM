@@ -18,10 +18,10 @@ and the error analysis ran locally. The RAG system's answers are the RAG project
 | Validation, dedup, abstention, splits, overlap | `validation.py`, `splitting.py`, `scripts/build_dataset.py` | done; dry-run on the real plan with a mock teacher |
 | Tokenisation + loss masking | `src/finllm/tokenization.py` | done, tested with the real Qwen2.5 tokenizer |
 | QLoRA config + training script | `configs/qlora_t4.yaml`, `scripts/train.py`, `training.py` | done; CPU smoke run with a tiny random model |
-| Notebook 02 (baseline → train → fine-tuned eval → plots → zip) | `notebooks/02_…` | run on Colab T4 (2026-11-24, 1 session, no resume needed) |
+| Notebook 02 (baseline → train → fine-tuned eval → plots → zip) | `notebooks/02_…` | run on Colab T4 (24 Nov 2026, 22:55 UTC / 25 Nov IST, 1 session, no resume needed) |
 | Inference + common evaluation interface + CLI comparison | `inference.py`, `evaluation/` | done; smoke-tested on CPU |
 | Saved-RAG adapter | `SavedRAGSystem` | done; re-scored saved RAG outputs |
-| Tests | `tests/` | 158 passing |
+| Tests | `tests/` | 179 tests |
 | Docs | `docs/` | complete, with measured results |
 
 ## 2. Measured in Phase A
@@ -119,14 +119,14 @@ own reported 14/17 and 3/3, which shows the two projects score identically.
 recorded per record (`normalised_fields`); ambiguous cases exclude the item. 6 generated candidates normalised (all
 accepted), 1 excluded (already failing another check), 3 abstention excerpts normalised; counts unchanged (470;
 383 / 42 / 45). Two classification bugs found on the first run and fixed (hyphenated half-year "H2-2025"; "face value
-H 5"). `training_inputs.zip` rebuilt. 178 tests pass. Details: DATASET_DESIGN.md §10.
+H 5"). `training_inputs.zip` rebuilt. 178 tests passed at this phase (now 179). Details: DATASET_DESIGN.md §10.
 
 ## 8. Owner exclusions (2026-11-25)
 
 Two misleading records that passed all checks (truncated "₹ 10"; "₹74,146.59" without "crore") excluded via
 `configs/exclusions.yaml` (failure code `excluded:owner_decision`). Frozen checks re-run: 418 teacher + 50 abstention
 = **468; train 379 / validation 43 / test 46** (abstention selection re-shuffled). `training_inputs.zip` rebuilt.
-178 tests pass.
+178 tests passed at this phase (now 179).
 
 ## 9. Results (measured, Phase D)
 
@@ -159,7 +159,9 @@ absolute losses mean the student imitates the teacher's style closely; they say 
 ### 9.2 Benchmark: base vs fine-tuned vs RAG (20 questions: 17 answerable, 3 unanswerable)
 
 Same questions for all systems; deterministic metrics; greedy decoding; base and fine-tuned share prompts and 4-bit
-quantisation. "+ RAG's sources" = the exact sources the RAG generator saw (Q18 has none).
+quantisation. "+ RAG's sources" = the exact sources the RAG generator saw (Q19, SBI FY2027, has
+none: that report is not in the corpus, so the RAG system abstained before retrieval; Q18 had 5 chunks and the RAG
+model abstained after seeing them).
 
 | System | Factually correct (of 17) | Number match | Abstained on answerable | Correct abstention (of 3) | Answers with unsupported numbers (of 20) | Mean output tokens | Mean latency |
 |---|---|---|---|---|---|---|---|

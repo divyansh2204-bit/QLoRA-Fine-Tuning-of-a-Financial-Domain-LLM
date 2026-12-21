@@ -6,7 +6,7 @@ Two GPU runs are needed, both on a **free Google Colab T4**, both executed by th
 |---|---|---|---|---|
 | 1 | `notebooks/01_generate_dataset_colab.ipynb` | `colab_inputs/generation_inputs.zip` | `generation_outputs_<timestamp>.zip` → `results/colab/generation/` | **done** (2026-11-24, 660 items, 35 min generation) |
 | 1b | same notebook 01 (regeneration mode) | `colab_inputs/regeneration_inputs.zip` | `regeneration_outputs_<timestamp>.zip` → `results/colab/generation/` | **done** (2026-11-24, 412 items, 26 min generation) |
-| 2 | `notebooks/02_train_qlora_colab.ipynb` | `colab_inputs/training_inputs.zip` | `training_outputs_<timestamp>.zip` → `results/colab/training/` | **done** (2026-11-24, one session) |
+| 2 | `notebooks/02_train_qlora_colab.ipynb` | `colab_inputs/training_inputs.zip` | `training_outputs_<timestamp>.zip` → `results/colab/training/` | **done** (24 Nov 2026, 22:55 UTC / 25 Nov IST, one session) |
 
 Neither notebook uses Google Drive, secrets or a Hugging Face login: both models are public and not gated.
 
@@ -177,7 +177,7 @@ number is reported and no training zip is built.
 5. Download the final zip (file browser → `/content` → ⋮ → Download) and put it in **`results/colab/training/`**
    of the project (do not unzip). Then ask for Phase D.
 
-### Runtime (measured 2026-11-24 on a T4; the original estimates are kept in the table for comparison)
+### Runtime (measured on a T4, run ended 24 Nov 2026, 22:55 UTC / 25 Nov IST; the original estimates are kept in the table for comparison)
 
 | Step | Estimate |
 |---|---|
