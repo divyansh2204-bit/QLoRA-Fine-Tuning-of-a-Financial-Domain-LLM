@@ -16,7 +16,8 @@ PLOT_CONFIG = {"displayModeBar": False}
 
 def page(title: str) -> None:
     st.title(title)
-    st.info(f"Recorded outputs from a Colab T4 run ({data.run_date()}). No model runs on this page.",
+    st.info(f"Recorded outputs: base and fine-tuned answers from a Colab T4 run ({data.run_date()}); RAG answers saved "
+            "from the separate RAG project. No model runs on this page.",
             icon=":material/inventory_2:")
 
 

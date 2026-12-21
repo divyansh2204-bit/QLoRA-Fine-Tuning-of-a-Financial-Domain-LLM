@@ -19,7 +19,8 @@ DASH, DATA = ROOT / "dashboard", ROOT / "dashboard" / "data"
 sys.path.insert(0, str(DASH))
 from dashlib import data as dash_data, ui  # noqa: E402
 
-BANNER = "Recorded outputs from a Colab T4 run (24 Nov 2026). No model runs on this page."
+BANNER = ("Recorded outputs: base and fine-tuned answers from a Colab T4 run (24 Nov 2026); RAG answers saved from the "
+          "separate RAG project. No model runs on this page.")
 VIEWS = sorted(p.name for p in (DASH / "views").glob("*.py"))
 ANSWER_KEYS = {"base_closed_book", "finetuned_closed_book", "base_rag_context", "finetuned_rag_context", "rag_7b"}
 
