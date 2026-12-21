@@ -6,6 +6,13 @@ FY2023–FY2026), and compare **base model vs fine-tuned model vs a RAG system**
 
 The dataset contains **468 examples**: 418 teacher-generated examples that passed automated checks and 50 derived abstention examples. The report-level split contains 379 training, 43 validation and 46 test examples. QLoRA training and evaluation ran on a Colab T4 (run ended 24 Nov 2026, 22:55 UTC / 25 Nov IST).
 
+## Live dashboard
+
+**[Open the interactive results dashboard](https://qlora-fine-tuning-of-a-financial-domain-llm.streamlit.app/)**:
+compare base, fine-tuned and RAG answers for all 20 benchmark questions, plus training curves,
+metrics and error analysis. It shows recorded outputs from the evaluation runs; no model runs live
+(a 1.5B model does not fit the free hosting tier). Source: branch `streamlit-cloud-demo`, `dashboard/`.
+
 ## Results (measured)
 
 **Training** — Qwen2.5-1.5B-Instruct, 4-bit NF4 + LoRA r 16 on all linear layers (18.5 M trainable parameters):
