@@ -1,0 +1,971 @@
+{
+ "note": "The excerpts given to the models are not exported.",
+ "items": [
+  {
+   "id": "axis_fy2025_mpnet_c500_00002__summary",
+   "category": "summary",
+   "question": "Summarise Axis Bank's AGM in FY2025.",
+   "reference_answer": "- The 31st Annual General Meeting of Axis Bank Limited will be held on 25 July, 2025.\n- The meeting will consider and adopt the audited standalone and consolidated financial statements for the fiscal year ended 31 March, 2025.\n- Dividend on the equity shares for the fiscal year ended 31 March, 2025 will be declared.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 2-3",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 2-3",
+   "answers": {
+    "base": {
+     "answer": "Axis Bank's 31st Annual General Meeting (AGM) will be held on Friday, 25 July, 2025 at 10:00 am (IST) through Video Conferencing / Other Audio-Visual Means (\"VC / OAVM\"), to transact the following business:\n\n1. Receive, consider and adopt the audited standalone financial statements of the Bank for the fiscal year ended 31 March, 2025 and the reports of the Board of Directors and the Auditors thereon.\n2. Declare dividend on the equity shares of the Bank, for the fiscal year ended 31 March, 2025.\n3. Re-appoint Mini Ipe (DIN: 07791184) as a director, who retires by rotation and being eligible, has offered herself for re-appointment.\n\nSpecial Business:\n1. Appointment of M/s. Bhandari & Associates, Company Secretaries (Firm Registration No. P1981MH043700), as the Secretarial Auditors of the Bank.",
+     "latency_s": 3.202,
+     "input_tokens": 754,
+     "output_tokens": 231
+    },
+    "finetuned": {
+     "answer": "- The 31st Annual General Meeting of Axis Bank Limited will be held on Friday, 25 July, 2025 at 10:00 am (IST) through Video Conferencing / Other Audio-Visual Means (“VC / OAVM”)\n- The AGM will transact the following business:\n  - To receive, consider and adopt the audited standalone financial statements of the Bank, for the fiscal year ended 31 March, 2025 and the reports of the Board of Directors and the Auditors thereon\n  - To receive, consider and adopt the audited consolidated financial statements, for the fiscal year ended 31 March, 2025 and the report of the Auditors thereon\n  - To declare dividend on the equity shares of the Bank, for the fiscal year ended 31 March, 2025\n- To re-appoint Mini Ipe (DIN: 07791184) as a director, who retires by rotation and being eligible, has offered herself for re-appointment\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 2-3",
+     "latency_s": 6.759,
+     "input_tokens": 754,
+     "output_tokens": 252
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00016__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What is the authorized amount for raising funds through issuance of securities by Axis Bank for the fiscal year 2024-25?",
+   "reference_answer": "The authorized amount for raising funds through issuance of securities by Axis Bank for the fiscal year 2024-25 is ₹20,000 crores.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 10",
+   "source": "Axis Bank, Annual Report 2024-25, PDF p. 10",
+   "answers": {
+    "base": {
+     "answer": "₹35,000 crores (Rupees thirty five thousand crores)",
+     "latency_s": 0.971,
+     "input_tokens": 717,
+     "output_tokens": 18
+    },
+    "finetuned": {
+     "answer": "The authorized amount for raising funds through issuance of securities by Axis Bank for the fiscal year 2024-25 is up to ₹20,000 crores.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 10",
+     "latency_s": 2.065,
+     "input_tokens": 717,
+     "output_tokens": 59
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00026__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What is the threshold for entering into arrangements with Life Insurance Corporation of India as per the annual report of Axis Bank for FY2025?",
+   "reference_answer": "The threshold for entering into arrangements with Life Insurance Corporation of India as per the annual report of Axis Bank for FY2025 is ₹1,000 crores or 10% of the annual consolidated turnover of the Bank as per the last audited financial statements, whichever is lower.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 14",
+   "source": "Axis Bank, Annual Report 2024-25, PDF p. 14",
+   "answers": {
+    "base": {
+     "answer": "The threshold for entering into arrangements with Life Insurance Corporation of India, as per the annual report of Axis Bank for FY2025, is ₹1,000 crores or 10% of the annual consolidated turnover of the Bank as per the last audited financial statements, whichever is lower.",
+     "latency_s": 2.3,
+     "input_tokens": 700,
+     "output_tokens": 63
+    },
+    "finetuned": {
+     "answer": "The threshold for entering into arrangements with Life Insurance Corporation of India as per the annual report of Axis Bank for FY2025 is ₹1,000 crores or 10% of the annual consolidated turnover of the Bank as per the last audited financial statements, whichever is lower.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 14",
+     "latency_s": 2.791,
+     "input_tokens": 700,
+     "output_tokens": 82
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00057__summary",
+   "category": "summary",
+   "question": "Summarise Axis Bank's details of Amitabh Chaudhry's attendance at the meetings of the Board and its Committees in FY2025.",
+   "reference_answer": "- Axis Bank's Amitabh Chaudhry attended 9 out of 9 Board of Directors meetings in FY2025\n- He attended 5 out of 5 Risk Management Committee meetings in FY2025\n- He attended 4 out of 4 Special Committee of the Board of Directors for Monitoring and Follow-up of cases of Frauds meetings in FY2025\n- He attended 3 out of 4 Customer Service Committee meetings in FY2025\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 31",
+   "source": "Axis Bank, Annual Report 2024-25, PDF p. 31",
+   "answers": {
+    "base": {
+     "answer": "Amitabh Chaudhry attended the following meetings of the Board and its Committees in FY2025:\n\n- Board of Directors: 9/9\n- Risk Management Committee: 5/5\n- Special Committee of the Board of Directors for Monitoring and Follow-up of cases of Frauds: 4/4\n- Customer Service Committee: 3/4*\n- IT & Digital Strategy Committee: 5/5\n- Acquisitions, Divestments & Mergers Committee: 1/2*\n- Environmental, Social and Governance Committee: 4/4\n- Committee of Whole-Time Directors: 12/12\n- Review Committee: 4/4\n\nHe attended 12 meetings in total, with 4 meetings attended in person.",
+     "latency_s": 2.221,
+     "input_tokens": 749,
+     "output_tokens": 161
+    },
+    "finetuned": {
+     "answer": "- Amitabh Chaudhry attended the Board of Directors meetings on 9/9\n- Amitabh Chaudhry attended the Risk Management Committee meetings on 5/5\n- Amitabh Chaudhry attended the Special Committee of the Board of Directors for Monitoring and Follow-up of cases of Frauds on 4/4\n- Amitabh Chaudhry attended the Customer Service Committee meetings on 3/4\n- Amitabh Chaudhry attended the IT & Digital Strategy Committee meetings on 5/5\n- Amitabh Chaudhry attended the Acquisitions, Divestments & Mergers Committee meetings on 1/2\n- Amitabh Chaudhry attended the Environmental, Social and Governance Committee meetings on 4/4\n- Amitabh Chaudhry attended the Committee of Whole-Time Directors meetings on 12/12\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 31",
+     "latency_s": 5.497,
+     "input_tokens": 749,
+     "output_tokens": 203
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00062__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What is the new borrowing limit approved by the Board of Directors of Axis Bank for the fiscal year 2024-25?",
+   "reference_answer": "The new borrowing limit approved by the Board of Directors of Axis Bank for the fiscal year 2024-25 is ₹3,00,000 crores (Rupees three lakh crores).\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 34-35",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 34-35",
+   "answers": {
+    "base": {
+     "answer": "The Board of Directors of Axis Bank has approved the proposal to increase the limit for borrowings from ₹2,50,000 crores (Rupees two lakh fifty thousand crores) to ₹3,00,000 crores (Rupees three lakh crores), apart from (i) temporary loans obtained from the company's bankers in the ordinary course of business, and (ii) acceptances of deposits of money from public repayable on demand or otherwise and withdrawable by cheque, draft, order or otherwise, from time to time, subject to the approval of the members of the Bank.",
+     "latency_s": 3.202,
+     "input_tokens": 753,
+     "output_tokens": 126
+    },
+    "finetuned": {
+     "answer": "The new borrowing limit approved by the Board of Directors of Axis Bank for the fiscal year 2024-25 is ₹3,00,000 crores (Rupees three lakh crores).\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 34-35",
+     "latency_s": 6.759,
+     "input_tokens": 753,
+     "output_tokens": 69
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00099__terminology",
+   "category": "terminology",
+   "question": "For Axis Bank's FY2025 annual report, what is the term 'return on assets (RoA)' and what value does the bank report for it?",
+   "reference_answer": "Return on assets (RoA) is a financial metric that measures the profitability of a company relative to its total assets. Axis Bank reports a consolidated RoA of 1.77% for fiscal 2025.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 66-67",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 66-67",
+   "answers": {
+    "base": {
+     "answer": "The return on assets (RoA) for Axis Bank in fiscal 2025 is 1.77%.",
+     "latency_s": 2.3,
+     "input_tokens": 784,
+     "output_tokens": 25
+    },
+    "finetuned": {
+     "answer": "Return on assets (RoA) is a measure of a bank's profitability, expressed as a percentage of its total assets. It indicates how much profit a bank generates for each unit of its assets. Axis Bank reports a consolidated RoA of 1.77% for FY2025.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 66-67",
+     "latency_s": 2.791,
+     "input_tokens": 784,
+     "output_tokens": 85
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00132__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What was the representation of women in the Board of Directors of Axis Bank in FY2025?",
+   "reference_answer": "15% representation of women in the Board of Directors\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 109-111",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 109-111",
+   "answers": {
+    "base": {
+     "answer": "61.54% Independent Directors on the Board",
+     "latency_s": 0.451,
+     "input_tokens": 824,
+     "output_tokens": 11
+    },
+    "finetuned": {
+     "answer": "The representation of women in the Board of Directors of Axis Bank in FY2025 was 15%.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 109-111",
+     "latency_s": 2.614,
+     "input_tokens": 824,
+     "output_tokens": 49
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00177__comparison",
+   "category": "comparison",
+   "question": "For Axis Bank's FY2025 annual report, how did the growth in Savings Account New to Bank (NTB) deposits and granular balances per account change from the previous year to FY2025?",
+   "reference_answer": "Savings Account New to Bank (NTB) deposits up 13% y-o-y and granular balances per account up 17% y-o-y.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 148-149",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 148-149",
+   "answers": {
+    "base": {
+     "answer": "13% y-o-y and 17% y-o-y.",
+     "latency_s": 0.802,
+     "input_tokens": 774,
+     "output_tokens": 15
+    },
+    "finetuned": {
+     "answer": "Savings Account New to Bank (NTB) deposits up 13% y–o–y and granular balances per account up 17% y–o–y.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 148-149",
+     "latency_s": 2.106,
+     "input_tokens": 774,
+     "output_tokens": 64
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00246__summary",
+   "category": "summary",
+   "question": "Summarise Axis Bank's Transforming Agriculture through Digi–culture in FY2025.",
+   "reference_answer": "- Axis Bank's flagship digital platform for e–procurement enables secure and timely payments to farmers against government purchases\n- The platform offers real–time reconciliation, bulk transfer capabilities, and a fully automated interface\n- Axis Bank has partnered with procurement agencies and cooperative bodies to roll out scalable and impactful solutions in key states\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 212-213",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 212-213",
+   "answers": {
+    "base": {
+     "answer": "Axis Bank is deeply invested in empowering the agriculture sector through trusted, transparent, and tech-driven solutions. Their flagship digital platform for e-procurement enables secure and timely payments to farmers, handling large-scale disbursements with precision. The platform offers real-time reconciliation, bulk transfer capabilities, and a fully automated interface to eliminate delays, reduce fraud, and build trust. Enabling Direct Benefit Transfers (DBT) ensures every rupee reaches the right hands on time. Axis Bank has partnered with procurement agencies and cooperative bodies in key states to roll out scalable and impactful solutions.",
+     "latency_s": 2.357,
+     "input_tokens": 797,
+     "output_tokens": 115
+    },
+    "finetuned": {
+     "answer": "- Axis Bank is deeply invested in empowering the agriculture sector through trusted, transparent, and tech-driven solutions.\n- The flagship digital platform for e–procurement enables secure and timely payments to farmers against government purchases.\n- Axis Bank has partnered with procurement agencies and cooperative bodies in Uttar Pradesh, West Bengal, Madhya Pradesh, Tamil Nadu, Bihar, Andhra Pradesh, and Himachal Pradesh.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 212-213",
+     "latency_s": 3.05,
+     "input_tokens": 797,
+     "output_tokens": 105
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00273__abstention",
+   "category": "abstention",
+   "question": "Axis Bank's contribution of 'Open' to its overall business in FY2025?",
+   "reference_answer": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 240-241",
+   "answers": {
+    "base": {
+     "answer": "No Change",
+     "latency_s": 2.174,
+     "input_tokens": 782,
+     "output_tokens": 2
+    },
+    "finetuned": {
+     "answer": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+     "latency_s": 2.647,
+     "input_tokens": 782,
+     "output_tokens": 23
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00337__terminology",
+   "category": "terminology",
+   "question": "For Axis Bank's FY2025 annual report, what is the term 'net interest income (NII)' and what value does the bank report for it?",
+   "reference_answer": "Net interest income (NII) is the difference between the interest earned on loans and the interest paid on deposits. Axis Bank reports a net interest income of ₹54,348 crore for FY2025.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 285",
+   "source": "Axis Bank, Annual Report 2024-25, PDF p. 285",
+   "answers": {
+    "base": {
+     "answer": "Net interest income (NII) is the bank's revenue from interest earned on loans and investments. The bank reports a net interest income of ₹54,348 crore for FY2025.",
+     "latency_s": 2.221,
+     "input_tokens": 785,
+     "output_tokens": 43
+    },
+    "finetuned": {
+     "answer": "Net interest income (NII) is the difference between the interest earned on loans and investments and the interest paid on deposits. The bank reports a net interest income of ₹54,348 crore for FY2025.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 285",
+     "latency_s": 5.497,
+     "input_tokens": 785,
+     "output_tokens": 70
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00342__fact_extraction",
+   "category": "fact_extraction",
+   "question": "For Axis Bank's FY2025 annual report, what was the percentage change in staff cost from FY2024 to FY2025?",
+   "reference_answer": "The staff cost increased by 12% from FY2024 to FY2025.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 287-288",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 287-288",
+   "answers": {
+    "base": {
+     "answer": "12%",
+     "latency_s": 0.584,
+     "input_tokens": 868,
+     "output_tokens": 3
+    },
+    "finetuned": {
+     "answer": "The percentage change in staff cost from FY2024 to FY2025 was 12%.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 287-288",
+     "latency_s": 2.244,
+     "input_tokens": 868,
+     "output_tokens": 49
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00351__unit_interpretation",
+   "category": "unit_interpretation",
+   "question": "For Axis Bank's FY2025 annual report, what is the unit and on what basis is the figure for CASA deposits reported, and on what basis is the percentage share of CASA in total deposits reported?",
+   "reference_answer": "The figure for CASA deposits is reported in ₹ crores on a daily average basis, and the percentage share of CASA in total deposits is reported on a daily average basis.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 292-293",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 292-293",
+   "answers": {
+    "base": {
+     "answer": "The figure for CASA deposits is reported in ₹ crore on a daily average basis. The percentage share of CASA in total deposits is reported on a daily average basis.",
+     "latency_s": 0.584,
+     "input_tokens": 880,
+     "output_tokens": 34
+    },
+    "finetuned": {
+     "answer": "The figure for CASA deposits is reported in ₹478,188 crores on a standalone basis, and the percentage share of CASA in total deposits is reported on a daily average basis.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 292-293",
+     "latency_s": 2.244,
+     "input_tokens": 880,
+     "output_tokens": 68
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00376__comparison",
+   "category": "comparison",
+   "question": "Axis Bank's contribution of 'Open' to its overall business in FY2025?",
+   "reference_answer": "The Bank's 'Open' by Axis Bank contributes ~6% to the bank’s overall business in FY2025, with a 47% Y-o-Y growth in deposits and 15% Y-o-Y growth in loans during the year.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 304",
+   "source": "Axis Bank, Annual Report 2024-25, PDF p. 304",
+   "answers": {
+    "base": {
+     "answer": "6%",
+     "latency_s": 2.3,
+     "input_tokens": 692,
+     "output_tokens": 2
+    },
+    "finetuned": {
+     "answer": "The Bank’s “Open” mobile banking app contributes ~6% to the bank’s overall business.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 304",
+     "latency_s": 2.791,
+     "input_tokens": 692,
+     "output_tokens": 42
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00399__summary",
+   "category": "summary",
+   "question": "What are the key reported facts about risk management and security at Axis Bank for FY2025?",
+   "reference_answer": "- The Business Continuity Planning Management Committee (BCPMC) oversees the implementation of the Business Continuity Plan (BCP) framework to ensure service continuity for large customers.\n- The Bank pursues a holistic Information and cyber security program with policies aligned to regulatory guidelines and global best practices.\n- The Information System Security Committee meets quarterly to assess the threat landscape and validate controls enforced in the Bank.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 315-316",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 315-316",
+   "answers": {
+    "base": {
+     "answer": "Axis Bank's risk management and security are effectively managed through various frameworks and practices. Key points include:\n\n- The Bank has an approved Business Continuity Plan (BCP) framework in place to ensure service continuity.\n- The BCP framework is overseen by the Business Continuity Planning Management Committee (BCPMC).\n- The Bank conducts regular assessments and assessments to identify and mitigate risks, including vulnerability assessments, penetration testing, and security architecture reviews.\n- The Bank is compliant with ISO27001 standard and PCI DSS standard, and has a 24x7 Security Operation Center (SOC) to monitor digital assets and coordinate with regulatory bodies.\n- The Bank has adopted a defense-in-depth methodology to protect its assets from cyber threats.\n- The Information System Security Committee oversees the Bank's information security policies and controls, ensuring compliance with regulatory guidelines and industry best practices.",
+     "latency_s": 2.357,
+     "input_tokens": 728,
+     "output_tokens": 175
+    },
+    "finetuned": {
+     "answer": "- The Bank's Business Continuity Planning Management Committee exercises oversight on the implementation of the approved Business Continuity Plan framework.\n- The Bank pursues a holistic Information and cyber security program with a comprehensive Information Security policy, Cyber Security policy and standards based on industry best practices with compliance to regulatory guidelines.\n- The Bank conducts various assessments to identify and remediate risks before any application and/or IT infrastructure component is deployed.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 315-316",
+     "latency_s": 3.05,
+     "input_tokens": 728,
+     "output_tokens": 108
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00415__comparison",
+   "category": "comparison",
+   "question": "For Axis Bank's FY2025 annual report, how did Freecharge Payments Technologies Pvt Ltd's UPI Gross Merchant Value change from FY2024 to FY2025?",
+   "reference_answer": "Freecharge Payments Technologies Pvt Ltd's UPI Gross Merchant Value increased from ₹3,211 crores to ₹7,461 crores, registering a growth of 132% year-on-year.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 323-324",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 323-324",
+   "answers": {
+    "base": {
+     "answer": "Freecharge Payments Technologies Pvt Ltd's UPI Gross Merchant Value increased by 132% from ₹3,211 crores in fiscal 2024 to ₹7,461 crores in fiscal 2025.",
+     "latency_s": 0.802,
+     "input_tokens": 751,
+     "output_tokens": 52
+    },
+    "finetuned": {
+     "answer": "Freecharge Payments Technologies Pvt Ltd's UPI Gross Merchant Value increased from ₹3,211 crores in FY2024 to ₹7,461 crores in FY2025.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 323-324",
+     "latency_s": 2.106,
+     "input_tokens": 751,
+     "output_tokens": 70
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00434__summary",
+   "category": "summary",
+   "question": "Summarise Axis Bank's Board meetings in FY2025.",
+   "reference_answer": "- Nine meetings of the Board were held during fiscal 2025.\n- The quarterly Board meetings for considering financial results were held over a two-day period, conducted in-person.\n- The Annual Board Strategy meeting was held from 22 March 2025 to 24 March 2025.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 335-336",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 335-336",
+   "answers": {
+    "base": {
+     "answer": "Axis Bank held nine Board meetings during fiscal 2025, with the Annual Board Strategy meeting held from 22 March to 24 March 2025. The meetings were conducted in-person and the gap between two meetings did not exceed the prescribed limit of 120 days. All statutory recommendations made by the Committees were duly considered and approved by the Board.",
+     "latency_s": 1.129,
+     "input_tokens": 868,
+     "output_tokens": 78
+    },
+    "finetuned": {
+     "answer": "- Nine Board meetings held during fiscal 2025\n- Annual Board Strategy meeting held from 22 March 2025 to 24 March, 2025\n- Statutory reports show that the gap between two Board meetings did not exceed the prescribed limit of 120 days\n- All the statutory recommendations made by the Committees during the fiscal 2025 have been duly considered and approved by the Board\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 335-336",
+     "latency_s": 4.911,
+     "input_tokens": 868,
+     "output_tokens": 119
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00493__summary",
+   "category": "summary",
+   "question": "Summarise Axis Bank's postal ballot process in FY2025.",
+   "reference_answer": "- Postal ballot process was conducted in accordance with Sections 110 and 108 of the Act read with Rules 22 and 20 of the Companies (Management and Administration) Rules 2014.\n- Physical copies of the notice along with postal ballot form and pre-paid business reply envelopes were not sent to the members.\n- Members were requested to convey their assent or dissent through remote e-voting only.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 372",
+   "source": "Axis Bank, Annual Report 2024-25, PDF p. 372",
+   "answers": {
+    "base": {
+     "answer": "Axis Bank conducted its postal ballot process in accordance with the provisions of Sections 110 and 108 of the Companies Act, read with Rules 22 and 20 of the Companies (Management and Administration) Rules, 2014. The process was conducted electronically, and physical copies of the notice, postal ballot form, and pre-paid business reply envelopes were not sent to members. Members were requested to vote through remote e-voting. The notice was hosted on the Bank's website, the websites of the stock exchanges, and the e-voting agency's website. A Scrutinizer was appointed to conduct the process fairly and transparently. The results were disclosed to the stock exchanges, the Bank's website, and the e-voting agency's website.",
+     "latency_s": 2.221,
+     "input_tokens": 748,
+     "output_tokens": 159
+    },
+    "finetuned": {
+     "answer": "- The postal ballot process was conducted in accordance with the provisions of Sections 110 and 108 of the Act read with Rules 22 and 20 of the Companies (Management and Administration) Rules 2014.\n- Members were requested to convey their assent or dissent through remote e-voting only.\n- An advertisement was also published in the newspapers informing about completion of dispatch of the postal ballot notice and other details.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 372",
+     "latency_s": 5.497,
+     "input_tokens": 748,
+     "output_tokens": 114
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00515__unit_interpretation",
+   "category": "unit_interpretation",
+   "question": "Axis Bank's Statutory Reserve in FY2025?",
+   "reference_answer": "Axis Bank's Statutory Reserve was ₹266,657,012 thousand in FY2025.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 386",
+   "source": "Axis Bank, Annual Report 2024-25, PDF p. 386",
+   "answers": {
+    "base": {
+     "answer": "332,590,717",
+     "latency_s": 1.646,
+     "input_tokens": 867,
+     "output_tokens": 11
+    },
+    "finetuned": {
+     "answer": "Axis Bank's Statutory Reserve in FY2025 was 332,590,717 thousand.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 386",
+     "latency_s": 1.609,
+     "input_tokens": 867,
+     "output_tokens": 49
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00545__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What is the provision held by Axis Bank towards potential expected losses on certain standard advances and/or exposures for FY2025?",
+   "reference_answer": "Axis Bank holds a provision of ₹5,012 crores towards potential expected losses on certain standard advances and/or exposures for FY2025 on a standalone basis.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 402",
+   "source": "Axis Bank, Annual Report 2024-25, PDF p. 402",
+   "answers": {
+    "base": {
+     "answer": "₹5,012 crores",
+     "latency_s": 0.802,
+     "input_tokens": 737,
+     "output_tokens": 8
+    },
+    "finetuned": {
+     "answer": "The provision held by Axis Bank towards potential expected losses on certain standard advances and/or exposures for FY2025 is ₹5,012 crores.\n\nSource: Axis Bank Annual Report 2024-25, PDF p. 402",
+     "latency_s": 2.106,
+     "input_tokens": 737,
+     "output_tokens": 55
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00554__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What was Axis Bank's contribution to the National Pension Scheme in FY2025?",
+   "reference_answer": "The Bank contributes a certain percentage of the total basic salary of such employees to the National Pension Scheme, a defined contribution plan, which is managed and administered by pension fund management companies.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 406-407",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 406-407",
+   "answers": {
+    "base": {
+     "answer": "10% of the eligible annual basic salary.",
+     "latency_s": 2.357,
+     "input_tokens": 711,
+     "output_tokens": 10
+    },
+    "finetuned": {
+     "answer": "Axis Bank contributes a certain percentage of the total basic salary of employees to the National Pension Scheme (NPS) in respect of employees who opt for contribution to the NPS.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 406-407",
+     "latency_s": 3.05,
+     "input_tokens": 711,
+     "output_tokens": 61
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00587__unit_interpretation",
+   "category": "unit_interpretation",
+   "question": "What is the unit and on what basis is the opening balance of provisions held reported for Axis Bank in FY2025?",
+   "reference_answer": "The opening balance of provisions held is reported in ₹ crore on a standalone basis.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 423-424",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 423-424",
+   "answers": {
+    "base": {
+     "answer": "₹ crore",
+     "latency_s": 0.584,
+     "input_tokens": 887,
+     "output_tokens": 2
+    },
+    "finetuned": {
+     "answer": "The opening balance of provisions held is reported in ₹ in crores on a standalone basis.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 423-424",
+     "latency_s": 2.244,
+     "input_tokens": 887,
+     "output_tokens": 44
+    }
+   }
+  },
+  {
+   "id": "axis_fy2025_mpnet_c500_00732__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What was Axis Bank's unquoted bonds, debentures, and preference shares valuation method in FY2025?",
+   "reference_answer": "The market price is derived based on the Yield to maturity (‘YTM’) for Government Securities as published by FIMMDA/FBIL and suitably marked up for credit risk applicable to the credit rating of the instrument.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 510-511",
+   "source": "Axis Bank, Annual Report 2024-25, PDF pp. 510-511",
+   "answers": {
+    "base": {
+     "answer": "Axis Bank's unquoted bonds, debentures, and preference shares valuation method in FY2025 was based on the Yield to maturity (YTM) for Government Securities as published by FIMMDA/FBIL, suitably marked up for credit risk applicable to the credit rating of the instrument.",
+     "latency_s": 0.971,
+     "input_tokens": 693,
+     "output_tokens": 63
+    },
+    "finetuned": {
+     "answer": "The market price is derived based on the Yield to maturity (‘YTM’) for Government Securities as published by FIMMDA/FBIL and suitably marked up for credit risk applicable to the credit rating of the instrument.\n\nSource: Axis Bank Annual Report 2024-25, PDF pp. 510-511",
+     "latency_s": 2.065,
+     "input_tokens": 693,
+     "output_tokens": 72
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00024__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What was Kotak Mahindra Bank's growth in Gross Written Premium (GWP) in FY2024?",
+   "reference_answer": "15.6% growth in Gross Written Premium (GWP) in FY2024.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 21-22",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF pp. 21-22",
+   "answers": {
+    "base": {
+     "answer": "15.6%",
+     "latency_s": 0.971,
+     "input_tokens": 774,
+     "output_tokens": 5
+    },
+    "finetuned": {
+     "answer": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+     "latency_s": 2.065,
+     "input_tokens": 774,
+     "output_tokens": 23
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00041__comparison",
+   "category": "comparison",
+   "question": "For Kotak Mahindra Bank's FY2024 annual report, how did the Total Assets Under Management (₹ in crore) change from FY 2020 to FY 2024?",
+   "reference_answer": "From FY 20 to FY 24, the Total Assets Under Management increased from ₹2,25,878 crore to ₹5,60,140 crore, with a CAGR of 25%.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 34-35",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF pp. 34-35",
+   "answers": {
+    "base": {
+     "answer": "The Total Assets Under Management increased from ₹2,25,878 crore in FY 2020 to ₹5,60,140 crore in FY 2024, representing a CAGR (Compound Annual Growth Rate) of 25%.",
+     "latency_s": 3.202,
+     "input_tokens": 890,
+     "output_tokens": 58
+    },
+    "finetuned": {
+     "answer": "The Total Assets Under Management increased from ₹2,25,878 crore in FY 2020 to ₹5,60,140 crore in FY 2024, a CAGR of 25%.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 34-35",
+     "latency_s": 6.759,
+     "input_tokens": 890,
+     "output_tokens": 79
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00056__abstention",
+   "category": "abstention",
+   "question": "For Kotak Mahindra Bank's FY2024 annual report, how did the Total Assets Under Management (₹ in crore) change from FY 2020 to FY 2024?",
+   "reference_answer": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 45",
+   "answers": {
+    "base": {
+     "answer": "-10.5%",
+     "latency_s": 0.451,
+     "input_tokens": 841,
+     "output_tokens": 6
+    },
+    "finetuned": {
+     "answer": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+     "latency_s": 2.614,
+     "input_tokens": 841,
+     "output_tokens": 23
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00101__fact_extraction",
+   "category": "fact_extraction",
+   "question": "How much water was discharged from Kotak Mahindra Bank premises in FY 2023-24?",
+   "reference_answer": "6,81,964.5 KL from the Bank premises in FY 2023-24.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 69-70",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF pp. 69-70",
+   "answers": {
+    "base": {
+     "answer": "6,81,964.5 KL",
+     "latency_s": 1.948,
+     "input_tokens": 772,
+     "output_tokens": 11
+    },
+    "finetuned": {
+     "answer": "6,81,964.5 KL of water was discharged from the Bank premises in FY 2023-24.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 69-70",
+     "latency_s": 3.731,
+     "input_tokens": 772,
+     "output_tokens": 58
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00118__comparison",
+   "category": "comparison",
+   "question": "For Kotak Mahindra Bank's FY2024 annual report, how did the response rate and positive feedback percentage change from the previous year to FY2023-24?",
+   "reference_answer": "The response rate remained the same at 82% and the positive feedback percentage also remained the same at 79% from the previous year to FY2023-24.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 82",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 82",
+   "answers": {
+    "base": {
+     "answer": "The response rate increased from 79% in FY2023-24 to 82% in FY2024. Positive feedback from Kotakites increased from 79% in FY2023-24 to 82% in FY2024.",
+     "latency_s": 2.174,
+     "input_tokens": 768,
+     "output_tokens": 63
+    },
+    "finetuned": {
+     "answer": "The response rate increased from 82% in FY2023-24 to 85% in FY2024, and the positive feedback percentage increased from 79% in FY2023-24 to 82% in FY2024.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 82",
+     "latency_s": 2.647,
+     "input_tokens": 768,
+     "output_tokens": 87
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00142__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What was the total loans and advances (net of provision) of Kotak Mahindra Bank as at 31 March 2024?",
+   "reference_answer": "The total loans and advances (net of provision) of Kotak Mahindra Bank as at 31 March 2024 was Rs. 376,075.27 Crores.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 98",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 98",
+   "answers": {
+    "base": {
+     "answer": "Rs. 376,075.27 Crores",
+     "latency_s": 2.174,
+     "input_tokens": 766,
+     "output_tokens": 15
+    },
+    "finetuned": {
+     "answer": "The total loans and advances (net of provision) as at 31 March 2024 was Rs. 376,075.27 Crores.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 98",
+     "latency_s": 2.647,
+     "input_tokens": 766,
+     "output_tokens": 63
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00185__unit_interpretation",
+   "category": "unit_interpretation",
+   "question": "For Kotak Mahindra Bank's FY2024 annual report, what is the unit and on what basis is the figure 4,544.48 crore reported?",
+   "reference_answer": "The figure 4,544.48 crore is reported in ₹ crore on a consolidated basis.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 119-120",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF pp. 119-120",
+   "answers": {
+    "base": {
+     "answer": "₹ crore (Previous year ₹ 4,544.48 crore)",
+     "latency_s": 1.646,
+     "input_tokens": 944,
+     "output_tokens": 17
+    },
+    "finetuned": {
+     "answer": "The figure 4,544.48 crore is reported on a standalone basis.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 119-120",
+     "latency_s": 1.609,
+     "input_tokens": 944,
+     "output_tokens": 49
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00214__summary",
+   "category": "summary",
+   "question": "Summarise Kotak Mahindra Bank's Reserve for Unexpired Risk in FY2024.",
+   "reference_answer": "- Reserve for unexpired risk is recognised net of reinsurance ceded\n- Represents premium written attributable and to be allocated to succeeding accounting periods\n- Calculated on a pro-rata basis under 1/365 basis subject to 100% for marine hull business\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 133-134",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF pp. 133-134",
+   "answers": {
+    "base": {
+     "answer": "Reserve for Unexpired Risk is recognised net of reinsurance ceded and represents premium written that is attributable and to be allocated to succeeding accounting periods for risks to be borne by the Group under contractual obligations over a contract period basis or period of risk, whichever is applicable. As per circular vide IRDA/F&A/CIR/CPM/056/03/2016 dated 4th April, 2016, such reserves are calculated on a pro-rata basis under 1/365 basis subject to 100% for marine hull business, on all unexpired policies at balance sheet date.",
+     "latency_s": 1.948,
+     "input_tokens": 717,
+     "output_tokens": 131
+    },
+    "finetuned": {
+     "answer": "- Reserve for unexpired risk is recognised net of reinsurance ceded\n- As per circular vide IRDA/F&A/CIR/CPM/056/03/2016 dated 4th April, 2016, such reserves are calculated on a pro-rata basis under 1/365 basis subject to 100% for marine hull business\n- The liability is recognised at face value at the time of issuance of discounted instruments, less unexpired discount\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 133-134",
+     "latency_s": 3.731,
+     "input_tokens": 717,
+     "output_tokens": 135
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00225__unit_interpretation",
+   "category": "unit_interpretation",
+   "question": "For Kotak Mahindra Bank's FY2024 annual report, in what unit and on what basis is the fair value of plan assets as at the end of the year reported?",
+   "reference_answer": "The fair value of plan assets as at the end of the year is reported in ₹ crore on a consolidated basis.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 139-140",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF pp. 139-140",
+   "answers": {
+    "base": {
+     "answer": "The fair value of plan assets as at the end of the year is reported in ₹ crore.",
+     "latency_s": 1.646,
+     "input_tokens": 902,
+     "output_tokens": 19
+    },
+    "finetuned": {
+     "answer": "The fair value of plan assets as at the end of the year is reported in ₹ crore on a consolidated basis.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 139-140",
+     "latency_s": 1.609,
+     "input_tokens": 902,
+     "output_tokens": 53
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00262__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What is the proposed dividend per share for Kotak Mahindra Bank for the year ended 31st March, 2024?",
+   "reference_answer": "The proposed dividend per share for Kotak Mahindra Bank for the year ended 31st March, 2024 is ₹ 2.00 having a face value ₹ 5.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 159-160",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF pp. 159-160",
+   "answers": {
+    "base": {
+     "answer": "₹ 2.00 per share.",
+     "latency_s": 0.802,
+     "input_tokens": 744,
+     "output_tokens": 9
+    },
+    "finetuned": {
+     "answer": "The proposed dividend per share for Kotak Mahindra Bank for the year ended 31st March, 2024 is ₹ 2.00.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 159-160",
+     "latency_s": 2.106,
+     "input_tokens": 744,
+     "output_tokens": 65
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00305__fact_extraction",
+   "category": "fact_extraction",
+   "question": "For Kotak Mahindra Bank's FY2024 annual report, what is the valuation method for units of Venture Capital Funds (VCF) held under AFS category when current valuations are not available?",
+   "reference_answer": "Units of Venture Capital Funds (VCF) held under AFS category where current valuations are not available are marked to market based on the Net Asset Value (NAV) shown by VCF as per the latest audited financials of the fund. In case the audited financials are not available for a period beyond 18 months, the investments are valued at ₹ 1 per VCF.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 182",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 182",
+   "answers": {
+    "base": {
+     "answer": "The valuation method for units of Venture Capital Funds (VCF) held under AFS category when current valuations are not available is based on the Net Asset Value (NAV) shown by the VCF as per the latest audited financials of the fund.",
+     "latency_s": 2.221,
+     "input_tokens": 721,
+     "output_tokens": 52
+    },
+    "finetuned": {
+     "answer": "The valuation method for units of Venture Capital Funds (VCF) held under AFS category when current valuations are not available is based on the Net Asset Value (NAV) shown by VCF as per the latest audited financials of the fund.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 182",
+     "latency_s": 5.497,
+     "input_tokens": 721,
+     "output_tokens": 77
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00312__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What was Kotak Mahindra Bank's contribution to the Superannuation Fund in FY2024?",
+   "reference_answer": "The Bank makes contributions in respect of eligible employees, subject to a maximum of ₹ 0.01 crore per employee per annum to a Fund administered by trustees and managed by Life Insurance Companies.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 185",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 185",
+   "answers": {
+    "base": {
+     "answer": "₹ 0.01 crore",
+     "latency_s": 1.948,
+     "input_tokens": 705,
+     "output_tokens": 7
+    },
+    "finetuned": {
+     "answer": "Kotak Mahindra Bank made contributions in respect of eligible employees to the Superannuation Fund up to ₹ 0.01 crore per employee per annum in FY2024.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 185",
+     "latency_s": 3.731,
+     "input_tokens": 705,
+     "output_tokens": 66
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00321__abstention",
+   "category": "abstention",
+   "question": "What was Kotak Mahindra Bank's contribution to the Superannuation Fund in FY2024?",
+   "reference_answer": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF pp. 190-191",
+   "answers": {
+    "base": {
+     "answer": "The Bank has allotted during the year 1,364,316 (previous year 1,894,822) equity shares consequent to exercise of ESOPs vested. Accordingly, the share capital further increased by ₹ 0.68 crore (previous year ₹ 0.95 crore) and share premium increased by ₹ 217.54 crore (previous year ₹ 281.45 crore), net of share issue expenses of ₹ Nil (previous year ₹ Nil).",
+     "latency_s": 1.646,
+     "input_tokens": 824,
+     "output_tokens": 110
+    },
+    "finetuned": {
+     "answer": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+     "latency_s": 1.609,
+     "input_tokens": 824,
+     "output_tokens": 23
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00353__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What was the factoring exposure of Kotak Mahindra Bank as of 31st March, 2024?",
+   "reference_answer": "The factoring exposure of Kotak Mahindra Bank as at 31st March, 2024 was ₹ 4,710.44 crore.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 209-210",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF pp. 209-210",
+   "answers": {
+    "base": {
+     "answer": "₹ 4,710.44 crore (previous year ₹ 2,243 crore)",
+     "latency_s": 1.129,
+     "input_tokens": 866,
+     "output_tokens": 23
+    },
+    "finetuned": {
+     "answer": "The factoring exposure of Kotak Mahindra Bank as of 31st March, 2024 was ₹ 4,710.44 crore.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 209-210",
+     "latency_s": 4.911,
+     "input_tokens": 866,
+     "output_tokens": 67
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00359__summary",
+   "category": "summary",
+   "question": "Summarise Kotak Mahindra Bank's remuneration policy in FY2024.",
+   "reference_answer": "- Employee remuneration process includes 'malus' and 'clawback' options.\n- Individual performances are assessed based on KRAs, financials, people, service, process quality, and compliance parameters.\n- Remuneration is also linked to market salaries, job levels, business budgets, and individual KRAs.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 213-214",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF pp. 213-214",
+   "answers": {
+    "base": {
+     "answer": "Kotak Mahindra Bank's remuneration policy in FY2024 includes:\n\n1. Variable compensation is non-cash and deferred over 3 years or longer.\n2. Cash to non-cash ratio may change in favor of more cash for employees retiring within 2 years.\n3. Remuneration process includes 'malus' and 'clawback' options for disciplinary issues and future performance.\n4. Remuneration is linked to individual performance in line with business priorities, KRAs, and financial, people, service, and compliance parameters.\n5. Remuneration is also linked to market salaries, job levels, and achievement of individual KRAs.\n6. Employees are broadly classified into categories based on risk exposure and impact on the bank, with specific criteria for each category.",
+     "latency_s": 2.3,
+     "input_tokens": 746,
+     "output_tokens": 162
+    },
+    "finetuned": {
+     "answer": "- Employees in Category I (MD & CEO, Whole Time Directors) have a standalone schedule.\n- Employees in Category II (Material Risk Takers) have a standalone schedule.\n- Employees in Category III (Risk control and compliance employees) have a standalone schedule.\n- Employees in Category IV (Other employees) have a standalone schedule.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF pp. 213-214",
+     "latency_s": 2.791,
+     "input_tokens": 746,
+     "output_tokens": 96
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00460__abstention",
+   "category": "abstention",
+   "question": "What is the proposed dividend per share for Kotak Mahindra Bank for the year ended 31st March, 2024?",
+   "reference_answer": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 263",
+   "answers": {
+    "base": {
+     "answer": "The excerpt does not provide information about the proposed dividend per share for Kotak Mahindra Bank for the year ended 31st March, 2024.",
+     "latency_s": 0.971,
+     "input_tokens": 719,
+     "output_tokens": 35
+    },
+    "finetuned": {
+     "answer": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+     "latency_s": 2.065,
+     "input_tokens": 719,
+     "output_tokens": 23
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00578__summary",
+   "category": "summary",
+   "question": "Summarise Kotak Mahindra Bank's fees in FY2024.",
+   "reference_answer": "- Kotak Mahindra Bank Limited paid Price Waterhouse LLP ₹ 1.97 crore\n- KKC & Associates LLP received ₹ 2.09 crore\n- Price Waterhouse Chartered Accountants LLP fees are included\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 328",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 328",
+   "answers": {
+    "base": {
+     "answer": "Kotak Mahindra Bank's total fees in FY2024 were ₹12.29 crore.",
+     "latency_s": 1.129,
+     "input_tokens": 820,
+     "output_tokens": 25
+    },
+    "finetuned": {
+     "answer": "- Kotak Mahindra Trusteeship Services Limited: ₹0.06 crore\n- Kotak Mahindra (UK) Limited: ₹1.49 crore\n- Kotak Mahindra (International) Limited: ₹1.57 crore\n- Kotak Mahindra, Inc.: ₹0.20 crore\n- Kotak Mahindra Asset Management (Singapore) Pte.: ₹0.46 crore\n- Kotak Mahindra Financial Services Limited: ₹0.12 crore\n- IVY Product Intermediaries Limited: ₹0.01 crore\n- BSS Microfinance Limited: ₹0.20 crore\n- Sonata Finance Private Limited: ₹0.05 crore\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 328",
+     "latency_s": 4.911,
+     "input_tokens": 820,
+     "output_tokens": 177
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00629__abstention",
+   "category": "abstention",
+   "question": "What was Kotak Mahindra Bank's growth in Gross Written Premium (GWP) in FY2024?",
+   "reference_answer": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 352",
+   "answers": {
+    "base": {
+     "answer": "The excerpt does not provide information on Kotak Mahindra Bank's growth in Gross Written Premium (GWP) in FY2024.",
+     "latency_s": 3.202,
+     "input_tokens": 793,
+     "output_tokens": 30
+    },
+    "finetuned": {
+     "answer": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+     "latency_s": 6.759,
+     "input_tokens": 793,
+     "output_tokens": 23
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00640__comparison",
+   "category": "comparison",
+   "question": "For Kotak Mahindra Bank's FY2024 annual report, how did the disbursement growth of Gold Loan and its book growth compare in FY2023-24?",
+   "reference_answer": "Gold loan business registered disbursement growth of 51% and book growth of over 27% in FY2023-24. The disbursement growth increased more compared to the book growth.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 356",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 356",
+   "answers": {
+    "base": {
+     "answer": "The disbursement growth of Gold Loan was 51% and the book growth was over 27% at YoY level.",
+     "latency_s": 2.357,
+     "input_tokens": 730,
+     "output_tokens": 27
+    },
+    "finetuned": {
+     "answer": "Gold Loan disbursement growth was 51% and book growth was over 27% at YoY level.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 356",
+     "latency_s": 3.05,
+     "input_tokens": 730,
+     "output_tokens": 50
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00650__fact_extraction",
+   "category": "fact_extraction",
+   "question": "For Kotak Mahindra Bank's FY2024 annual report, what was the range of the 10-year India GILT yield in FY 2023-24?",
+   "reference_answer": "The 10-year India GILT yield remained in a tight 6.94 to 7.33 range in FY 2023-24.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 360",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 360",
+   "answers": {
+    "base": {
+     "answer": "7.33 to 7.40",
+     "latency_s": 1.129,
+     "input_tokens": 802,
+     "output_tokens": 10
+    },
+    "finetuned": {
+     "answer": "The range of the 10-year India GILT yield in FY 2023-24 was 7.33 to 7.40.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 360",
+     "latency_s": 4.911,
+     "input_tokens": 802,
+     "output_tokens": 61
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00667__fact_extraction",
+   "category": "fact_extraction",
+   "question": "What was the gross written premium (including re-insurance) of KOTAK MAHINDRA GENERAL INSURANCE COMPANY LIMITED in FY 2023-24?",
+   "reference_answer": "The gross written premium (including re-insurance) of KOTAK MAHINDRA GENERAL INSURANCE COMPANY LIMITED in FY 2023-24 was ₹ 1,598.36 crore.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 368",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 368",
+   "answers": {
+    "base": {
+     "answer": "1,598.36 crore",
+     "latency_s": 0.584,
+     "input_tokens": 873,
+     "output_tokens": 9
+    },
+    "finetuned": {
+     "answer": "The gross written premium (including re-insurance) of KOTAK MAHINDRA GENERAL INSURANCE COMPANY LIMITED in FY 2023-24 was ₹ 1,598.36 crore.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 368",
+     "latency_s": 2.244,
+     "input_tokens": 873,
+     "output_tokens": 73
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00693__terminology",
+   "category": "terminology",
+   "question": "For Kotak Mahindra Bank's FY2024 annual report, what is the term 'net stable funding ratio (NSFR)' and what value does the bank report for it?",
+   "reference_answer": "The Net Stable Funding Ratio (NSFR) measures the ratio between available stable funding (>1 year) and the required stable funding (>1 year) to support long-term lending and other long-term assets. The Group is well above the regulatory requirement of 100% for the NSFR.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 379",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 379",
+   "answers": {
+    "base": {
+     "answer": "The Basel III liquidity framework also envisages the Net Stable Funding Ratio (NSFR), which measures the ratio between available stable funding (>1 year) and the required stable funding (> 1 year) to support long-term lending and other long-term assets. The Group is well above the regulatory requirement of 100%.",
+     "latency_s": 1.948,
+     "input_tokens": 697,
+     "output_tokens": 64
+    },
+    "finetuned": {
+     "answer": "The Net Stable Funding Ratio (NSFR) is a measure of the ratio between available stable funding (>1 year) and the required stable funding (> 1 year) to support long-term lending and other long-term assets. The bank reports that the Group is well above the regulatory requirement of 100%.\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 379",
+     "latency_s": 3.731,
+     "input_tokens": 697,
+     "output_tokens": 88
+    }
+   }
+  },
+  {
+   "id": "kotak_fy2024_mpnet_c500_00765__summary",
+   "category": "summary",
+   "question": "Summarise Kotak Mahindra Bank's initiatives in FY2024.",
+   "reference_answer": "- Installed energy saving devices at 100 offsite ATMs, resulting in 12% energy savings\n- Replaced all CFL lighting in branches & small offices with LED modules in FY2022-23, generating 3,800 tCO2 equivalent annually\n- Commissioned solar panels at three branches for clean energy generation\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 414",
+   "source": "Kotak Mahindra Bank, Annual Report 2023-24, PDF p. 414",
+   "answers": {
+    "base": {
+     "answer": "Kotak Mahindra Bank has undertaken several initiatives in FY2024 to improve resource efficiency and reduce environmental impact. Key initiatives include:\n\n1. Installation of energy saving devices at 100 offsite ATMs, resulting in 12% energy savings.\n2. Replacement of CFL Lighting with LED Modules in Branches and small offices, reducing CO2 emissions by 3,800 tCO2 equivalent annually.\n3. Commissioning of solar panels at three branches, generating clean energy.\n\nThe Bank also has a Business Continuity Management Policy and a Business Continuity Plan for critical units, ensuring the continuity of key products and services. Additionally, the Bank has an IT Disaster Recovery Plan, including a schedule for DR drills and replication methodology.",
+     "latency_s": 2.174,
+     "input_tokens": 733,
+     "output_tokens": 154
+    },
+    "finetuned": {
+     "answer": "- Installed energy saving devices at 100 offsite ATMs, achieving 12% energy savings\n- Replaced all CFL Lighting in Branches & small offices with LED Modules, reducing 3,800 tCO2 equivalent annually\n- Commissioned solar panels at three branches for clean energy generation\n\nSource: Kotak Mahindra Bank Annual Report 2023-24, PDF p. 414",
+     "latency_s": 2.647,
+     "input_tokens": 733,
+     "output_tokens": 91
+    }
+   }
+  }
+ ]
+}

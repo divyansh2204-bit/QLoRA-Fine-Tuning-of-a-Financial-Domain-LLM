@@ -1,0 +1,80 @@
+{
+  "config": {
+    "model": {
+      "name": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "family": "qwen2"
+    },
+    "quantization": {
+      "load_in_4bit": true,
+      "quant_type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "float16"
+    },
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "bias": "none",
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "training": {
+      "max_seq_length": 2048,
+      "num_train_epochs": 3,
+      "learning_rate": 0.0002,
+      "lr_scheduler_type": "cosine",
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.0,
+      "max_grad_norm": 0.3,
+      "per_device_train_batch_size": 2,
+      "per_device_eval_batch_size": 2,
+      "gradient_accumulation_steps": 8,
+      "optim": "paged_adamw_8bit",
+      "fp16": true,
+      "bf16": false,
+      "gradient_checkpointing": true,
+      "logging_steps": 2,
+      "eval_steps": 10,
+      "save_steps": 10,
+      "save_total_limit": 3,
+      "load_best_model_at_end": true,
+      "seed": 42
+    }
+  },
+  "config_file": "configs/qlora_t4.yaml",
+  "train_file": "data/dataset/train.jsonl",
+  "val_file": "data/dataset/validation.jsonl",
+  "tokenisation_train": {
+    "n_in": 379,
+    "n_kept": 379,
+    "n_dropped_too_long": 0,
+    "dropped_too_long": [],
+    "max_len": 1080,
+    "p50_len": 855,
+    "p95_len": 970,
+    "supervised_tokens": 25131
+  },
+  "tokenisation_val": {
+    "n_in": 43,
+    "n_kept": 43,
+    "n_dropped_too_long": 0,
+    "dropped_too_long": [],
+    "max_len": 997,
+    "p50_len": 877,
+    "p95_len": 968,
+    "supervised_tokens": 2838
+  },
+  "parameters": {
+    "trainable_params": 18464768,
+    "total_params_as_stored": 907081216,
+    "trainable_fraction": 0.020356245586723738
+  }
+}

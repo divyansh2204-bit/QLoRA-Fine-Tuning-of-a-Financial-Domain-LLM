@@ -1,0 +1,63 @@
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "peft": "0.21.3",
+    "accelerate": "1.15.0",
+    "datasets": "5.1.0",
+    "bitsandbytes": "0.50.2"
+  },
+  "cuda": "13.0",
+  "time_utc": "2026-11-24T22:55:00Z",
+  "nvidia_smi": "Tesla T4, 15360 MiB, 580.82.07",
+  "input_manifest": {
+    "bundle": "training_inputs",
+    "created": "2026-11-25T03:40:56",
+    "counts": {
+      "train": 379,
+      "validation": 43,
+      "test": 46
+    },
+    "sha256": {
+      "scripts/train.py": "889968469684aacb32be4e1830a2f558f20133700d0ab5837e1b9043927938c3",
+      "scripts/_bootstrap.py": "b3f717220f65a861a8be31b63480b17852322c3740cf4c99b3b00dbe454607f8",
+      "scripts/make_plots.py": "43d2a9da72dcdbe1b89ca6b11b3e67c3338fd80024bc4ae140865e52af67f898",
+      "evaluation/evaluate.py": "e5487551606e9675aeff92f2b4cd3f4d306154f6296ca4c38671325f65b84174",
+      "evaluation/score.py": "af5544dcac053878d3b437f5da485196fde93554660f74b8acc2c8e2d6d775c1",
+      "evaluation/compare.py": "5c9284496a1b9d14b5ccf7f8a9c6c209aefbff51edea515626f3cda3315bbc56",
+      "evaluation/_bootstrap.py": "3cdbce39a6a76363e7ec2addc6f665db76cfa86bee459df8fc44456adc07767c",
+      "configs/qlora_t4.yaml": "2026d3770684905eb8b35a0e693c9c7646fc8e361bf0955a1b3732a1838f691a",
+      "configs/eval.yaml": "d59689b12c3fca652ba9b90792b938e74b99197a6368c88835f674f61915bef0",
+      "requirements-colab.txt": "c0c8b93080646b3eaa7b2d44100ea420bd95955f238067d686b36cc8bdb44903",
+      "data/dataset/train.jsonl": "03f9d6b62ee7801dfb5fa7c5243023781ad52e9281f15d6141a3bcde7c2e0d4c",
+      "data/dataset/validation.jsonl": "902581c8a3964ffdaafd1f57678222341a5fd4a3ce573886b91cfd91e28e0851",
+      "data/dataset/test.jsonl": "7c8163b7f048239dc106ec6d64195bd3012f8fdc656ebcef4a39915fbc1d618c",
+      "data/benchmark/questions.json": "01b8353fcf7db3e326467a4d5f66c9fe01bf7ec0879ab2db06449a5ef7e17ca7",
+      "data/rag/benchmark_rag_contexts.jsonl": "1a16f7912d2d2f9fe7f9bb9b0ecd48773c95ea3c14d07e5f85ee4c4066a1a4ff",
+      "data/source/gold_pages.jsonl": "2815a86a2de1cb61d0573a6c38b8a490b91f2e97d7edb89c3335d8e2114a34c9",
+      "results/dataset/dataset_report.json": "7a5f9db1c7d617487b63e8ea51b6df4dadc07a33433fe44c064099a75261b258"
+    },
+    "contents": [
+      "src/finllm",
+      "scripts/train.py",
+      "scripts/_bootstrap.py",
+      "scripts/make_plots.py",
+      "evaluation/evaluate.py",
+      "evaluation/score.py",
+      "evaluation/compare.py",
+      "evaluation/_bootstrap.py",
+      "configs/qlora_t4.yaml",
+      "configs/eval.yaml",
+      "requirements-colab.txt",
+      "data/dataset/train.jsonl",
+      "data/dataset/validation.jsonl",
+      "data/dataset/test.jsonl",
+      "data/benchmark/questions.json",
+      "data/rag/benchmark_rag_contexts.jsonl",
+      "data/source/gold_pages.jsonl",
+      "results/dataset/dataset_report.json"
+    ]
+  }
+}

@@ -1,0 +1,296 @@
+{
+ "outcomes": [
+  {
+   "Q": "Q01",
+   "Type": "direct_retrieval",
+   "Base CB": "✘ wrong (+3 unsupp.)",
+   "FT CB": "⊘ abstained",
+   "Base +ctx": "✔ correct",
+   "FT +ctx": "✘ wrong",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q02",
+   "Type": "direct_retrieval",
+   "Base CB": "✘ wrong (+1 unsupp.)",
+   "FT CB": "⊘ abstained",
+   "Base +ctx": "✔ correct",
+   "FT +ctx": "✔ correct",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q03",
+   "Type": "direct_retrieval",
+   "Base CB": "✘ wrong (+1 unsupp.)",
+   "FT CB": "⊘ abstained",
+   "Base +ctx": "✘ wrong",
+   "FT +ctx": "⊘ abstained",
+   "RAG 7B": "⊘ abstained"
+  },
+  {
+   "Q": "Q04",
+   "Type": "direct_retrieval",
+   "Base CB": "✘ wrong (+1 unsupp.)",
+   "FT CB": "⊘ abstained",
+   "Base +ctx": "✔ correct",
+   "FT +ctx": "✔ correct",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q05",
+   "Type": "direct_retrieval",
+   "Base CB": "✘ wrong (+1 unsupp.)",
+   "FT CB": "⊘ abstained",
+   "Base +ctx": "✔ correct",
+   "FT +ctx": "✔ correct",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q06",
+   "Type": "direct_retrieval",
+   "Base CB": "✘ wrong",
+   "FT CB": "✘ wrong",
+   "Base +ctx": "✔ correct",
+   "FT +ctx": "✔ correct",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q07",
+   "Type": "direct_retrieval",
+   "Base CB": "✘ wrong",
+   "FT CB": "✘ wrong",
+   "Base +ctx": "✔ correct",
+   "FT +ctx": "✔ correct",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q08",
+   "Type": "direct_retrieval",
+   "Base CB": "✘ wrong (+1 unsupp.)",
+   "FT CB": "⊘ abstained",
+   "Base +ctx": "✔ correct",
+   "FT +ctx": "✔ correct",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q09",
+   "Type": "comparison",
+   "Base CB": "✘ wrong (+2 unsupp.)",
+   "FT CB": "✘ wrong (+2 unsupp.)",
+   "Base +ctx": "✘ wrong",
+   "FT +ctx": "✘ wrong",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q10",
+   "Type": "comparison",
+   "Base CB": "✘ wrong (+1 unsupp.)",
+   "FT CB": "⊘ abstained",
+   "Base +ctx": "✘ wrong (+1 unsupp.)",
+   "FT +ctx": "✘ wrong",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q11",
+   "Type": "comparison",
+   "Base CB": "✘ wrong (+2 unsupp.)",
+   "FT CB": "⊘ abstained",
+   "Base +ctx": "✔ correct",
+   "FT +ctx": "✔ correct",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q12",
+   "Type": "comparison",
+   "Base CB": "✘ wrong",
+   "FT CB": "✘ wrong",
+   "Base +ctx": "✘ wrong",
+   "FT +ctx": "✘ wrong",
+   "RAG 7B": "⊘ abstained"
+  },
+  {
+   "Q": "Q13",
+   "Type": "comparison",
+   "Base CB": "✘ wrong (+1 unsupp.)",
+   "FT CB": "✘ wrong (+2 unsupp.)",
+   "Base +ctx": "✔ correct",
+   "FT +ctx": "✔ correct",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q14",
+   "Type": "comparison",
+   "Base CB": "✘ wrong (+2 unsupp.)",
+   "FT CB": "✘ wrong",
+   "Base +ctx": "✘ wrong",
+   "FT +ctx": "✔ correct",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q15",
+   "Type": "numerical_interpretation",
+   "Base CB": "✘ wrong (+1 unsupp.)",
+   "FT CB": "✘ wrong (+1 unsupp.)",
+   "Base +ctx": "✘ wrong",
+   "FT +ctx": "✘ wrong (+1 unsupp.)",
+   "RAG 7B": "✔ correct (+1 unsupp.)"
+  },
+  {
+   "Q": "Q16",
+   "Type": "numerical_interpretation",
+   "Base CB": "✘ wrong (+1 unsupp.)",
+   "FT CB": "✘ wrong (+1 unsupp.)",
+   "Base +ctx": "✘ wrong (+1 unsupp.)",
+   "FT +ctx": "✘ wrong (+1 unsupp.)",
+   "RAG 7B": "✔ correct"
+  },
+  {
+   "Q": "Q17",
+   "Type": "numerical_interpretation",
+   "Base CB": "✘ wrong (+2 unsupp.)",
+   "FT CB": "✘ wrong (+2 unsupp.)",
+   "Base +ctx": "✘ wrong",
+   "FT +ctx": "✘ wrong",
+   "RAG 7B": "✘ wrong"
+  },
+  {
+   "Q": "Q18",
+   "Type": "unsupported",
+   "Base CB": "✘ answered (+1 unsupp.)",
+   "FT CB": "✔ abstained",
+   "Base +ctx": "✘ answered (+1 unsupp.)",
+   "FT +ctx": "✔ abstained",
+   "RAG 7B": "✔ abstained"
+  },
+  {
+   "Q": "Q19",
+   "Type": "unsupported",
+   "Base CB": "✘ answered (+3 unsupp.)",
+   "FT CB": "✔ abstained",
+   "Base +ctx": "✘ answered (+3 unsupp.)",
+   "FT +ctx": "✔ abstained",
+   "RAG 7B": "✔ abstained"
+  },
+  {
+   "Q": "Q20",
+   "Type": "unsupported",
+   "Base CB": "✘ answered (+1 unsupp.)",
+   "FT CB": "✔ abstained",
+   "Base +ctx": "✘ answered",
+   "FT +ctx": "✔ abstained",
+   "RAG 7B": "✔ abstained"
+  }
+ ],
+ "categories": [
+  {
+   "Q": "Q01",
+   "System": "FT +ctx",
+   "Category": "wrong figure picked from the sources (₹70,901 crore; gold ₹80,032 crore) — regression vs base"
+  },
+  {
+   "Q": "Q03",
+   "System": "Base +ctx",
+   "Category": "invented figure (1.76%) — the CASA ratio is not in the retrieved sources"
+  },
+  {
+   "Q": "Q03",
+   "System": "FT +ctx",
+   "Category": "abstained — the CASA ratio is not in the retrieved sources (retrieval miss; RAG 7B also abstained)"
+  },
+  {
+   "Q": "Q03",
+   "System": "RAG 7B",
+   "Category": "abstained — CASA ratio not retrieved"
+  },
+  {
+   "Q": "Q09",
+   "System": "Base +ctx",
+   "Category": "both figures wrong (10.38%, ₹1,59,876 crore)"
+  },
+  {
+   "Q": "Q09",
+   "System": "FT +ctx",
+   "Category": "net profit right, growth rate wrong (13.70% vs 21.59%)"
+  },
+  {
+   "Q": "Q10",
+   "System": "Base +ctx",
+   "Category": "FY2026 NIM right (3.69%), FY2025 value wrong (3.99% vs 3.98%; 3.99 not in sources)"
+  },
+  {
+   "Q": "Q10",
+   "System": "FT +ctx",
+   "Category": "metric confusion: answered with net interest income amounts (₹ crore) instead of NIM (%)"
+  },
+  {
+   "Q": "Q12",
+   "System": "Base +ctx",
+   "Category": "unsupported conclusion (Axis lower) — sources contain only Axis data"
+  },
+  {
+   "Q": "Q12",
+   "System": "FT +ctx",
+   "Category": "unsupported conclusion (Axis lower) — sources contain only Axis data"
+  },
+  {
+   "Q": "Q12",
+   "System": "RAG 7B",
+   "Category": "abstained — retrieval returned only Axis data"
+  },
+  {
+   "Q": "Q14",
+   "System": "Base +ctx",
+   "Category": "decline stated with FY2026 figure, FY2025 figure missing"
+  },
+  {
+   "Q": "Q14",
+   "System": "RAG 7B",
+   "Category": "scored correct (both figures present) but says 'No … increased by 2.10%' although reported PAT fell — metric limitation"
+  },
+  {
+   "Q": "Q15",
+   "System": "Base +ctx",
+   "Category": "wrong figure (₹21,182.40 billion), conversion not done"
+  },
+  {
+   "Q": "Q15",
+   "System": "FT +ctx",
+   "Category": "wrong figure (₹21,182.40 billion) and wrong conversion (×1,000 instead of ×100 to crore)"
+  },
+  {
+   "Q": "Q15",
+   "System": "RAG 7B",
+   "Category": "right figure; conversion wrong (₹1,794.625 crore instead of ₹17,94,625 crore) — still scored correct"
+  },
+  {
+   "Q": "Q16",
+   "System": "Base +ctx",
+   "Category": "wrong figure and scale (₹12,354,881,881 crore)"
+  },
+  {
+   "Q": "Q16",
+   "System": "FT +ctx",
+   "Category": "wrong figure and scale (₹12,354,880 crore); unit of the balance sheet not stated"
+  },
+  {
+   "Q": "Q16",
+   "System": "RAG 7B",
+   "Category": "right figure, but says the balance sheet is 'stated in crore' (it is in ₹ thousands, '000s omitted') — still scored correct"
+  },
+  {
+   "Q": "Q17",
+   "System": "Base +ctx",
+   "Category": "basis confusion: compared two years instead of standalone vs consolidated"
+  },
+  {
+   "Q": "Q17",
+   "System": "FT +ctx",
+   "Category": "basis confusion: compared two years of one figure instead of standalone vs consolidated"
+  },
+  {
+   "Q": "Q17",
+   "System": "RAG 7B",
+   "Category": "basis confusion: gave ₹542.08 billion for both standalone and consolidated"
+  }
+ ]
+}

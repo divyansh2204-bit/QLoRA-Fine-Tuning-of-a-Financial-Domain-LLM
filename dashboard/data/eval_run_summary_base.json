@@ -1,0 +1,26 @@
+{
+  "system": "base:Qwen2.5-1.5B-Instruct",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": null,
+  "load_s": 42.4,
+  "generation": {
+    "max_new_tokens": 320,
+    "do_sample": false,
+    "repetition_penalty": 1.0,
+    "batch_size": 4
+  },
+  "sets": {
+    "benchmark_closed_book": {
+      "n": 20,
+      "wall_s": 14.4
+    },
+    "benchmark_rag_context": {
+      "n": 20,
+      "wall_s": 70.4
+    },
+    "internal_test": {
+      "n": 46,
+      "wall_s": 79.9
+    }
+  }
+}

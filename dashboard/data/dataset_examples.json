@@ -1,0 +1,124 @@
+{
+ "examples": [
+  {
+   "id": "sbi_fy2024_mpnet_c500_00167__fact_extraction",
+   "category": "fact_extraction",
+   "split": "train",
+   "instruction": "What was State Bank of India's Gram Saksham project expansion in FY2024?",
+   "context_trimmed": "…and improvement in farmer incomes, with a special focus on women, youth, farmers, and tribal and marginalised communities • During FY2024, the Gram Saksham Project was expanded to another 145 villages, taking the total to 270 villages across 12 States and impacting over 1.5 Lakh lives SBI SAMMAAN - Hom(e)age to the National Heroes • SBI Foundation initiated a new programme named ‘SBI…",
+   "response": "During FY2024, the Gram Saksham Project was expanded to another 145 villages, taking the total to 270 villages across 12 States and impacting over 1.5 Lakh lives.",
+   "source_line": "Source: State Bank of India Annual Report 2023-24, PDF p. 108",
+   "source": "State Bank of India, Annual Report 2023-24, PDF p. 108"
+  },
+  {
+   "id": "hdfc_fy2023_mpnet_c500_00295__fact_extraction",
+   "category": "fact_extraction",
+   "split": "validation",
+   "instruction": "What was the total income of HDFC Securities Limited (HSL) in FY2023?",
+   "context_trimmed": "…The detailed financial performance of the companies is given below. TRANSACTING CUSTOMERS OF HSL 11.93 lakh HDFC Securities Limited (HSL) HSL’s Total Income under Indian Accounting Standards was ₹ 1,891.6 crore as against ₹ 1,990.3 crore in the previous year and Net Profit was ₹ 777.2 crore as against ₹ 984.3 crore in the previous year. The company has a customer base of 44.87 lakh to whom it…",
+   "response": "The total income of HDFC Securities Limited (HSL) in FY2023 was ₹ 1,891.6 crore.",
+   "source_line": "Source: HDFC Bank Annual Report 2022-23, PDF pp. 211-212",
+   "source": "HDFC Bank, Annual Report 2022-23, PDF pp. 211-212"
+  },
+  {
+   "id": "axis_fy2023_mpnet_c500_00015__comparison",
+   "category": "comparison",
+   "split": "train",
+   "instruction": "For Axis Bank's FY2023 annual report, how did the provision coverage ratio change during the year?",
+   "context_trimmed": "…capital structure Our balance sheet remains resilient with healthy capital position and best- in-class asset quality metrics. During the year, we increased our provision coverage ratio by 600 bps to 81% while maintaining significant additional non NPA provisioning buffers of over ₹11,900 crores, that translated to standard asset coverage ratio of 1.42%, among the highest in the…",
+   "response": "The provision coverage ratio increased by 600 bps to 81%.",
+   "source_line": "Source: Axis Bank Annual Report 2022-23, PDF p. 22",
+   "source": "Axis Bank, Annual Report 2022-23, PDF p. 22"
+  },
+  {
+   "id": "hdfc_fy2024_mpnet_c500_00339__comparison",
+   "category": "comparison",
+   "split": "train",
+   "instruction": "How did HDFC Securities Limited's total income change from the previous financial year to FY2024?",
+   "context_trimmed": "…performance of the companies is given below. HDFC Securities Limited (HSL) HSL’s Total Income under Indian Accounting Standards for the year ended March 31, 2024 was ₹ 2,660.7 crore as against ₹ 1,891.6 crore in the previous financial year. Net Profit was ₹ 950.9 crore for the year ended March 31, 2024 as against ₹ 777.2 crore in the previous financial year. The company has a customer base…",
+   "response": "HDFC Securities Limited's Total Income increased from ₹ 1,891.6 crore in the previous financial year to ₹ 2,660.7 crore in FY2024.",
+   "source_line": "Source: HDFC Bank Annual Report 2023-24, PDF pp. 264-265",
+   "source": "HDFC Bank, Annual Report 2023-24, PDF pp. 264-265"
+  },
+  {
+   "id": "axis_fy2023_mpnet_c500_00333__unit_interpretation",
+   "category": "unit_interpretation",
+   "split": "train",
+   "instruction": "Axis Bank's Earnings Per Equity Share in FY2023?",
+   "context_trimmed": "…| - Balance in Profit & Loss Account carried forward | 441,449,302 | 381,006,591 Total | 476,803,376 | 430,107,594 VI Earnings Per Equity Share (Face value ₹2/- per share) | 18 (4.1) Basic (in ₹) | 31.17 | 42.48 Diluted (in ₹) | 31.02 | 42.35 Significant Accounting Policies and Notes to Accounts | 17 & 18 Schedules referred to above form an integral part of the Profit and Loss Account In terms…",
+   "response": "Axis Bank's Basic Earnings Per Equity Share was ₹31.17 on a standalone basis in FY2023.",
+   "source_line": "Source: Axis Bank Annual Report 2022-23, PDF p. 222",
+   "source": "Axis Bank, Annual Report 2022-23, PDF p. 222"
+  },
+  {
+   "id": "hdfc_fy2024_mpnet_c500_00496__unit_interpretation",
+   "category": "unit_interpretation",
+   "split": "train",
+   "instruction": "For HDFC Bank's FY2024 annual report, in what unit and on what basis is the figure ₹18,011.85 crore reported?",
+   "context_trimmed": "…| 4,407.68 Add: Fresh additions during | 5,957.31 the year Less: Reductions during the | 5,996.56 year Closing Balance | 3,984.29 | 384.14 | - | 4,368.43 ^ NPAs represents advances aggregating to ₹18,011.85 crore (previous year: ₹ 16,100.97 crore) and investments and foreign exchange and derivatives of ₹ 7.18 crore (previous year: ₹ 39.99 crore) that are classified as non-performing by the…",
+   "response": "The figure ₹18,011.85 crore is reported on a standalone basis.",
+   "source_line": "Source: HDFC Bank Annual Report 2023-24, PDF pp. 354-355",
+   "source": "HDFC Bank, Annual Report 2023-24, PDF pp. 354-355"
+  },
+  {
+   "id": "hdfc_fy2025_mpnet_c500_00853__summary",
+   "category": "summary",
+   "split": "train",
+   "instruction": "Summarise HDFC Bank's water consumption in FY2025.",
+   "context_trimmed": "Seawater / desalinated water 0 0 (v) Others 0 0 Total volume of water withdrawal (in kilolitres) (i + ii + iii + iv + v) 26,02,703.66 24,08,078.16 Total volume of water consumption (in kilolitres) 5,20,540.73 4,81,615.63 Water intensity per ₹ of turnover (Total water consumption / Revenue from operations) (Kilolitre per ₹ crore) 1.50 1.57 Water intensity per rupee of turnover adjusted for…",
+   "response": "- Total volume of water withdrawal: 26,02,703.66 kilolitres\n- Total volume of water consumption: 5,20,540.73 kilolitres\n- Water intensity per ₹ of turnover: 1.50 kilolitre per ₹ crore",
+   "source_line": "Source: HDFC Bank Annual Report 2024-25, PDF pp. 574-575",
+   "source": "HDFC Bank, Annual Report 2024-25, PDF pp. 574-575"
+  },
+  {
+   "id": "axis_fy2026_mpnet_c500_00089__summary",
+   "category": "summary",
+   "split": "train",
+   "instruction": "Summarise Axis Bank's fees and commissions in FY2026.",
+   "context_trimmed": "…\u0007Borrowing through Money Market Instruments / term Borrowing - value of transactions cannot be determined 5. \u0007Fees / commission for distribution of insurance products and related other business - ₹150 crores 6. Payments for availing services - ₹230 crores 7. Receipt of fees / commission / services charges - ₹150 crores 2 Whether the proposed transactions taken together with the transactions…",
+   "response": "- Fees / commission for distribution of insurance products and related other business: ₹150 crores\n- Payments for availing services: ₹230 crores\n- Receipt of fees / commission / services charges: ₹150 crores",
+   "source_line": "Source: Axis Bank Annual Report 2025-26, PDF pp. 46-47",
+   "source": "Axis Bank, Annual Report 2025-26, PDF pp. 46-47"
+  },
+  {
+   "id": "sbi_fy2024_mpnet_c500_00017__terminology",
+   "category": "terminology",
+   "split": "train",
+   "instruction": "For State Bank of India's FY2024 annual report, what does the term 'slippages' mean and what value does the bank report for it?",
+   "context_trimmed": "…NPAs. Overall, gross NPA declined to ₹84,276 Crore as of March 2024 from ₹90,928 Crore in March 2023. Slippage, which indicates the incremental fall in credit quality during the year, increased by 10.29% to ₹20,317 Crore as of March 2024. Despite the rise in slippages, the slippage ratio declined by 3 bps to 0.62% in March 2024. Furthermore, marginal rise in slippages during FY2024 was more…",
+   "response": "Slippages indicate the incremental fall in credit quality during the year. The bank reports that slippages increased by 10.29% to ₹20,317 Crore as of March 2024.",
+   "source_line": "Source: State Bank of India Annual Report 2023-24, PDF p. 17",
+   "source": "State Bank of India, Annual Report 2023-24, PDF p. 17"
+  },
+  {
+   "id": "kotak_fy2025_mpnet_c500_00352__terminology",
+   "category": "terminology",
+   "split": "train",
+   "instruction": "For Kotak Mahindra Bank's FY2025 annual report, what does 'risk-weighted assets (RWA)' mean and what value does the bank report for it?",
+   "context_trimmed": "…Capital$ - - (iii) Tier I Capital (i + ii) 109,642.71 87,991.19 (iv) Tier II Capital 5,954.78 5,957.28 (v) Total Capital (Tier I+Tier II) 115,597.49 93,948.47 (vi) Total Risk Weighted Assets (RWAs) 519,614.54 457,206.27 (vii) CET 1 Ratio (CET 1 as a percentage of RWAs) 21.10% 19.25% (viii) Tier I Ratio (Tier I capital as a percentage of RWAs) 21.10% 19.25% (ix) Tier II Ratio (Tier II capital…",
+   "response": "Risk-weighted assets (RWA) are the total assets of a bank adjusted for the level of risk associated with those assets, where higher-risk assets are assigned higher weights. The bank reports a value of ₹519,614.54 crore for total risk-weighted assets as of 31st March, 2025.",
+   "source_line": "Source: Kotak Mahindra Bank Annual Report 2024-25, PDF pp. 232-233",
+   "source": "Kotak Mahindra Bank, Annual Report 2024-25, PDF pp. 232-233"
+  },
+  {
+   "id": "sbi_fy2025_mpnet_c500_00249__abstention",
+   "category": "abstention",
+   "split": "train",
+   "instruction": "What was the CSR expenditure of State Bank of India in FY2024-25?",
+   "context_trimmed": "the year | 6637,28,29 | - Deductions during the year | - | - 6637,28,29 | - IX. Balance in Profit and Loss Account | 81859,36,61 | 50127,91,06 TOTAL | 440269,65,81 | 376354,07,25 * Note: Revenue and Other Reserves include: (i) ₹ 5,00,00 thousand (Previous Year ₹ 5,00,00 thousand) of Integration and Development Fund (maintained under Section 36 of the State Bank of India Act, 1955) (ii) Special…",
+   "response": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+   "source_line": null,
+   "source": "State Bank of India, Annual Report 2024-25, PDF pp. 172-173"
+  },
+  {
+   "id": "axis_fy2024_mpnet_c500_00610__abstention",
+   "category": "abstention",
+   "split": "train",
+   "instruction": "For Axis Bank's FY2024 annual report, how did the PAT of Axis AMC change from the previous year?",
+   "context_trimmed": ". If the net funded exposure of the Bank in respect of each country does not exceed 1% of the total assets, no provision is maintained on such country exposure in accordance with RBI guidelines. This provision is classified under Schedule 5 – Other Liabilities and Provisions in the Balance Sheet. 4.5 Securitisation and transfer of assets Axis Bank Ltd. Securitisation of Standard Assets The Bank…",
+   "response": "The provided excerpt does not contain the information needed to answer this question, so I cannot answer it from this excerpt.",
+   "source_line": null,
+   "source": "Axis Bank, Annual Report 2023-24, PDF p. 425"
+  }
+ ]
+}

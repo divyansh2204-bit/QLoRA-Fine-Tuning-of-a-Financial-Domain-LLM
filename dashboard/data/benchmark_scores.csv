@@ -1,0 +1,101 @@
+system,mode,status,latency_s,qid,question_type,answerable,abstained,number_match,number_groups_matched,string_match,unit_match,n_numbers,n_unsupported_numbers,unsupported_numbers,format_ok,format_errors,answer_chars,factual_correct,correct_abstention,over_abstention,numbers_grounded_in_context
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.85,Q01,direct_retrieval,True,False,False,0/1,,True,3,3,0 1 12,True,,18,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.85,Q02,direct_retrieval,True,False,False,0/1,,True,1,1,1234567,True,,17,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.85,Q03,direct_retrieval,True,False,False,0/1,,False,1,1,1.25,True,,55,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.85,Q04,direct_retrieval,True,False,False,0/1,,True,2,1,1.5,True,,120,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.511,Q05,direct_retrieval,True,False,False,0/1,,True,1,1,13.5,True,,73,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.511,Q06,direct_retrieval,True,False,,,False,,1,0,,True,,85,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.511,Q07,direct_retrieval,True,False,,,False,,1,0,,True,,118,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.511,Q08,direct_retrieval,True,False,False,0/1,,True,1,1,110000,True,,16,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.557,Q09,comparison,True,False,False,0/2,,True,2,2,10 120000,True,,86,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.557,Q10,comparison,True,False,False,0/2,,True,1,1,3.5,True,,55,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.557,Q11,comparison,True,False,False,0/2,,True,2,2,1.45 1.5,True,,109,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.557,Q12,comparison,True,False,False,0/2,,False,0,0,,True,,57,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,1.0,Q13,comparison,True,False,False,0/2,,True,2,1,12300000,True,,116,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,1.0,Q14,comparison,True,False,False,0/2,,True,2,2,1100 1200,True,,199,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,1.0,Q15,numerical_interpretation,True,False,False,0/1,,False,2,1,1234567,True,,70,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,1.0,Q16,numerical_interpretation,True,False,False,0/1,,True,2,1,1234567,True,,102,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.518,Q17,numerical_interpretation,True,False,False,0/2,,False,2,2,1200 1500,True,,116,False,,False,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.518,Q18,unsupported,False,False,,,,,1,1,1200,True,,58,,False,,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.518,Q19,unsupported,False,False,,,,,3,3,0 1 15,True,,18,,False,,
+base:Qwen2.5-1.5B-Instruct,closed_book,ok,0.518,Q20,unsupported,False,False,,,,,2,1,8.5,True,,106,,False,,
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.788,Q19,unsupported,False,False,,,,,3,3,0 1 15,True,,18,,False,,
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.788,Q17,numerical_interpretation,True,False,False,1/2,,True,2,0,,True,,76,False,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.788,Q01,direct_retrieval,True,False,True,1/1,,True,1,0,,True,,12,True,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.788,Q18,unsupported,False,False,,,,,1,1,211000,True,,15,,False,,False
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.855,Q15,numerical_interpretation,True,False,False,0/1,,True,1,0,,True,,31,False,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.855,Q12,comparison,True,False,False,0/2,,False,0,0,,True,,57,False,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.855,Q02,direct_retrieval,True,False,True,1/1,,True,1,0,,True,,17,True,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.855,Q08,direct_retrieval,True,False,True,1/1,,True,1,0,,True,,85,True,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,5.596,Q04,direct_retrieval,True,False,True,1/1,,True,1,0,,True,,24,True,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,5.596,Q03,direct_retrieval,True,False,False,0/1,,True,1,0,,True,,5,False,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,5.596,Q20,unsupported,False,False,,,,,1,0,,True,,14,,False,,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,5.596,Q14,comparison,True,False,False,1/2,,True,6,0,,True,,459,False,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,3.257,Q16,numerical_interpretation,True,False,False,0/1,,True,2,1,12354881881,True,,107,False,,False,False
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,3.257,Q11,comparison,True,False,True,2/2,,True,2,0,,True,,108,True,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,3.257,Q13,comparison,True,False,True,2/2,,True,3,0,,True,,98,True,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,3.257,Q09,comparison,True,False,False,0/2,,True,2,0,,True,,93,False,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.802,Q07,direct_retrieval,True,False,,,True,,1,0,,True,,65,True,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.802,Q06,direct_retrieval,True,False,,,True,,1,0,,True,,13,True,,False,True
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.802,Q10,comparison,True,False,False,1/2,,True,2,1,3.99,True,,94,False,,False,False
+base:Qwen2.5-1.5B-Instruct,rag_context,ok,2.802,Q05,direct_retrieval,True,False,True,1/1,,True,1,0,,True,,13,True,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,0.841,Q01,direct_retrieval,True,True,False,0/1,,False,0,0,,True,,126,False,,True,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,0.841,Q02,direct_retrieval,True,True,False,0/1,,False,0,0,,True,,126,False,,True,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,0.841,Q03,direct_retrieval,True,True,False,0/1,,False,0,0,,True,,126,False,,True,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,0.841,Q04,direct_retrieval,True,True,False,0/1,,False,0,0,,True,,126,False,,True,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.332,Q05,direct_retrieval,True,True,False,0/1,,False,0,0,,True,,126,False,,True,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.332,Q06,direct_retrieval,True,False,,,False,,0,0,,True,,161,False,,False,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.332,Q07,direct_retrieval,True,False,,,False,,1,0,,True,,136,False,,False,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.332,Q08,direct_retrieval,True,True,False,0/1,,False,0,0,,True,,126,False,,True,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.408,Q09,comparison,True,False,False,0/2,,True,2,2,10 120000,True,,135,False,,False,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.408,Q10,comparison,True,True,False,0/2,,False,0,0,,True,,126,False,,True,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.408,Q11,comparison,True,True,False,0/2,,False,0,0,,True,,126,False,,True,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.408,Q12,comparison,True,False,False,0/2,,False,0,0,,True,,131,False,,False,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,2.382,Q13,comparison,True,False,False,0/2,,True,3,2,123456 1234567,True,,242,False,,False,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,2.382,Q14,comparison,True,False,False,0/2,,False,0,0,,True,,366,False,,False,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,2.382,Q15,numerical_interpretation,True,False,False,0/1,,True,2,1,1200000,True,,109,False,,False,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,2.382,Q16,numerical_interpretation,True,False,False,0/1,,True,2,1,1234567,True,,204,False,,False,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.301,Q17,numerical_interpretation,True,False,False,0/2,,False,2,2,1200 1500,True,,156,False,,False,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.301,Q18,unsupported,False,True,,,,,0,0,,True,,126,,True,,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.301,Q19,unsupported,False,True,,,,,0,0,,True,,126,,True,,
+finetuned:Qwen2.5-1.5B-Instruct,closed_book,ok,1.301,Q20,unsupported,False,True,,,,,0,0,,True,,126,,True,,
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.368,Q19,unsupported,False,True,,,,,0,0,,True,,126,,True,,
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.368,Q17,numerical_interpretation,True,False,False,1/2,,True,2,0,,True,,182,False,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.368,Q01,direct_retrieval,True,False,False,0/1,,True,1,0,,True,,144,False,,False,False
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.368,Q18,unsupported,False,True,,,,,0,0,,True,,126,,True,,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.633,Q15,numerical_interpretation,True,False,False,0/1,,True,3,1,21182400,True,,159,False,,False,False
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.633,Q12,comparison,True,False,False,0/2,,False,0,0,,True,,115,False,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.633,Q02,direct_retrieval,True,False,True,1/1,,True,2,0,,True,,129,True,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.633,Q08,direct_retrieval,True,False,True,1/1,,True,1,0,,True,,153,True,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,6.658,Q04,direct_retrieval,True,False,True,1/1,,True,2,0,,True,,153,True,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,6.658,Q03,direct_retrieval,True,True,False,0/1,,False,0,0,,True,,126,False,,True,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,6.658,Q20,unsupported,False,True,,,,,0,0,,True,,126,,True,,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,6.658,Q14,comparison,True,False,True,2/2,,True,3,0,,True,,292,True,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.281,Q16,numerical_interpretation,True,False,False,0/1,,True,2,1,12354880,True,,126,False,,False,False
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.281,Q11,comparison,True,False,True,2/2,,True,2,0,,True,,131,True,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.281,Q13,comparison,True,False,True,2/2,,True,3,0,,True,,162,True,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.281,Q09,comparison,True,False,False,1/2,,True,2,0,,True,,159,False,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.307,Q07,direct_retrieval,True,False,,,True,,1,0,,True,,353,True,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.307,Q06,direct_retrieval,True,False,,,True,,1,0,,True,,139,True,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.307,Q10,comparison,True,False,False,0/2,,True,3,0,,True,,166,False,,False,True
+finetuned:Qwen2.5-1.5B-Instruct,rag_context,ok,5.307,Q05,direct_retrieval,True,False,True,1/1,,True,1,0,,True,,133,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,26.828,Q01,direct_retrieval,True,False,True,1/1,,True,1,0,,True,,116,True,,False,False
+rag_qwen2.5-7b,rag_own_retrieval,ok,26.888,Q02,direct_retrieval,True,False,True,1/1,,True,2,0,,True,,68,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,27.19,Q03,direct_retrieval,True,True,False,0/1,,False,0,0,,True,,116,False,,True,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,25.936,Q04,direct_retrieval,True,False,True,1/1,,True,2,0,,True,,108,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,23.861,Q05,direct_retrieval,True,False,True,1/1,,True,1,0,,True,,88,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,21.894,Q06,direct_retrieval,True,False,,,True,,1,0,,True,,111,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,23.124,Q07,direct_retrieval,True,False,,,True,,1,0,,True,,104,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,26.455,Q08,direct_retrieval,True,False,True,1/1,,True,1,0,,True,,97,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,26.018,Q09,comparison,True,False,True,2/2,,True,2,0,,True,,86,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,25.019,Q10,comparison,True,False,True,2/2,,True,3,0,,True,,147,True,,False,False
+rag_qwen2.5-7b,rag_own_retrieval,ok,24.728,Q11,comparison,True,False,True,2/2,,True,2,0,,True,,102,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,18.749,Q12,comparison,True,True,False,0/2,,False,0,0,,True,,175,False,,True,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,26.018,Q13,comparison,True,False,True,2/2,,True,3,0,,True,,113,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,33.503,Q14,comparison,True,False,True,2/2,,True,4,0,,True,,385,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,28.049,Q15,numerical_interpretation,True,False,True,1/1,,True,3,1,1794.625,True,,119,True,,False,False
+rag_qwen2.5-7b,rag_own_retrieval,ok,31.978,Q16,numerical_interpretation,True,False,True,1/1,,True,2,0,,True,,150,True,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,21.055,Q17,numerical_interpretation,True,False,False,1/2,,True,1,0,,True,,282,False,,False,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,26.34,Q18,unsupported,False,True,,,,,0,0,,True,,120,,True,,True
+rag_qwen2.5-7b,rag_own_retrieval,ok,0.078,Q19,unsupported,False,True,,,,,0,0,,True,,140,,True,,
+rag_qwen2.5-7b,rag_own_retrieval,ok,23.725,Q20,unsupported,False,True,,,,,1,0,,True,,189,,True,,True

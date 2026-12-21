@@ -1,0 +1,26 @@
+{
+  "train_runtime_s_this_session": 1376.9,
+  "resumed_from": null,
+  "global_step": 72,
+  "train_metrics": {
+    "train_runtime": 1375.8993,
+    "train_samples_per_second": 0.826,
+    "train_steps_per_second": 0.052,
+    "total_flos": 8145172998045696.0,
+    "train_loss": 0.16327748633921146,
+    "epoch": 3.0
+  },
+  "final_eval": {
+    "eval_loss": 0.1476263850927353,
+    "eval_runtime": 14.8949,
+    "eval_samples_per_second": 2.887,
+    "eval_steps_per_second": 1.477,
+    "epoch": 3.0
+  },
+  "best_checkpoint": "outputs/training/checkpoints/checkpoint-30",
+  "best_metric": 0.1476263850927353,
+  "n_train": 379,
+  "n_eval": 43,
+  "adapter_dir": "outputs/training/adapter",
+  "max_memory_allocated_gb": 6.594474496
+}

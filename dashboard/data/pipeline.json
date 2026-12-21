@@ -1,0 +1,120 @@
+{
+ "chunks_total": 16128,
+ "excluded_leakage_unique": 1000,
+ "excluded_leakage_by_reason_overlapping": {
+  "answer_string": 490,
+  "answer_figure": 462,
+  "gold_page": 113,
+  "near_duplicate": 88,
+  "gold_quote": 44
+ },
+ "excluded_quality": {
+  "bad_flags": 128,
+  "no_eligible_task": 6606,
+  "cover_letter": 22
+ },
+ "eligible": 8372,
+ "candidates": 660,
+ "candidates_per_category": {
+  "terminology": 110,
+  "comparison": 140,
+  "summary": 110,
+  "fact_extraction": 220,
+  "unit_interpretation": 80
+ },
+ "n_reports": 20,
+ "teacher_examples": 418,
+ "abstention_examples": 50,
+ "final": 468,
+ "final_categories": {
+  "abstention": 50,
+  "terminology": 57,
+  "comparison": 31,
+  "summary": 89,
+  "fact_extraction": 179,
+  "unit_interpretation": 62
+ },
+ "splits": {
+  "train": {
+   "n": 379,
+   "docs": [
+    "axis_fy2023",
+    "axis_fy2024",
+    "axis_fy2026",
+    "hdfc_fy2024",
+    "hdfc_fy2025",
+    "hdfc_fy2026",
+    "icici_fy2023",
+    "icici_fy2025",
+    "icici_fy2026",
+    "kotak_fy2023",
+    "kotak_fy2025",
+    "kotak_fy2026",
+    "sbi_fy2023",
+    "sbi_fy2024",
+    "sbi_fy2025",
+    "sbi_fy2026"
+   ],
+   "categories": {
+    "abstention": 41,
+    "terminology": 49,
+    "comparison": 23,
+    "summary": 71,
+    "fact_extraction": 144,
+    "unit_interpretation": 51
+   }
+  },
+  "validation": {
+   "n": 43,
+   "docs": [
+    "hdfc_fy2023",
+    "icici_fy2024"
+   ],
+   "categories": {
+    "summary": 8,
+    "terminology": 5,
+    "fact_extraction": 18,
+    "abstention": 4,
+    "unit_interpretation": 6,
+    "comparison": 2
+   }
+  },
+  "test": {
+   "n": 46,
+   "docs": [
+    "axis_fy2025",
+    "kotak_fy2024"
+   ],
+   "categories": {
+    "summary": 10,
+    "fact_extraction": 17,
+    "terminology": 3,
+    "comparison": 6,
+    "abstention": 5,
+    "unit_interpretation": 5
+   }
+  }
+ },
+ "removal_waterfall": {
+  "comparison without two figures (quality)": 75,
+  "number not grounded (value + unit)": 45,
+  "instruction not a question (quality)": 41,
+  "unsupported comparative claim (quality)": 24,
+  "response length": 19,
+  "summary bullets": 14,
+  "target reported as actual (quality)": 9,
+  "comparison that compares nothing (quality)": 5,
+  "parse / missing fields": 2,
+  "excluded by owner decision (configs/exclusions.yaml)": 2,
+  "compared figures not from same statement (quality)": 2,
+  "ambiguous 'H' rupee glyph (excluded)": 1,
+  "duplicate instruction": 1,
+  "unsupported direction (quality)": 1,
+  "terminology term missing": 1
+ },
+ "teacher": {
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "quantization": "4-bit nf4"
+ }
+}
